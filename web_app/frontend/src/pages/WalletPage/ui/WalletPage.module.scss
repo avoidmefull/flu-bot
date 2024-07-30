@@ -1,0 +1,38 @@
+.WalletPage {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+}
+
+.Content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+}
+
+.ButtonContainer {
+    width: 100%;
+    background-color: #000;
+}
+
+.ConnectWalletButton {
+    width: 90%;
+    height: 6vh;
+    padding: 15px 20px;
+    background-color: #fff;
+    color: #000;
+    border: none;
+    border-radius: 16pt;
+    font-size: 38pt;
+    text-align: center;
+}
+
+.NavbarPlaceholder {
+    height: 7vh; 
+    width: 100%;
+}
