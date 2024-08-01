@@ -5,6 +5,8 @@
     align-items: center;
     width: 100vw;
     height: 100vh;
+    background-color: #000;
+    overflow: hidden;
 }
 
 .Content {
@@ -13,26 +15,55 @@
     align-items: center;
     justify-content: center;
     flex-grow: 1;
+    text-align: center;
+    color: #fff;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.AnimatedEmoji {
+    width: 150px;
+    height: 150px;
+    margin-bottom: 20px;
+}
+
+.Title {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    padding-bottom: 20px;
+    color: #fff;
+}
+
+.Description {
+    width: 70%;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #b3b3b3;
+    margin-bottom: 20px;
+    font-weight: 500;
 }
 
 .ButtonContainer {
     width: 100%;
+    display: flex;
+    justify-content: center;
     background-color: #000;
+    padding-bottom: 20px;
 }
 
 .ConnectWalletButton {
     width: 90%;
-    height: 6vh;
-    padding: 15px 20px;
+    height: 9vh;
     background-color: #fff;
     color: #000;
     border: none;
-    border-radius: 12px;
-    font-size: 24px;
+    border-radius: 8px;
+    font-size: 24px; 
     text-align: center;
 }
 
 .NavbarPlaceholder {
-    height: 7vh; 
+    height: 9vh; 
     width: 100%;
 }

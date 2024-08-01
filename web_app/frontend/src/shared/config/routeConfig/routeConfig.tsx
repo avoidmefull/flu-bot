@@ -3,12 +3,14 @@ import { HomePage } from "pages/HomePage";
 import { GamePage } from "pages/GamePage";
 import { NotFoundPage } from "pages/NotFoundPage";
 import { WalletPage } from "pages/WalletPage";
+import { FriendsPage } from "pages/FriendsPage";
+import { TasksPage } from "pages/TasksPage";
 
 export enum AppRoutes {
     HOME = "home",
     FRIENDS = "friends",
     GAME = "game",
-    TASK = "task",
+    TASKS = "tasks",
     WALLET = "wallet",
     NOT_FOUND = "not_found",
 }
@@ -17,7 +19,7 @@ export const RoutePath: Record<AppRoutes, string> = {
     [AppRoutes.HOME]: "/",
     [AppRoutes.GAME]: "/game",
     [AppRoutes.FRIENDS]: "/friends",
-    [AppRoutes.TASK]: "/task",
+    [AppRoutes.TASKS]: "/tasks",
     [AppRoutes.WALLET]: "/wallet",
     [AppRoutes.NOT_FOUND]: '*',
 };
@@ -28,16 +30,16 @@ export const routeConfig: Record<AppRoutes, RouteProps> = {
         element: <HomePage />,
     },
     [AppRoutes.FRIENDS]: {
-        path: RoutePath.home,
-        element: <GamePage />,
+        path: RoutePath.friends,
+        element: <FriendsPage />,
     },
     [AppRoutes.GAME]: {
         path: RoutePath.game,
         element: <GamePage />,
     },
-    [AppRoutes.TASK]: {
-        path: RoutePath.task,
-        element: <GamePage />,
+    [AppRoutes.TASKS]: {
+        path: RoutePath.tasks,
+        element: <TasksPage />,
     },
     [AppRoutes.WALLET]: {
         path: RoutePath.wallet,

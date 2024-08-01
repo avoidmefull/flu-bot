@@ -15,5 +15,9 @@ declare module "*.svg" {
     const SVG: React.VFC<React.SVGProps<SVGSVGElement>>;
     export default SVG;
 }
+declare module "*.json" {
+    const value: any;
+    export default value;
+}
 
 declare const __IS_DEV__: boolean;
