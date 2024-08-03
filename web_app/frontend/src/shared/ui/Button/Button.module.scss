@@ -16,6 +16,25 @@
     transition: background-color 0.3s ease;
 }
 
+.task {
+    background-color: #444;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    max-width: 60px;
+    max-height: 30px;
+    
+}
+
+.task:hover {
+    background-color: #555;
+}
+
 .clear {
     padding: 0;
     border: none;

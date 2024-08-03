@@ -1,30 +1,28 @@
 .FriendsPage {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
     width: 100vw;
     height: 100vh;
     background-color: #000;
+    overflow: hidden;
 }
 
 .Content {
+    flex-grow: 1;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    flex-grow: 1;
     text-align: center;
     color: #fff;
     padding: 20px;
-    overflow-y: auto;
     width: 100%;
     box-sizing: border-box;
 }
 
 .AnimatedEmoji {
-    width: 100px; 
-    height: 100px; 
+    width: 100px;
+    height: 100px;
     margin-bottom: 20px;
 }
 
@@ -38,8 +36,8 @@
 }
 
 .Subtitle {
-    font-size: 18px; 
-    font-weight: 400; 
+    font-size: 18px;
+    font-weight: 400;
     margin-bottom: 20px;
     color: #b3b3b3;
     margin-right: 120px;
@@ -50,7 +48,7 @@
     width: 80%;
     max-width: 600px;
     margin: 0 auto;
-    padding-left: 20px; 
+    padding-left: 20px;
     position: relative;
 }
 
@@ -58,30 +56,30 @@
     content: '';
     height: 155px;
     position: absolute;
-    left: 30px; 
+    left: 30px;
     top: 0;
     bottom: 0;
     width: 2px;
     margin-top: 20px;
     background-color: #fff;
-    z-index: 0; 
+    z-index: 0;
 }
 
 .ListBlock {
     display: flex;
     align-items: center;
     position: relative;
-    padding-left: 5px; 
+    padding-left: 5px;
     margin-bottom: 20px;
 }
 
 .Point {
-    width: 12px; 
-    height: 12px; 
+    width: 12px;
+    height: 12px;
     background-color: #fff;
     border-radius: 50%;
     margin-right: 10px;
-    z-index: 1; 
+    z-index: 1;
     box-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
 }
 
@@ -91,12 +89,12 @@
 }
 
 .ListItem strong {
-    font-size: 16px; 
+    font-size: 16px;
     font-weight: 600;
 }
 
 .ListItem span {
-    font-size: 14px; 
+    font-size: 14px;
     color: #b3b3b3;
     max-width: 230px;
 }
@@ -106,12 +104,14 @@
     display: flex;
     justify-content: center;
     background-color: #000;
-    padding-bottom: 20px; 
+    position: sticky;
+    bottom: 9vh;
+    z-index: 1;
 }
 
 .InviteFriendsButton {
     width: 90%;
-    height: 9vh; 
+    height: 9vh;
     background-color: #fff;
     color: #000;
     border: none;

@@ -9,7 +9,7 @@ interface FriendsPageProps {
     className?: string;
 }
 
-export const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
+const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
     return (
         <div className={classNames(cls.FriendsPage, {}, [className])}>
             <div className={cls.Content}>

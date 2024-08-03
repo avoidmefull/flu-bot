@@ -1,13 +1,145 @@
 .HomePage {
-    position: relative;
-    width: 100%;
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
     height: 100vh;
+    background-color: #000;
     overflow: hidden;
+}
 
-    .bird {
-        position: absolute;
-        width: 50px; 
-        height: 50px;
-        will-change: transform;
-    }
+.Content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding: 20px;
+    overflow-y: auto;
+    flex-grow: 1;
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 1;
+}
+
+.BirdsBackground {
+    z-index: -1;
+}
+
+.ProfileSection {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.ProfilePicture {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.Username {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.Balance {
+    font-size: 32px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.BalanceIcon {
+    width: 32px;
+    height: 32px;
+    margin-right: 5px;
+}
+
+.GameSection {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.GameCard {
+    background-color: #111;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    width: 90%;
+    position: relative;
+}
+
+.GameBackground {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    opacity: 0.2;
+}
+
+.GameIcon {
+    width: 50px;
+    height: 40px;
+    margin-right: 15px;
+}
+
+.GameInfo {
+    flex-grow: 1;
+    text-align: left;
+}
+
+.GameTitle {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.GamePoints {
+    font-size: 14px;
+    color: #fff;
+    font-weight: 600;
+    margin: 0;
+}
+
+.PlayButton {
+    background-color: #fff;
+    color: #000;
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-size: 14px;
+}
+
+.ButtonContainer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background-color: #000;
+    position: sticky;
+    bottom: 9vh; 
+    z-index: 1;
+}
+
+.StartFarming {
+    width: 90%;
+    height: 9vh;
+    background-color: #fff;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-size: 24px;
+    text-align: center;
+}
+
+.NavbarPlaceholder {
+    height: 9vh;
+    width: 100%;
 }

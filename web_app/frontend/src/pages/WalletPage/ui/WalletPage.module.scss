@@ -1,8 +1,6 @@
 .WalletPage {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
     width: 100vw;
     height: 100vh;
     background-color: #000;
@@ -14,11 +12,13 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    flex-grow: 1;
     text-align: center;
     color: #fff;
     padding: 20px;
     overflow-y: auto;
+    flex-grow: 1;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .AnimatedEmoji {
@@ -48,8 +48,9 @@
     width: 100%;
     display: flex;
     justify-content: center;
-    background-color: #000;
-    padding-bottom: 20px;
+    position: sticky;
+    bottom: 9vh;
+    z-index: 1;
 }
 
 .ConnectWalletButton {
@@ -59,11 +60,11 @@
     color: #000;
     border: none;
     border-radius: 8px;
-    font-size: 24px; 
+    font-size: 24px;
     text-align: center;
 }
 
 .NavbarPlaceholder {
-    height: 9vh; 
+    height: 9vh;
     width: 100%;
 }

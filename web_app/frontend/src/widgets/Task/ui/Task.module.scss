@@ -1,0 +1,36 @@
+.Task {
+    display: flex;
+    align-items: center;
+    background-color: #111;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    justify-content: space-between;
+}
+
+.Icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.Content {
+    flex-grow: 1; 
+    margin-left: 10px;
+}
+
+.Content h3 {
+    font-size: 14px;
+    color: #fff;
+    margin: 0;
+}
+
+.Content p {
+    font-size: 14px;
+    color: #999;
+    margin: 0;
+}
+
+.TaskButton {
+    margin-left: auto;
+}

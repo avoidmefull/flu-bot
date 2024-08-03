@@ -11,6 +11,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 export enum ThemeButton {
     CLEAR = "clear",
+    TASK = 'task',
 }
 
 export enum ButtonSize {
