@@ -4,6 +4,7 @@ import cls from './WalletPage.module.scss';
 import { Button } from 'shared/ui/Button/Button';
 import Lottie from 'lottie-react';
 import flyingMoney from 'shared/assets/lottieJsons/flyingMoney.json'; 
+import { Navbar } from 'widgets/Navbar';
 
 interface WalletPageProps {
     className?: string;
@@ -22,7 +23,7 @@ const WalletPage: FC<WalletPageProps> = ({ className }) => {
             <div className={cls.ButtonContainer}>
                 <Button className={cls.ConnectWalletButton}>Connect wallet</Button>
             </div>
-            <div className={cls.NavbarPlaceholder}></div>
+            <Navbar className={cls.NavbarPlaceholder}></Navbar>
         </div>
     );
 };

@@ -4,6 +4,7 @@ import cls from './FriendsPage.module.scss';
 import { Button } from 'shared/ui/Button/Button';
 import Lottie from 'lottie-react';
 import happyFace from 'shared/assets/lottieJsons/happyFace.json';
+import { Navbar } from 'widgets/Navbar';
 
 interface FriendsPageProps {
     className?: string;
@@ -44,7 +45,7 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
             <div className={cls.ButtonContainer}>
                 <Button className={cls.InviteFriendsButton}>Invite a friend</Button>
             </div>
-            <div className={cls.NavbarPlaceholder}></div>
+            <Navbar className={cls.NavbarPlaceholder}></Navbar>
         </div>
     );
 };

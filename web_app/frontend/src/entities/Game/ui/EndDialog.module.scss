@@ -1,0 +1,35 @@
+.endDialog {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: center;
+  }
+  
+  .endDialog h2 {
+    margin: 0;
+    margin-bottom: 10px;
+  }
+  
+  .endDialog p {
+    margin: 5px 0;
+  }
+  
+  .endDialog button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .endDialog button:hover {
+    background-color: #0056b3;
+  }
+  

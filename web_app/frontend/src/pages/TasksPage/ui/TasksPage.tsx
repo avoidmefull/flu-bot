@@ -5,6 +5,7 @@ import { Task } from 'widgets/Task';
 import YtIcon from 'shared/assets/icons/YtIcon.svg';
 import TgIcon from 'shared/assets/icons/TgIcon.svg';
 import currencyIcon from 'shared/assets/icons/currencyIcon.svg';
+import { Navbar } from 'widgets/Navbar';
 
 interface TasksPageProps {
     className?: string;
@@ -44,7 +45,7 @@ const TasksPage: React.FC<TasksPageProps> = ({ className }) => {
                     ))}
                 </div>
             </div>
-            <div className={cls.NavbarPlaceholder}></div>
+            <Navbar className={cls.NavbarPlaceholder}></Navbar>
         </div>
     );
 };

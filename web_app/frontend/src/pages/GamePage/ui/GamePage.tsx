@@ -1,11 +1,18 @@
-import { useTranslation } from "react-i18next";
+import { FC } from 'react';
+import { classNames } from 'shared/lib/classNames/classNames';
+import cls from './GamePage.module.scss';
+import { Game } from 'entities/Game';
 
-const GamePage = () => {
-    const {t} = useTranslation()
-
-    return <div>
-        {t("О сайте страница")}
-    </div>
-}
-
-export default GamePage;
+interface GamePageProps {
+    className?: string;
+  }
+  
+  const GamePage: FC<GamePageProps> = ({ className }) => {
+    return (
+      <div className={classNames(cls.GamePage, {}, [className])}>
+        <Game />
+      </div>
+    );
+  };
+  
+  export default GamePage;
