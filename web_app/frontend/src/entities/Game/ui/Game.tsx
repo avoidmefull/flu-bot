@@ -9,7 +9,6 @@ import birdWingsUpImageSrc from 'shared/assets/gameImgs/birdWingsUp.png';
 import birdWingsDownImageSrc from 'shared/assets/gameImgs/birdWingsDown.png';
 import pipeImageSrc from 'shared/assets/gameImgs/pipe.png';
 import styles from './Game.module.scss';
-import dialogStyles from './EndDialog.module.scss';
 
 let groundX = 0;
 let birdX = 60;
@@ -230,12 +229,7 @@ const Game: React.FC = () => {
       </div>
       <div className={styles.score}>{score}</div>
       {showModal && (
-        <div className={dialogStyles.endDialog}>
-          <h2>Game Over</h2>
-          <p>Score: {score}</p>
-          <p>Best Score: {parseInt(localStorage.getItem('bestScore') || '0')}</p>
-          <button onClick={() => window.location.reload()}>Play Again</button>
-        </div>
+        <EndDialog showDialog={showModal} score={score} bestScore={1}/>
       )}
     </div>
   );

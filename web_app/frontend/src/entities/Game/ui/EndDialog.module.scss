@@ -1,35 +1,94 @@
 .endDialog {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background-color: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    text-align: center;
-  }
-  
-  .endDialog h2 {
-    margin: 0;
-    margin-bottom: 10px;
-  }
-  
-  .endDialog p {
-    margin: 5px 0;
-  }
-  
-  .endDialog button {
-    margin-top: 10px;
-    padding: 10px 20px;
-    border: none;
-    background-color: #007bff;
-    color: white;
-    border-radius: 5px;
-    cursor: pointer;
-  }
-  
-  .endDialog button:hover {
-    background-color: #0056b3;
-  }
-  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 1000;
+}
+
+.dialogContent {
+  background: #000;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  color: white;
+  height: 90vh;
+  max-height: 90vh;
+  width: 90vw;
+  max-width: 90vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: top;
+  position: relative;
+}
+
+.AnimatedEmoji {
+  width: 150px;
+  height: 150px;
+  margin-bottom: 20px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+h2 {
+  margin: 0;
+  padding: 0;
+  font-size: 24px;
+}
+
+p {
+  font-weight: bold;
+}
+
+.scoreContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.currencyIcon {
+  width: 36px;
+  height: 36px;
+  margin-right: 8px;
+}
+
+.scoreContainer span {
+  font-size: 28px;
+  color: #ffffff;
+}
+
+.buttonContainer {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.shareButton, .playAgainButton {
+  padding: 10px;
+  margin-top: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.shareButton {
+  background-color: #333;
+  color: #ffffff;
+}
+
+.playAgainButton {
+  background-color: #ffffff;
+  color: black;
+}

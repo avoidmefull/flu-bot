@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { classNames } from "shared/lib/classNames/classNames";
 import { AppLink, AppLinkTheme } from "shared/ui/AppLink/AppLink";
 import cls from "./Navbar.module.scss";
@@ -13,11 +14,21 @@ interface NavbarProps {
 
 export const Navbar = (props: NavbarProps) => {
     const { className } = props;
-    const [active, setActive] = useState<string>("home");
+    const location = useLocation();
+    const [active, setActive] = useState<string>("");
 
-    const handleItemClick = (item: string) => {
-        setActive(item);
-    };
+    useEffect(() => {
+        const currentPath = location.pathname;
+        if (currentPath.startsWith("/friends")) {
+            setActive("friends");
+        } else if (currentPath.startsWith("/tasks")) {
+            setActive("tasks");
+        } else if (currentPath.startsWith("/wallet")) {
+            setActive("wallet");
+        } else {
+            setActive("home");
+        }
+    }, [location.pathname]);
 
     return (
         <div className={classNames(cls.Navbar, {}, [className])}>
@@ -25,7 +36,7 @@ export const Navbar = (props: NavbarProps) => {
                 to="/"
                 theme={AppLinkTheme.PRIMARY}
                 className={classNames(cls["nav-item"], { [cls.active]: active === "home" })}
-                onClick={() => handleItemClick("home")}
+                onClick={() => setActive("home")}
             >
                 <HomeIcon className={cls.icon} />
                 <span>Home</span>
@@ -34,7 +45,7 @@ export const Navbar = (props: NavbarProps) => {
                 to="/friends"
                 theme={AppLinkTheme.PRIMARY}
                 className={classNames(cls["nav-item"], { [cls.active]: active === "friends" })}
-                onClick={() => handleItemClick("friends")}
+                onClick={() => setActive("friends")}
             >
                 <GameIcon className={cls.icon} />
                 <span>Friends</span>
@@ -43,7 +54,7 @@ export const Navbar = (props: NavbarProps) => {
                 to="/tasks"
                 theme={AppLinkTheme.PRIMARY}
                 className={classNames(cls["nav-item"], { [cls.active]: active === "tasks" })}
-                onClick={() => handleItemClick("tasks")}
+                onClick={() => setActive("tasks")}
             >
                 <TaskIcon className={cls.icon} />
                 <span>Tasks</span>
@@ -52,7 +63,7 @@ export const Navbar = (props: NavbarProps) => {
                 to="/wallet"
                 theme={AppLinkTheme.PRIMARY}
                 className={classNames(cls["nav-item"], { [cls.active]: active === "wallet" })}
-                onClick={() => handleItemClick("wallet")}
+                onClick={() => setActive("wallet")}
             >
                 <CoinIcon className={cls.icon} />
                 <span>Wallet</span>
