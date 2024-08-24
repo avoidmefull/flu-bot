@@ -21,6 +21,8 @@ export const HomePage: FC<HomePageProps> = ({ className }) => {
         navigate('/game'); 
     };
 
+    
+
     return (
         <div className={classNames(cls.HomePage, {}, [className])}>
             <div className={cls.Content}>
