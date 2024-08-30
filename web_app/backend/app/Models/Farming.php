@@ -1,0 +1,54 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Farming extends Model
+{
+    use HasFactory;
+
+    public $timestamps = false;
+
+    protected $hidden = [
+        'user_id',
+        'count',
+        'total_earnings',
+        'duration'
+    ];
+
+    protected $casts = [
+        'start_time' => 'timestamp',
+        'end_time' => 'timestamp'
+    ];
+
+    protected $appends = [
+        'duration',
+        'earnings_rate',
+        'balance'
+    ];
+
+    public function getDurationAttribute(): int
+    {
+        return 60 * 60 * 8;
+    }
+
+    public function getEarningsRateAttribute(): float
+    {
+        return 0.002;
+    }
+
+    public function getBalanceAttribute(): float
+    {
+
+        if ($this->start_time) {
+
+            $timeLeft = min(now()->timestamp - $this->start_time, $this->duration);
+
+            return round($timeLeft * $this->earnings_rate, 3);
+        }
+
+        return 0.0;
+    }
+}
