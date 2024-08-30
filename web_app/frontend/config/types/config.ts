@@ -17,4 +17,5 @@ export interface BuildOptions {
     paths: BuildPath;
     port: number;
     isDev?: boolean;
+    plugins?: Plugin[]
 }
