@@ -6,15 +6,18 @@ use App\Models\User;
 
 class BalanceService
 {
-    public static function addBalance(User $user, float $amount, bool $referrable = true): void
+    public function addBalance(User $user, float $amount, bool $referrable = true): void
     {
+
         $balance = $user->balance()->first();
-        $balance->amount += $amount;
-        $balance->save();
+        $balance->update([
+            'amount' => $balance->amount + round($amount, 3)
+        ]);
 
         /**
-         * Add balance for friends
+         * Add earnings for friends
          */
+
 
 
     }

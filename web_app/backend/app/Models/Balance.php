@@ -9,7 +9,16 @@ class Balance extends Model
 {
     use HasFactory;
 
+    protected $primaryKey = null;
+
+    public $incrementing = false;
+
     public $timestamps = false;
+
+    protected $fillable = [
+        'user_id',
+        'amount'
+    ];
 
     protected $hidden = [
         'user_id'

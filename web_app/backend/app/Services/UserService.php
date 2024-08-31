@@ -7,7 +7,7 @@ use Illuminate\Http\JsonResponse;
 
 class UserService
 {
-    public static function indexResponse(User $user): JsonResponse
+    public function indexResponse(User $user): JsonResponse
     {
         $body = [
             'status' => true,
@@ -17,7 +17,7 @@ class UserService
         return response()->json($body, 200);
     }
 
-    public static function balanceResponse(User $user): JsonResponse
+    public function balanceResponse(User $user): JsonResponse
     {
         $body = [
             'status' => true,

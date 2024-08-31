@@ -13,12 +13,13 @@ return new class extends Migration
     {
         Schema::create('tasks', function (Blueprint $table) {
                 $table->uuid('id')->primary();
-                $table->enum('type', ['SOCIAL_SUBSCRIPTION', 'PROGRESS_TARGET', 'INTERNAL']);
+                $table->enum('kind', ['INITIAL', 'ONGOING']);
+                $table->enum('type', ['SOCIAL_SUBSCRIPTION', 'PROGRESS_TARGET']);
                 $table->uuid('icon');
                 $table->string('title');
                 $table->text('description')->nullable();
                 $table->integer('reward');
-                $table->string('specs');
+                $table->json('specs');
                 $table->boolean('hidden')->default(false);
                 $table->timestamps();
         });

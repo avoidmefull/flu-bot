@@ -7,16 +7,23 @@ use Illuminate\Http\JsonResponse;
 
 class GameService
 {
-    public static function startResponse(User $user): JsonResponse
+    public function startResponse(User $user): JsonResponse
     {
         $game = $user->game()->first();
+
+        if ($game->tickets < 1) {
+            return response()->json([
+                'status' => false,
+                'message' => 'No tickets available'
+            ], 400);
+        }
 
         $now = now();
 
         $game->update([
             'count' => $game->count + 1,
             'tickets' => $game->tickets - 1,
-            'start_time' => $now->timestamp
+            'start_time' => $now
         ]);
 
         return response()->json([
@@ -25,7 +32,7 @@ class GameService
         ], 200);
     }
 
-    public static function claimResponse(User $user, float $score): JsonResponse
+    public function claimResponse(User $user, float $score): JsonResponse
     {
         $game = $user->game()->first();
 
@@ -41,7 +48,7 @@ class GameService
             'start_time' => null
         ]);
 
-        BalanceService::addBalance($user, $score);
+        (new BalanceService)->addBalance($user, $score);
 
         return response()->json([
             'status' => true

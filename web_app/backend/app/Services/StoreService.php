@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Storage;
 
 class StoreService
 {
-    public static function storeUserAvatar(User $user): bool
+    public function storeUserAvatar(User $user): bool
     {
 
         $bot = TelegraphBot::first();

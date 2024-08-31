@@ -9,7 +9,19 @@ class Farming extends Model
 {
     use HasFactory;
 
+    protected $primaryKey = null;
+
+    public $incrementing = false;
+
     public $timestamps = false;
+
+    protected $fillable = [
+        'user_id',
+        'count',
+        'total_earnings',
+        'start_time',
+        'end_time'
+    ];
 
     protected $hidden = [
         'user_id',

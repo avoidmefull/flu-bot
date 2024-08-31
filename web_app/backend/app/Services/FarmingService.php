@@ -2,12 +2,13 @@
 
 namespace App\Services;
 
+use App\Models\Farming;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 
 class FarmingService
 {
-    public static function startResponse(User $user): JsonResponse
+    public function startResponse(User $user): JsonResponse
     {
 
         $farming = $user->farming()->first();
@@ -23,8 +24,8 @@ class FarmingService
 
         $farming->update([
             'count' => $farming->count + 1,
-            'start_time' => $now->timestamp,
-            'end_time' => $now->addSeconds($farming->duration)->timestamp
+            'start_time' => $now,
+            'end_time' => $now->copy()->addSeconds($farming->duration)
         ]);
 
         return response()->json([
@@ -33,7 +34,7 @@ class FarmingService
         ], 200);
     }
 
-    public static function claimResponse(User $user): JsonResponse
+    public function claimResponse(User $user): JsonResponse
     {
 
         $farming = $user->farming()->first();
@@ -52,17 +53,19 @@ class FarmingService
             ], 400);
         }
 
+        $balance = $farming->balance;
+
         $farming->update([
-            'total_earnings' => $farming->total_earnings + $farming->balance,
+            'total_earnings' => $farming->total_earnings + $balance,
             'start_time' => null,
             'end_time' => null
         ]);
 
-        BalanceService::addBalance($user, $farming->balance);
+        (new BalanceService)->addBalance($user, $balance);
 
         return response()->json([
             'status' => true,
-            'balance' => $farming->balance
+            'balance' => $balance
         ], 200);
     }
 }

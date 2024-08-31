@@ -16,6 +16,8 @@ return new class extends Migration
             $table->foreignUuid('task_id')->constrained('tasks')->cascadeOnDelete();
             $table->enum('status', ['NOT_STARTED', 'STARTED', 'READY_FOR_CLAIM', 'FINISHED']);
             $table->timestamps();
+
+            $table->unique(['user_id', 'task_id']);
         });
     }
 

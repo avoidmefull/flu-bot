@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use \Illuminate\Support\Facades\DB;
@@ -68,7 +67,7 @@ class User extends Authenticatable
 
     public function inviter(): HasOne
     {
-        return $this->hasOne(Friend::class, 'user_id');
+        return $this->hasOne(Friend::class);
     }
 
     public function friends(): HasMany
@@ -76,9 +75,9 @@ class User extends Authenticatable
         return $this->hasMany(Friend::class, 'inviter_id');
     }
 
-    public function tasks(): HasMany
+    public function userTasks(): HasMany
     {
-        return $this->hasMany(UserTask::class, 'user_id');
+        return $this->hasMany(UserTask::class);
     }
 
     public function allFriends(): Collection
@@ -88,15 +87,6 @@ class User extends Authenticatable
         })
             ->groupBy('friends.user_id')
             ->select(['friends.user_id', 'friends.amount', 'friends.total_amount', DB::raw('COUNT(ff.user_id) AS friends')])
-            ->get();
-    }
-
-    public function allTasks() : Collection
-    {
-        return Task::leftJoin('user_tasks as u_t', function (JoinClause $join) {
-            $join->on('tasks.id', '=', 'u_t.task_id')->where(['u_t.user_id' => $this->id]);
-        })
-            ->select(['tasks.id', 'tasks.description', 'tasks.link', 'tasks.reward', DB::raw('IFNULL(u_t.status, \'new\') AS status')])
             ->get();
     }
 

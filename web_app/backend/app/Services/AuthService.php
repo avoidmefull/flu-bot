@@ -4,11 +4,12 @@ namespace App\Services;
 
 use App\Models\User;
 use DefStudio\Telegraph\Models\TelegraphBot;
+use Illuminate\Support\Collection as BaseCollection;
 use Illuminate\Support\Str;
 
 class AuthService
 {
-    public static function getTelegramData(string $initData): ?array
+    public function getTelegramData(string $initData): ?BaseCollection
     {
         $bot = TelegraphBot::first();
 
@@ -31,15 +32,15 @@ class AuthService
         $secretKey = hash_hmac('sha256', $token, 'WebAppData', true);
 
         if (hash_hmac('sha256', $dataCheckString, $secretKey) === $hash) {
-            return $data;
+            return new BaseCollection($data);
         }
 
         return null;
     }
 
-    public static function getUserFromTelegramData(array $data): User
+    public function getUserFromTelegramData(BaseCollection $data): User
     {
-        $telegramUser = json_decode($data['user'], false);
+        $telegramUser = json_decode($data->get('user'), false);
 
         $user = User::firstOrCreate(
             ['telegram_id' => $telegramUser->id],
@@ -56,11 +57,11 @@ class AuthService
              * Referral connection
              */
 
-            if (isset($data['start_param'])) {
+            if ($data->contains('start_param')) {
 
-                if (preg_match('/^ref_(\w{10})$/ui', $data['start_param'], $matches)) {
+                if (preg_match('/^ref_(\w{10})$/ui', $data->get('start_param'), $matches)) {
 
-                    $inviter = User::where(['referral_token' => $matches[1]])->first();
+                    $inviter = User::where('referral_token', $matches[1])->first();
 
                     if ($inviter) {
                         $user->inviter()->create(['inviter_id' => $inviter->id]);
