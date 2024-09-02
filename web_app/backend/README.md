@@ -9,6 +9,11 @@ Composer
 composer install
 ```
 
+App Key:
+```
+php artisan key:generate
+```
+
 Migrations:
 ```
 php artisan migrate
@@ -16,7 +21,7 @@ php artisan migrate
 
 Storage:
 ```
-php artisan storage-link
+php artisan storage:link
 ```
 
 Telegram Bot:
