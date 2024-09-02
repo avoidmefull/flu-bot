@@ -17,7 +17,8 @@ class BalanceFactory extends Factory
     public function definition(): array
     {
         return [
-            'amount' => rand(0, 1000)
+            'amount' => rand(0, 1000000),
+            'game_tickets' => rand(0, 100)
         ];
     }
 }

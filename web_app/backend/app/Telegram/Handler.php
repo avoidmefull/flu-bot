@@ -13,7 +13,7 @@ class Handler extends WebhookHandler
         $this->chat->message('Россия ZoVет, играй в нашу игру и поднимай экономику РФ, стань настоящим патриотом')
             ->photo('https://s0.rbk.ru/v6_top_pics/media/img/1/79/347091966166791.jpeg')
             ->keyboard(Keyboard::make()->buttons([
-                Button::make('Начать игру')->webApp('https://avoidmefull.ru')
+                Button::make('Начать игру')->webApp(env('APP_URL'))
             ]))
             ->send();
     }

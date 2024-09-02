@@ -15,13 +15,12 @@ class TaskService
 
     public function indexResponse(User $user): JsonResponse
     {
-
         $rawUserTasks = $this->getRawUserTasks($user);
 
         $userComparisonData = $this->getUserComparisonData($user);
 
-        $userTasks = $rawUserTasks->filter(function (UserTask $userTask) use ($userComparisonData) {
-            return $this->buildUserTask($userTask, $userComparisonData);
+        $userTasks = $rawUserTasks->filter(function (UserTask $userTask) use ($user, $userComparisonData) {
+            return $this->buildUserTask($user, $userTask, $userComparisonData);
         })
             ->values();
 
@@ -31,25 +30,17 @@ class TaskService
         ], 200);
     }
 
-    public function startResponse(User $user, string $task_id): JsonResponse
+    public function startResponse(User $user, string $taskId): JsonResponse
     {
-
         $rawUserTasks = $this->getRawUserTasks($user);
 
-        $userTask = $rawUserTasks->filter(function (UserTask $userTask) use ($task_id) {
-            if ($userTask->id === $task_id) {
-                return true;
-            }
+        $userTask = $rawUserTasks->find($taskId);
 
-            return false;
-        })
-            ->values();
-
-        if ($userTask = $userTask->first()) {
+        if ($userTask) {
 
             $userComparisonData = $this->getUserComparisonData($user);
 
-            if ($this->buildUserTask($userTask, $userComparisonData)) {
+            if ($this->buildUserTask($user, $userTask, $userComparisonData)) {
 
                 if ($userTask->kind === Task::KIND_INITIAL && $userTask->status === Task::STATUS_NOT_STARTED) {
 
@@ -80,25 +71,17 @@ class TaskService
         ], 400);
     }
 
-    public function claimResponse(User $user, string $task_id): JsonResponse
+    public function claimResponse(User $user, string $taskId): JsonResponse
     {
-
         $rawUserTasks = $this->getRawUserTasks($user);
 
-        $userTask = $rawUserTasks->filter(function (UserTask $userTask) use ($task_id) {
-            if ($userTask->id === $task_id) {
-                return true;
-            }
+        $userTask = $rawUserTasks->find($taskId);
 
-            return false;
-        })
-            ->values();
-
-        if ($userTask = $userTask->first()) {
+        if ($userTask) {
 
             $userComparisonData = $this->getUserComparisonData($user);
 
-            if ($this->buildUserTask($userTask, $userComparisonData)) {
+            if ($this->buildUserTask($user, $userTask, $userComparisonData)) {
 
                 if ($userTask->status === Task::STATUS_READY_FOR_CLAIM) {
 
@@ -106,7 +89,7 @@ class TaskService
 
                     $this->updateUserTaskStatus($user, $userTask, $userTask->status);
 
-                    (new BalanceService)->addBalance($user, $userTask->reward);
+                    (new BalanceService)->addEarnings($user, $userTask->reward);
 
                     return response()->json([
                         'status' => true,
@@ -136,26 +119,22 @@ class TaskService
             ->get();
     }
 
+    /**
+     * Comparison data for progressTarget() to avoid repeated queries
+     */
     public function getUserComparisonData(User $user): BaseCollection
     {
-        /**
-         * Comparison data for progressTarget() to avoid queries reiteration
-         */
         return new BaseCollection([
-            'id' => $user->id,
-            'comparisons' => new BaseCollection([
-                'earnings' => $user->balance()->first()->amount,
-                'earnings.farming' => $user->farming()->first()->total_earnings,
-                'earnings.game' => ($game = $user->game()->first())->total_earnings,
-                'games' => $game->count,
-                'invitations' => $user->friends()->count()
-            ])
+            'earnings' => $user->balance()->first()->amount,
+            'earnings.farming' => $user->farming()->first()->total_earnings,
+            'earnings.game' => $user->games()->sum('score'),
+            'games' => $user->games()->count(),
+            'invitations' => $user->friends()->count()
         ]);
     }
 
-    public function buildUserTask(UserTask $userTask, BaseCollection $userComparisonData): bool
+    public function buildUserTask(User $user, UserTask $userTask, BaseCollection $userComparisonData): bool
     {
-
         $specs = $userTask->specs;
 
         if (!$specs) {
@@ -183,7 +162,7 @@ class TaskService
 
                     if (is_string($subject) && is_numeric($target)) {
 
-                        $attributeValue = $this->progressTarget($userTask, $userComparisonData, $subject, round($target, 3));
+                        $attributeValue = $this->progressTarget($user, $userTask, $userComparisonData, $subject, $target);
 
                         if ($attributeValue) {
 
@@ -200,23 +179,19 @@ class TaskService
         return false;
     }
 
-    public function progressTarget(UserTask $userTask, BaseCollection $userComparisonData, string $subject, int|float $target): ?array
+    public function progressTarget(User $user, UserTask $userTask, BaseCollection $userComparisonData, string $subject, int|float $target): ?array
     {
+        $target = round($target, 3);
 
-        $user_id = $userComparisonData->get('id');
-
-        $comparisons = $userComparisonData->get('comparisons');
-
-        if (($progress = $comparisons->get($subject)) !== null) {
+        if (($progress = $userComparisonData->get($subject)) !== null) {
 
             if ($progress >= $target) {
 
                 $progress = $target;
 
-                $userTask->updateOrCreate(
-                    ['user_id' => $user_id, 'task_id' => $userTask->id],
-                    ['status' => Task::STATUS_READY_FOR_CLAIM]
-                );
+                if ($userTask->status === Task::STATUS_NOT_STARTED || $userTask->status === Task::STATUS_STARTED) {
+                    $this->updateUserTaskStatus($user, $userTask, Task::STATUS_READY_FOR_CLAIM);
+                }
             }
 
             return [
@@ -230,7 +205,7 @@ class TaskService
 
     public function updateUserTaskStatus(User $user, UserTask $userTask, string $status): void
     {
-        $userTask->updateOrCreate(
+        UserTask::updateOrCreate(
             ['user_id' => $user->id, 'task_id' => $userTask->id],
             ['status' => $status]
         );

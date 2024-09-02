@@ -12,11 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('games', function (Blueprint $table) {
+            $table->uuid('id')->primary();
             $table->foreignUuid('user_id')->constrained('users')->cascadeOnDelete();
-            $table->unsignedInteger('count')->default(0);
-            $table->unsignedInteger('tickets')->default(0);
-            $table->float('total_earnings', 3)->default(0);
-            $table->timestamp('start_time')->nullable();
+            $table->float('score', 3)->nullable();
+            $table->timestamps();
         });
     }
 

@@ -20,8 +20,9 @@ class GameController extends Controller
     {
         $user = $request->user();
 
-        $score = abs(round((float) $request->input('score'), 3));
+        $gameId = $request->input('game_id');
+        $score = round(abs((float) $request->input('score')), 3);
 
-        return $gameService->claimResponse($user, $score);
+        return $gameService->claimResponse($user, $gameId, $score);
     }
 }

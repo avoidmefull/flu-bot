@@ -4,10 +4,8 @@ namespace App\Services;
 
 use App\Models\Friend;
 use App\Models\User;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Pagination\Cursor;
 use Illuminate\Pagination\CursorPaginator;
 
 class FriendService
@@ -34,20 +32,36 @@ class FriendService
 
     public function balanceResponse(User $user): JsonResponse
     {
-        $friends = $user->friends()->selectRaw('SUM(earnings) as claim_earnings')->first();
+        $claimEarnings = $user->friends()->sum('earnings');
 
         return response()->json([
             'status' => true,
-            'claim_earnings' => round($friends->claim_earnings, 3),
+            'claim_earnings' => $claimEarnings,
             'referral_token' => $user->referral_token,
-            'friends_percent' => Friend::FRIENDS_MULTIPLIER * 100,
-            'friends_of_friends_percent' => Friend::FRIENDS_OF_FRIENDS_MULTIPLIER * 100
+            'friend_percent' => Friend::FRIEND_MULTIPLIER * 100,
+            'friend_of_friend_percent' => Friend::FRIEND_OF_FRIEND_MULTIPLIER * 100
         ], 200);
     }
 
     public function claimResponse(User $user): JsonResponse
     {
-        return response()->json(['status' => true], 200);
+        $claimEarnings = $user->friends()->sum('earnings');
+
+        if ($claimEarnings > 0) {
+
+            $user->friends()->update([
+                'earnings' => 0
+            ]);
+
+            (new BalanceService)->addEarnings($user, $claimEarnings, referrable: false);
+
+            return response()->json(['status' => true], 200);
+        }
+
+        return response()->json([
+            'status' => false,
+            'message' => 'Zero earnings cannot be claimed'
+        ], 200);
     }
 
     public function getUserFriendsPagination(User $user, int $pageSize, ?string $cursor = null): CursorPaginator

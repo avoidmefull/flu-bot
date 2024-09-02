@@ -9,29 +9,27 @@ class UserService
 {
     public function indexResponse(User $user): JsonResponse
     {
-        $body = [
+        return response()->json([
             'status' => true,
             'user' => $user
-        ];
-
-        return response()->json($body, 200);
+        ], 200);
     }
 
     public function balanceResponse(User $user): JsonResponse
     {
-        $body = [
+        $bodyResponse = [
             'status' => true,
-            'balance' => $user->balance()->first()->amount,
-            'tickets' => $user->game()->first()->tickets,
+            'balance' => ($balance = $user->balance()->first())->amount,
+            'tickets' => $balance->game_tickets,
             'timestamp' => now()->timestamp
         ];
 
         $farming = $user->farming()->first();
 
         if ($farming->start_time) {
-            $body['farming'] = $farming;
+            $bodyResponse['farming'] = $farming;
         }
 
-        return response()->json($body, 200);
+        return response()->json($bodyResponse, 200);
     }
 }

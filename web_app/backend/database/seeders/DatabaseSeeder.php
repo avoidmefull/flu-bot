@@ -17,8 +17,8 @@ class DatabaseSeeder extends Seeder
     {
 
         /* User::factory(1)
-            ->has(Balance::factory(), 'balance')
-            ->hasMany(Friend::factory(5), 'friends')
+            ->has(Balance::factory())
+            ->hasMany(Friend::factory(5))
             ->create(); */
 
         User::factory(1)

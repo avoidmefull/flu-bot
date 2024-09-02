@@ -10,7 +10,6 @@ class FarmingService
 {
     public function startResponse(User $user): JsonResponse
     {
-
         $farming = $user->farming()->first();
 
         if ($farming->start_time) {
@@ -22,11 +21,11 @@ class FarmingService
 
         $now = now();
 
-        $farming->update([
-            'count' => $farming->count + 1,
-            'start_time' => $now,
-            'end_time' => $now->copy()->addSeconds($farming->duration)
-        ]);
+        $farming->count += 1;
+        $farming->start_time = $now;
+        $farming->end_time = $now->copy()->addSeconds($farming->duration);
+
+        $user->farming()->save($farming);
 
         return response()->json([
             'status' => true,
@@ -36,7 +35,6 @@ class FarmingService
 
     public function claimResponse(User $user): JsonResponse
     {
-
         $farming = $user->farming()->first();
 
         if (!$farming->start_time) {
@@ -53,19 +51,19 @@ class FarmingService
             ], 400);
         }
 
-        $balance = $farming->balance;
+        $earnings = $farming->earnings;
 
-        $farming->update([
-            'total_earnings' => $farming->total_earnings + $balance,
-            'start_time' => null,
-            'end_time' => null
-        ]);
+        $farming->total_earnings += $earnings;
+        $farming->start_time = null;
+        $farming->end_time = null;
 
-        (new BalanceService)->addBalance($user, $balance);
+        $user->farming()->save($farming);
+
+        (new BalanceService)->addEarnings($user, $earnings);
 
         return response()->json([
             'status' => true,
-            'balance' => $balance
+            'earnings' => $earnings
         ], 200);
     }
 }

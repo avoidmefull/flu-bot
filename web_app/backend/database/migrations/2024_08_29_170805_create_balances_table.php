@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('balances', function (Blueprint $table) {
             $table->foreignUuid('user_id')->constrained('users')->cascadeOnDelete();
             $table->float('amount', 3)->default(0);
+            $table->unsignedInteger('game_tickets')->default(0);
         });
     }
 

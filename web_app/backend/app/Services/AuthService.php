@@ -3,15 +3,52 @@
 namespace App\Services;
 
 use App\Models\User;
+use DefStudio\Telegraph\Facades\Telegraph;
 use DefStudio\Telegraph\Models\TelegraphBot;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection as BaseCollection;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class AuthService
 {
+    private static ?TelegraphBot $telegraphBot = null;
+
+    public function loginResponse(string $initData): JsonResponse
+    {
+        $telegramData = $this->getTelegramData($initData);
+
+        if ($telegramData) {
+
+            $user = $this->getUserFromTelegramData($telegramData);
+
+            $this->storeUserAvatar($user);
+
+            $user->tokens()->delete();
+
+            $token = $user->createToken('access-token')->plainTextToken;
+
+            return response()->json([
+                'status' => true,
+                'user' => $user,
+                'token' => $token
+            ], 200);
+        }
+
+        return response()->json([
+            'status' => false,
+            'message' => 'Telegram unauthorized'
+        ], 401);
+    }
+
+    private static function getTelegraphBot(): ?TelegraphBot
+    {
+        return self::$telegraphBot ?? (self::$telegraphBot = TelegraphBot::first());
+    }
+
     public function getTelegramData(string $initData): ?BaseCollection
     {
-        $bot = TelegraphBot::first();
+        $bot = $this->getTelegraphBot();
 
         if (!$bot) {
             return null;
@@ -51,7 +88,6 @@ class AuthService
 
             $user->balance()->create();
             $user->farming()->create();
-            $user->game()->create();
 
             /**
              * Referral connection
@@ -74,5 +110,39 @@ class AuthService
         }
 
         return $user;
+    }
+
+    public function storeUserAvatar(User $user): bool
+    {
+        $bot = $this->getTelegraphBot();
+
+        if (!$bot) {
+            return false;
+        }
+
+        $telegraphFacade = Telegraph::bot($bot);
+
+        $userProfilePhotos = $telegraphFacade->userProfilePhotos($user->telegram_id)->send();
+
+        if ($userProfilePhotos->telegraphOk()) {
+
+            $photos = $userProfilePhotos->collect('result')->get('photos');
+
+            if ($photos) {
+
+                $photos = array_shift($photos);
+
+                $photo = array_pop($photos);
+
+                if (isset($photo['file_id'])) {
+
+                    Telegraph::store($photo['file_id'], Storage::disk('avatars')->path(''), $user->avatar_uuid);
+
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 }

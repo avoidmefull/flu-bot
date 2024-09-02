@@ -60,9 +60,9 @@ class User extends Authenticatable
         return $this->hasOne(Farming::class);
     }
 
-    public function game(): HasOne
+    public function games(): HasMany
     {
-        return $this->hasOne(Game::class);
+        return $this->hasMany(Game::class);
     }
 
     public function inviter(): HasOne

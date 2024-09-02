@@ -9,49 +9,56 @@ class GameService
 {
     public function startResponse(User $user): JsonResponse
     {
-        $game = $user->game()->first();
+        $balance = $user->balance()->first();
 
-        if ($game->tickets < 1) {
+        if ($balance->game_tickets < 1) {
             return response()->json([
                 'status' => false,
                 'message' => 'No tickets available'
             ], 400);
         }
 
-        $now = now();
-
-        $game->update([
-            'count' => $game->count + 1,
-            'tickets' => $game->tickets - 1,
-            'start_time' => $now
+        $user->balance()->update([
+            'game_tickets' => $balance->game_tickets - 1
         ]);
+
+        $game = $user->games()->create();
 
         return response()->json([
             'status' => true,
-            'timestamp' => $now->timestamp
+            'game' => [
+                'id' => $game->id
+            ]
         ], 200);
     }
 
-    public function claimResponse(User $user, float $score): JsonResponse
+    public function claimResponse(User $user, string $gameId, float $score): JsonResponse
     {
-        $game = $user->game()->first();
+        $game = $user->games()->find($gameId);
 
-        if (!$game->start_time) {
+        if (!$game) {
             return response()->json([
                 'status' => false,
-                'message' => 'Game is not started'
+                'message' => 'Game not found'
             ], 400);
         }
 
-        $game->update([
-            'total_earnings' => $game->total_earnings + $score,
-            'start_time' => null
-        ]);
+        if ($game->score) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Game is already over'
+            ], 400);
+        }
 
-        (new BalanceService)->addBalance($user, $score);
+        $game->score = $score;
+
+        $user->games()->save($game);
+
+        (new BalanceService)->addEarnings($user, $score);
 
         return response()->json([
-            'status' => true
+            'status' => true,
+            'earnings' => $game->score
         ], 200);
     }
 }

@@ -2,33 +2,43 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Game extends Model
 {
-    use HasFactory;
-
-    protected $primaryKey = null;
-
-    public $incrementing = false;
-
-    public $timestamps = false;
+    use HasUuids, HasFactory;
 
     protected $fillable = [
         'user_id',
-        'count',
-        'total_earnings',
-        'start_time'
+        'score'
     ];
 
     protected $hidden = [
         'user_id',
-        'count',
-        'total_earnings'
+        'score',
+        'created_at',
+        'updated_at'
     ];
 
     protected $casts = [
-        'start_time' => 'timestamp'
+        'created_at' => 'timestamp',
+        'updated_at' => 'timestamp'
     ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    /*public function setScoreAttribute(?int $score): void
+    {
+        if ($score) {
+            $this->makeVisible('score');
+        }
+
+        $this->attributes['score'] = $score;
+    }*/
 }

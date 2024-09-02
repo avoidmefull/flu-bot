@@ -14,6 +14,7 @@ class ClaimGameRequest extends ApiRequest
     public function rules(): array
     {
         return [
+            'game_id' => ['required', 'string'],
             'score' => ['required', 'numeric']
         ];
     }

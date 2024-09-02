@@ -4,14 +4,15 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
 
 class Friend extends Model
 {
     use HasFactory;
 
-    public const FRIENDS_MULTIPLIER = 0.1;
-    public const FRIENDS_OF_FRIENDS_MULTIPLIER = 0.025;
+    public const FRIEND_MULTIPLIER = 0.1;
+    public const FRIEND_OF_FRIEND_MULTIPLIER = 0.025;
 
     protected $primaryKey = null;
 
@@ -36,7 +37,7 @@ class Friend extends Model
         'updated_at' => 'timestamp'
     ];
 
-    public function getAvatarAttribute(?string $avatar): string
+    public function getAvatarAttribute(?string $avatar = null): string
     {
         $storage = Storage::disk('avatars');
 

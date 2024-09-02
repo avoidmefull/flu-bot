@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests\Api\v1;
 
-use Illuminate\Foundation\Http\FormRequest;
+use App\Http\Requests\ApiRequest;
 
-class PaginationFriendRequest extends FormRequest
+class PaginationFriendRequest extends ApiRequest
 {
     /**
      * Get the validation rules that apply to the request.

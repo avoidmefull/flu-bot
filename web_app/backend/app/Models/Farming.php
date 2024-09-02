@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Farming extends Model
 {
@@ -26,8 +27,7 @@ class Farming extends Model
     protected $hidden = [
         'user_id',
         'count',
-        'total_earnings',
-        'duration'
+        'total_earnings'
     ];
 
     protected $casts = [
@@ -36,14 +36,18 @@ class Farming extends Model
     ];
 
     protected $appends = [
-        'duration',
         'earnings_rate',
-        'balance'
+        'earnings'
     ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 
     public function getDurationAttribute(): int
     {
-        return 60 * 60 * 8;
+        return 45; // return 60 * 60 * 8;
     }
 
     public function getEarningsRateAttribute(): float
@@ -51,7 +55,7 @@ class Farming extends Model
         return 0.002;
     }
 
-    public function getBalanceAttribute(): float
+    public function getEarningsAttribute(): float
     {
 
         if ($this->start_time) {
@@ -61,6 +65,6 @@ class Farming extends Model
             return round($timeLeft * $this->earnings_rate, 3);
         }
 
-        return 0.0;
+        return 0;
     }
 }

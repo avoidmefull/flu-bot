@@ -14,6 +14,6 @@ class ApiRequest extends FormRequest
             'status' => false,
             'message' => 'Validation failed',
             'errors' => $validator->errors()
-        ], 422));
+        ], 400));
     }
 }
