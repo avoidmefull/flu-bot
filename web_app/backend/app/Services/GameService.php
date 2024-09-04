@@ -52,7 +52,7 @@ class GameService
 
         $game->score = $score;
 
-        $user->games()->save($game);
+        $game->save();
 
         (new BalanceService)->addEarnings($user, $score);
 

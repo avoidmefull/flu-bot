@@ -18,7 +18,6 @@ class Game extends Model
 
     protected $hidden = [
         'user_id',
-        'score',
         'created_at',
         'updated_at'
     ];
@@ -35,9 +34,7 @@ class Game extends Model
 
     /*public function setScoreAttribute(?int $score): void
     {
-        if ($score) {
-            $this->makeVisible('score');
-        }
+        $this->makeHiddenIf($score === null, 'score');
 
         $this->attributes['score'] = $score;
     }*/

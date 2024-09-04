@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -17,11 +18,7 @@ class Farming extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'user_id',
-        'count',
-        'total_earnings',
-        'start_time',
-        'end_time'
+        'user_id'
     ];
 
     protected $hidden = [
@@ -40,6 +37,13 @@ class Farming extends Model
         'earnings'
     ];
 
+    protected function setKeysForSaveQuery($query): Builder
+    {
+        $query->where('user_id', $this->getAttribute('user_id'));
+
+        return $query;
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
@@ -47,7 +51,7 @@ class Farming extends Model
 
     public function getDurationAttribute(): int
     {
-        return 45; // return 60 * 60 * 8;
+        return 5; // return 60 * 60 * 8;
     }
 
     public function getEarningsRateAttribute(): float

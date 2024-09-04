@@ -25,7 +25,7 @@ class FarmingService
         $farming->start_time = $now;
         $farming->end_time = $now->copy()->addSeconds($farming->duration);
 
-        $user->farming()->save($farming);
+        $farming->save();
 
         return response()->json([
             'status' => true,
@@ -57,7 +57,7 @@ class FarmingService
         $farming->start_time = null;
         $farming->end_time = null;
 
-        $user->farming()->save($farming);
+        $farming->save();
 
         (new BalanceService)->addEarnings($user, $earnings);
 

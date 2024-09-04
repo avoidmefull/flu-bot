@@ -13,7 +13,7 @@ return [
      * Sets Telegraph messages default parse mode
      * allowed values: html|markdown|MarkdownV2
      */
-    'default_parse_mode' => Telegraph::PARSE_HTML,
+    'default_parse_mode' => Telegraph::PARSE_MARKDOWN,
 
     'webhook' => [
         /*
@@ -47,7 +47,7 @@ return [
          * If enabled, unknown webhook commands are
          * reported as exception in application logs
          */
-        'report_unknown_commands' => true,
+        'report_unknown_commands' => false,
 
         /*
          * If enabled, Telegraph dumps received

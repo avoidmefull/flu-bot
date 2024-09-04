@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\AsCollection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -32,8 +33,18 @@ class UserTask extends Model
         'specs' => AsCollection::class,
         'hidden' => 'boolean',
         'created_at' => 'timestamp',
-        'updated_at' => 'timestamp',
+        'updated_at' => 'timestamp'
     ];
+
+    protected function setKeysForSaveQuery($query): Builder
+    {
+        $query->where([
+            'user_id' => $this->getAttribute('user_id'),
+            'task_id' => $this->getAttribute('task_id')
+        ]);
+
+        return $query;
+    }
 
     public function user(): BelongsTo
     {

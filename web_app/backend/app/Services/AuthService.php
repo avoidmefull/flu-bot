@@ -12,7 +12,7 @@ use Illuminate\Support\Str;
 
 class AuthService
 {
-    private static ?TelegraphBot $telegraphBot = null;
+    private static ?TelegraphBot $telegraphBot;
 
     public function loginResponse(string $initData): JsonResponse
     {
@@ -100,7 +100,9 @@ class AuthService
                     $inviter = User::where('referral_token', $matches[1])->first();
 
                     if ($inviter) {
-                        $user->inviter()->create(['inviter_id' => $inviter->id]);
+                        $user->inviter()->create([
+                            'inviter_id' => $inviter->id
+                        ]);
                     }
                 }
             }

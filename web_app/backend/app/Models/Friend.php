@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -20,9 +21,7 @@ class Friend extends Model
 
     protected $fillable = [
         'user_id',
-        'inviter_id',
-        'earnings',
-        'total_earnings'
+        'inviter_id'
     ];
 
     protected $hidden = [
@@ -36,6 +35,21 @@ class Friend extends Model
         'created_at' => 'timestamp',
         'updated_at' => 'timestamp'
     ];
+
+    protected function setKeysForSaveQuery($query): Builder
+    {
+        $query->where([
+            'user_id' => $this->getAttribute('user_id'),
+            'inviter_id' => $this->getAttribute('inviter_id')
+        ]);
+
+        return $query;
+    }
+
+    public function user(bool $isInviter = false): BelongsTo
+    {
+        return $this->belongsTo(User::class, $isInviter ? 'inviter_id' : 'user_id');
+    }
 
     public function getAvatarAttribute(?string $avatar = null): string
     {

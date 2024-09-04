@@ -43,7 +43,7 @@ class User extends Authenticatable
 
     protected $casts = [
         'created_at' => 'timestamp',
-        'updated_at'=> 'timestamp'
+        'updated_at' => 'timestamp'
     ];
 
     protected $appends = [
@@ -90,7 +90,7 @@ class User extends Authenticatable
             ->get();
     }
 
-    public function getAvatarAttribute() : string
+    public function getAvatarAttribute(): string
     {
 
         $storage = Storage::disk('avatars');

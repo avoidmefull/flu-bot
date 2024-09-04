@@ -2,7 +2,6 @@
 
 namespace App\Telegram;
 
-use DefStudio\Telegraph\Facades\Telegraph;
 use DefStudio\Telegraph\Handlers\WebhookHandler;
 use DefStudio\Telegraph\Keyboard\{Button, Keyboard};
 

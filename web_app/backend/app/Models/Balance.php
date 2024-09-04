@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -17,14 +18,19 @@ class Balance extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'user_id',
-        'amount',
-        'game_tickets'
+        'user_id'
     ];
 
     protected $hidden = [
         'user_id'
     ];
+
+    protected function setKeysForSaveQuery($query): Builder
+    {
+        $query->where('user_id', $this->getAttribute('user_id'));
+
+        return $query;
+    }
 
     public function user(): BelongsTo
     {
