@@ -9,7 +9,7 @@ import CurrencyIcon from "shared/assets/icons/currencyIcon.svg";
 import { getServerResponse } from "./fetch";
 import FriendIcon from "shared/assets/icons/gameIcon.svg";
 import { DownModalWindow } from "widgets/DownModalWindow";
-import { PageLoader } from "pages/PageLoader"; // Import your loader component
+import { PageLoader } from "pages/PageLoader"; 
 
 interface Friend {
     name: string;
@@ -30,7 +30,7 @@ interface FriendsPageProps {
 
 const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
     const [data, setData] = useState<ServerResponse | null>(null);
-    const [loading, setLoading] = useState(true); // Add loading state
+    const [loading, setLoading] = useState(true); 
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     const handleInviteClick = () => {

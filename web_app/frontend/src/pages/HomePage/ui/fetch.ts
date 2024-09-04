@@ -1,5 +1,5 @@
 import axios from "axios";
-import settings from "../../../../settings.json";
+import settings from "@settings";
 
 export const authenticateUser = async (initData: string) => {
     try {
@@ -10,5 +10,58 @@ export const authenticateUser = async (initData: string) => {
     } catch (error) {
         console.error("Authentication error: ", error);
         throw error;
+    }
+};
+
+export const getUserBalance = async (token: string) => {
+    try {
+        const response = await axios.get(`${settings.API_HOST}/user/balance`, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+                Accept: "application/json",
+                "ngrok-skip-browser-warning": true,
+            },
+        });
+        return response.data;
+    } catch (error) {
+        console.error("Error in getting balance: ", error);
+    }
+};
+
+export const startFarming = async (token: string) => {
+    try {
+        const response = await axios.post(
+            `${settings.API_HOST}/farming/start`,
+            null,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    Accept: "application/json",
+                    "ngrok-skip-browser-warning": true,
+                },
+            }
+        );
+        return response.data;
+    } catch (error) {
+        console.error("Error with start farming: ", error);
+    }
+};
+
+export const claimFarming = async (token: string) => {
+    try {
+        const response = await axios.post(
+            `${settings.API_HOST}/farming/claim`,
+            null,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    Accept: "application/json",
+                    "ngrok-skip-browser-warning": true,
+                },
+            }
+        );
+        return response.data;
+    } catch (error) {
+        console.error("Error with start farming: ", error);
     }
 };

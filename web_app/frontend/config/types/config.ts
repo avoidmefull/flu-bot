@@ -17,5 +17,5 @@ export interface BuildOptions {
     paths: BuildPath;
     port: number;
     isDev?: boolean;
-    plugins?: Plugin[]
+    alias?: { [key: string]: string };
 }

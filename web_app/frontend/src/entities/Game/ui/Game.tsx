@@ -1,14 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react';
-import useEventListener from '@use-it/event-listener';
-import * as constants from './constants';
-import { Circle, Rectangle } from '../model/types/gameSchema';
-import EndDialog from './EndDialog';
-import backgroundImageSrc from 'shared/assets/gameImgs/background.png';
-import groundImageSrc from 'shared/assets/gameImgs/ground.png';
-import birdWingsUpImageSrc from 'shared/assets/gameImgs/birdWingsUp.png';
-import birdWingsDownImageSrc from 'shared/assets/gameImgs/birdWingsDown.png';
-import pipeImageSrc from 'shared/assets/gameImgs/pipe.png';
-import styles from './Game.module.scss';
+import React, { useEffect, useRef, useState } from "react";
+import useEventListener from "@use-it/event-listener";
+import * as constants from "./constants";
+import { Circle, Rectangle } from "../model/types/gameSchema";
+import EndDialog from "./EndDialog";
+import backgroundImageSrc from "shared/assets/gameImgs/background.png";
+import groundImageSrc from "shared/assets/gameImgs/ground.png";
+import birdWingsUpImageSrc from "shared/assets/gameImgs/birdWingsUp.png";
+import birdWingsDownImageSrc from "shared/assets/gameImgs/birdWingsDown.png";
+import pipeImageSrc from "shared/assets/gameImgs/pipe.png";
+import styles from "./Game.module.scss";
+import { useDispatch, useSelector } from "react-redux";
+import { openModal } from "../model/slice/gameSlice";
 
 let groundX = 0;
 let birdX = 60;
@@ -18,43 +20,57 @@ let pipeGapBottomY = constants.PIPE_HEIGHT;
 let pipeX = constants.CANVAS_WIDTH;
 
 const checkCollision = (circle: Circle, rect: Rectangle) => {
-  if ((circle.x + circle.radius) >= rect.x && (circle.x - circle.radius) <= (rect.x + rect.width)) {
-    if ((circle.y + circle.radius) >= rect.y && (circle.y - circle.radius) <= (rect.y + rect.height)) {
-      return true;
+    if (
+        circle.x + circle.radius >= rect.x &&
+        circle.x - circle.radius <= rect.x + rect.width
+    ) {
+        if (
+            circle.y + circle.radius >= rect.y &&
+            circle.y - circle.radius <= rect.y + rect.height
+        ) {
+            return true;
+        }
     }
-  }
-  return false;
+    return false;
 };
 
 const touchedPipe = () => {
-  const birdHitbox: Circle = {
-    x: birdX + (constants.BIRD_WIDTH / 2),
-    y: birdY + (constants.BIRD_HEIGHT / 2) + 5,
-    radius: 20,
-  };
+    const birdHitbox: Circle = {
+        x: birdX + constants.BIRD_WIDTH / 2,
+        y: birdY + constants.BIRD_HEIGHT / 2 + 5,
+        radius: 20,
+    };
 
-  const upperPipe: Rectangle = {
-    x: pipeX,
-    y: 0,
-    width: constants.PIPE_WIDTH,
-    height: pipeGapBottomY,
-  };
+    const upperPipe: Rectangle = {
+        x: pipeX,
+        y: 0,
+        width: constants.PIPE_WIDTH,
+        height: pipeGapBottomY,
+    };
 
-  const lowerPipe: Rectangle = {
-    x: pipeX,
-    y: pipeGapBottomY + constants.PIPE_GAP,
-    width: constants.PIPE_WIDTH,
-    height: (constants.CANVAS_HEIGHT - constants.HEIGHT_GROUND) - (pipeGapBottomY + constants.PIPE_GAP),
-  };
+    const lowerPipe: Rectangle = {
+        x: pipeX,
+        y: pipeGapBottomY + constants.PIPE_GAP,
+        width: constants.PIPE_WIDTH,
+        height:
+            constants.CANVAS_HEIGHT -
+            constants.HEIGHT_GROUND -
+            (pipeGapBottomY + constants.PIPE_GAP),
+    };
 
-  return checkCollision(birdHitbox, upperPipe) || checkCollision(birdHitbox, lowerPipe);
+    return (
+        checkCollision(birdHitbox, upperPipe) ||
+        checkCollision(birdHitbox, lowerPipe)
+    );
 };
 
-const fallOut = () => (birdY + constants.BIRD_HEIGHT) > (constants.CANVAS_HEIGHT - constants.HEIGHT_GROUND);
+const fallOut = () =>
+    birdY + constants.BIRD_HEIGHT >
+    constants.CANVAS_HEIGHT - constants.HEIGHT_GROUND;
 
 const reset = () => {
-  hasStarted = false;
-  hasFinished = true;
+    hasStarted = false;
+    hasFinished = true;
 };
 
 let hasStarted = false;
@@ -62,177 +78,237 @@ let hasFinished = false;
 let canGetScore = true;
 
 const Game: React.FC = () => {
-  const [showModal, setShowModal] = useState<boolean>(false);
-  const [imagesLoaded, setImagesLoaded] = useState<boolean>(false);
-  const [backgroundImage, setBackgroundImage] = useState<HTMLImageElement | null>(null);
-  const [groundImage, setGroundImage] = useState<HTMLImageElement | null>(null);
-  const [currentBirdImage, setCurrentBirdImage] = useState<string>(birdWingsUpImageSrc);
-  const [pipeImage, setPipeImage] = useState<HTMLImageElement | null>(null);
-  const [score, setScore] = useState<number>(0);
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const birdRef = useRef<HTMLDivElement>(null);
+    const [imagesLoaded, setImagesLoaded] = useState<boolean>(false);
+    const [backgroundImage, setBackgroundImage] =
+        useState<HTMLImageElement | null>(null);
+    const [groundImage, setGroundImage] = useState<HTMLImageElement | null>(
+        null
+    );
+    const [currentBirdImage, setCurrentBirdImage] =
+        useState<string>(birdWingsUpImageSrc);
+    const [pipeImage, setPipeImage] = useState<HTMLImageElement | null>(null);
+    const [score, setScore] = useState<number>(0);
+    const canvas = useRef<HTMLCanvasElement>(null);
+    const birdRef = useRef<HTMLDivElement>(null);
+    const downModalState = useSelector((state: any) => state.game.showModal);
+    const dispatch = useDispatch();
 
-  useEffect(() => {
-    const background = new Image();
-    const ground = new Image();
-    const pipe = new Image();
-    let loadedCount = 0;
+    useEffect(() => {
+        const background = new Image();
+        const ground = new Image();
+        const pipe = new Image();
+        let loadedCount = 0;
 
-    const handleImageLoad = () => {
-      loadedCount += 1;
-      if (loadedCount === 3) {
-        setImagesLoaded(true);
-      }
-    };
-
-    background.src = backgroundImageSrc;
-    ground.src = groundImageSrc;
-    pipe.src = pipeImageSrc;
-
-    background.onload = () => {
-      setBackgroundImage(background);
-      handleImageLoad();
-    };
-    ground.onload = () => {
-      setGroundImage(ground);
-      handleImageLoad();
-    };
-    pipe.onload = () => {
-      setPipeImage(pipe);
-      handleImageLoad();
-    };
-
-    background.onerror = () => console.error('Failed to load background image');
-    ground.onerror = () => console.error('Failed to load ground image');
-    pipe.onerror = () => console.error('Failed to load pipe image');
-  }, []);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentBirdImage(prevImage => 
-        prevImage === birdWingsUpImageSrc ? birdWingsDownImageSrc : birdWingsUpImageSrc
-      );
-    }, 300);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  const jump = () => {
-    if (hasFinished) {
-      return;
-    }
-    if (!hasStarted) {
-      hasStarted = true;
-    }
-    birdYSpeed = -constants.JUMP_SPEED;
-  };
-
-  const handler = (key: any) => {
-    if (hasFinished) {
-      return;
-    }
-    if (key.code === 'Space') {
-      if (!hasStarted) {
-        hasStarted = true;
-      }
-      jump();
-    }
-  };
-
-  useEventListener('keypress', handler);
-
-  const draw = (context: CanvasRenderingContext2D) => {
-    context.clearRect(0, 0, constants.CANVAS_WIDTH, constants.CANVAS_HEIGHT);
-    if (backgroundImage && groundImage && pipeImage) {
-      context.drawImage(backgroundImage, 0, 0, constants.CANVAS_WIDTH, constants.CANVAS_HEIGHT);
-      context.drawImage(groundImage, groundX, constants.GROUND_Y, constants.GROUND_WIDTH, constants.GROUND_HEIGHT);
-      context.drawImage(groundImage, groundX + constants.CANVAS_WIDTH, constants.GROUND_Y, constants.GROUND_WIDTH, constants.GROUND_HEIGHT);
-
-      // Draw upper pipe flipped
-      context.save();
-      context.translate(pipeX + constants.PIPE_WIDTH / 2, pipeGapBottomY / 2);
-      context.scale(1, -1);
-      context.drawImage(pipeImage, -constants.PIPE_WIDTH / 2, -pipeGapBottomY / 2, constants.PIPE_WIDTH, pipeGapBottomY);
-      context.restore();
-
-      // Draw lower pipe
-      context.drawImage(pipeImage, pipeX, pipeGapBottomY + constants.PIPE_GAP, constants.PIPE_WIDTH, (constants.CANVAS_HEIGHT - constants.HEIGHT_GROUND) - (pipeGapBottomY + constants.PIPE_GAP));
-    }
-
-    // Update bird position and size
-    const birdHeight = (constants.BIRD_HEIGHT / constants.CANVAS_HEIGHT) * 150; // % of canvas height
-    const birdWidth = (constants.BIRD_WIDTH / constants.CANVAS_WIDTH) * 150; // % of canvas width
-    const birdTop = (birdY / constants.CANVAS_HEIGHT) * 100; // % of canvas height
-    const birdLeft = (birdX / constants.CANVAS_WIDTH) * 100; // % of canvas width
-
-    if (birdRef.current) {
-      birdRef.current.style.setProperty('--bird-height', `${birdHeight * 1.5}vh`);
-      birdRef.current.style.setProperty('--bird-width', `${birdWidth * 1.5}vw`);
-      birdRef.current.style.setProperty('--bird-top', `${birdTop}vh`);
-      birdRef.current.style.setProperty('--bird-left', `${birdLeft}vw`);
-    }
-
-  };
-
-  useEffect(() => {
-    if (canvas.current && imagesLoaded) {
-      const context = canvas.current.getContext("2d");
-      if (context) {
-        const interval = setInterval(() => {
-          if (touchedPipe() || fallOut() || birdY < 0) {
-            const bestScore = parseInt(localStorage.getItem('bestScore') || '0');
-            if (score > bestScore) {
-              localStorage.setItem('bestScore', score.toString());
+        const handleImageLoad = () => {
+            loadedCount += 1;
+            if (loadedCount === 3) {
+                setImagesLoaded(true);
             }
-            setShowModal(true);
-            reset();
-          }
+        };
 
-          if (canGetScore && (birdX > pipeX + constants.PIPE_WIDTH)) {
-            canGetScore = false;
-            setScore(score => score + 1);
-          }
+        background.src = backgroundImageSrc;
+        ground.src = groundImageSrc;
+        pipe.src = pipeImageSrc;
 
-          draw(context);
+        background.onload = () => {
+            setBackgroundImage(background);
+            handleImageLoad();
+        };
+        ground.onload = () => {
+            setGroundImage(ground);
+            handleImageLoad();
+        };
+        pipe.onload = () => {
+            setPipeImage(pipe);
+            handleImageLoad();
+        };
 
-          if (!hasStarted) {
-            return;
-          }
+        background.onerror = () =>
+            console.error("Failed to load background image");
+        ground.onerror = () => console.error("Failed to load ground image");
+        pipe.onerror = () => console.error("Failed to load pipe image");
+    }, []);
 
-          if (pipeX < -constants.PIPE_WIDTH) {
-            pipeX = constants.CANVAS_WIDTH;
-            pipeGapBottomY = constants.PIPE_GAP * Math.random();
-            canGetScore = true;
-          }
-
-          if (groundX <= -constants.CANVAS_WIDTH) {
-            groundX = 0;
-          }
-
-          pipeX -= constants.SPEED;
-          groundX -= constants.SPEED;
-          birdY += birdYSpeed * (constants.INTERVAL / 1000);
-          birdYSpeed += constants.FALL_SPEED * (constants.INTERVAL / 1000);
-
-        }, constants.INTERVAL);
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setCurrentBirdImage((prevImage) =>
+                prevImage === birdWingsUpImageSrc
+                    ? birdWingsDownImageSrc
+                    : birdWingsUpImageSrc
+            );
+        }, 300);
 
         return () => clearInterval(interval);
-      }
-    }
-  }, [imagesLoaded]);
+    }, []);
 
-  return (
-    <div className={styles.gameContainer} onClick={jump} onKeyPress={jump}>
-      <canvas ref={canvas} width={constants.CANVAS_WIDTH} height={constants.CANVAS_HEIGHT} className={styles.canvas} />
-      <div ref={birdRef} className={styles.bird}>
-        <img src={currentBirdImage} alt="bird" className={styles.birdImage} />
-      </div>
-      <div className={styles.score}>{score}</div>
-      {showModal && (
-        <EndDialog showDialog={showModal} score={score} bestScore={1}/>
-      )}
-    </div>
-  );
+    const jump = () => {
+        if (hasFinished) {
+            return;
+        }
+        if (!hasStarted) {
+            hasStarted = true;
+        }
+        birdYSpeed = -constants.JUMP_SPEED;
+    };
+
+    const handler = (key: any) => {
+        if (hasFinished) {
+            return;
+        }
+        if (key.code === "Space") {
+            if (!hasStarted) {
+                hasStarted = true;
+            }
+            jump();
+        }
+    };
+
+    useEventListener("keypress", handler);
+
+    const draw = (context: CanvasRenderingContext2D) => {
+        context.clearRect(
+            0,
+            0,
+            constants.CANVAS_WIDTH,
+            constants.CANVAS_HEIGHT
+        );
+        if (backgroundImage && groundImage && pipeImage) {
+            context.drawImage(
+                backgroundImage,
+                0,
+                0,
+                constants.CANVAS_WIDTH,
+                constants.CANVAS_HEIGHT
+            );
+            context.drawImage(
+                groundImage,
+                groundX,
+                constants.GROUND_Y,
+                constants.GROUND_WIDTH,
+                constants.GROUND_HEIGHT
+            );
+            context.drawImage(
+                groundImage,
+                groundX + constants.CANVAS_WIDTH,
+                constants.GROUND_Y,
+                constants.GROUND_WIDTH,
+                constants.GROUND_HEIGHT
+            );
+
+            context.save();
+            context.translate(
+                pipeX + constants.PIPE_WIDTH / 2,
+                pipeGapBottomY / 2
+            );
+            context.scale(1, -1);
+            context.drawImage(
+                pipeImage,
+                -constants.PIPE_WIDTH / 2,
+                -pipeGapBottomY / 2,
+                constants.PIPE_WIDTH,
+                pipeGapBottomY
+            );
+            context.restore();
+
+            context.drawImage(
+                pipeImage,
+                pipeX,
+                pipeGapBottomY + constants.PIPE_GAP,
+                constants.PIPE_WIDTH,
+                constants.CANVAS_HEIGHT -
+                    constants.HEIGHT_GROUND -
+                    (pipeGapBottomY + constants.PIPE_GAP)
+            );
+        }
+
+        const birdHeight =
+            (constants.BIRD_HEIGHT / constants.CANVAS_HEIGHT) * 150; // % of canvas height
+        const birdWidth = (constants.BIRD_WIDTH / constants.CANVAS_WIDTH) * 150; // % of canvas width
+        const birdTop = (birdY / constants.CANVAS_HEIGHT) * 100; // % of canvas height
+        const birdLeft = (birdX / constants.CANVAS_WIDTH) * 100; // % of canvas width
+
+        if (birdRef.current) {
+            birdRef.current.style.setProperty(
+                "--bird-height",
+                `${birdHeight * 1.5}vh`
+            );
+            birdRef.current.style.setProperty(
+                "--bird-width",
+                `${birdWidth * 1.5}vw`
+            );
+            birdRef.current.style.setProperty("--bird-top", `${birdTop}vh`);
+            birdRef.current.style.setProperty("--bird-left", `${birdLeft}vw`);
+        }
+    };
+
+    useEffect(() => {
+        if (canvas.current && imagesLoaded) {
+            const context = canvas.current.getContext("2d");
+            if (context) {
+                const interval = setInterval(() => {
+                    if (touchedPipe() || fallOut() || birdY < 0) {
+                        const bestScore = parseInt(
+                            localStorage.getItem("bestScore") || "0"
+                        );
+                        if (score > bestScore) {
+                            localStorage.setItem("bestScore", score.toString());
+                        }
+                        dispatch(openModal());
+                        reset();
+                    }
+
+                    if (canGetScore && birdX > pipeX + constants.PIPE_WIDTH) {
+                        canGetScore = false;
+                        setScore((score) => score + 1);
+                    }
+
+                    draw(context);
+
+                    if (!hasStarted) {
+                        return;
+                    }
+
+                    if (pipeX < -constants.PIPE_WIDTH) {
+                        pipeX = constants.CANVAS_WIDTH;
+                        pipeGapBottomY = constants.PIPE_GAP * Math.random();
+                        canGetScore = true;
+                    }
+
+                    if (groundX <= -constants.CANVAS_WIDTH) {
+                        groundX = 0;
+                    }
+
+                    pipeX -= constants.SPEED;
+                    groundX -= constants.SPEED;
+                    birdY += birdYSpeed * (constants.INTERVAL / 1000);
+                    birdYSpeed +=
+                        constants.FALL_SPEED * (constants.INTERVAL / 1000);
+                }, constants.INTERVAL);
+
+                return () => clearInterval(interval);
+            }
+        }
+    }, [imagesLoaded]);
+
+    return (
+        <div className={styles.gameContainer} onClick={jump} onKeyPress={jump}>
+            <canvas
+                ref={canvas}
+                width={constants.CANVAS_WIDTH}
+                height={constants.CANVAS_HEIGHT}
+                className={styles.canvas}
+            />
+            <div ref={birdRef} className={styles.bird}>
+                <img
+                    src={currentBirdImage}
+                    alt="bird"
+                    className={styles.birdImage}
+                />
+            </div>
+            <div className={styles.score}>{score}</div>
+            {downModalState && <EndDialog score={score} bestScore={1} />}
+        </div>
+    );
 };
 
 export default Game;

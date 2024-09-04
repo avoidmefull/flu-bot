@@ -1,45 +1,52 @@
 .gameContainer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100vw;
-  height: 100vh;
-  background-color: black;
-  overflow: hidden;
-  position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+    background-color: black;
+    overflow: hidden;
+    position: relative;
 }
 
 .canvas {
-  display: block;
-  width: 100vw;
-  height: 100vh;
+    display: block;
+    width: 100vw;
+    height: 100vh;
 }
 
 .bird {
-  max-width: 10vw;
-  max-height: 10vw;
-  position: absolute;
-  width: var(--bird-width);
-  height: var(--bird-height);
-  top: var(--bird-top);
-  left: var(--bird-left);
-  pointer-events: none;
+    max-width: 10vw;
+    max-height: 10vw;
+    position: absolute;
+    width: var(--bird-width);
+    height: var(--bird-height);
+    top: var(--bird-top);
+    left: var(--bird-left);
+    pointer-events: none;
 }
 
 .birdImage {
-  width: 10vw; 
-  height: 10vw; 
-  object-fit: contain;
+    width: 10vw;
+    height: 10vw;
+    object-fit: contain;
 }
 
 .score {
-  position: absolute;
-  top: 5vh;
-  padding-top: 3vh;
-  left: 50%;
-  height: 10vh;
-  transform: translateX(-50%);
-  font-size: 7vw;
-  color: white;
-  pointer-events: none;
+    position: absolute;
+    top: 5vh;
+    padding-top: 3vh;
+    left: 50%;
+    height: 10vh;
+    transform: translateX(-50%);
+    font-size: 7vw;
+    color: white;
+    pointer-events: none;
+    font-family: var(--font-family-game);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.ticketCount {
+  display: flex;
+  align-items: center;
 }

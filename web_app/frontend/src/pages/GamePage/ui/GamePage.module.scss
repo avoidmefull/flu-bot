@@ -1,50 +1,41 @@
 .GamePage {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
     width: 100vw;
     height: 100vh;
     background-color: #000;
+    overflow: hidden;
 }
 
-.Game {
-    width: 100%;
-    height: 100%;
-    position: relative;
-}
-
-.GameArea {
-    width: 100%;
-    height: 100%;
-    position: relative;
+.ErrorPage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100vh;
+    width: 100vw;
+    color: white;
     background-color: #000;
+
+    h2 {
+        font-size: 24px;
+        font-family: var(--font-family-game);
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 18px;
+        color: #ff4500;
+        font-family: var(--font-family-game);
+    }
 }
 
-.Bird {
-    position: absolute;
-    width: 30px;
-    height: 30px;
-    background-color: yellow;
-}
-
-.Obstacle {
-    position: absolute;
-    width: 10px;
-    background-color: green;
-}
-
-.JumpButton {
-    position: absolute;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-}
-
-.GameOver {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: red;
+.PageLoader {
+    background-color: #000;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }

@@ -12,12 +12,15 @@ export default (env: BuildEnv) => {
     };
 
     const mode = env.mode || "development";
-    const PORT = 3000;
+    const PORT = env.port || 3000;
 
     const config: webpack.Configuration = buildWebpackConfig({
         mode: mode,
         paths: paths,
         port: PORT,
+        alias: {
+            "@settings": path.resolve(__dirname, "settings.json"),
+        },
     });
 
     return config;

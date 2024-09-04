@@ -24,6 +24,7 @@
 .ProfileSection {
     text-align: center;
     margin-bottom: 20px;
+    z-index: 1;
 }
 
 .ProfilePicture {
@@ -31,12 +32,14 @@
     height: 100px;
     border-radius: 50%;
     margin-bottom: 10px;
+    z-index: 2;
 }
 
 .Username {
     font-size: 24px;
     font-weight: 600;
     margin-bottom: 20px;
+    font-family: var(--font-family-main);
 }
 
 .Balance {
@@ -83,7 +86,7 @@
 
 .GameIcon {
     width: 50px;
-    height: 40px;
+    height: auto;
     margin-right: 15px;
 }
 
@@ -120,7 +123,7 @@
     justify-content: center;
     background-color: #000;
     position: sticky;
-    bottom: 9vh; 
+    bottom: 9vh;
     z-index: 1;
 }
 
@@ -135,7 +138,93 @@
     text-align: center;
 }
 
+.Farming {
+    width: 90%;
+    height: 9vh;
+    background-color: #333;
+    color: #ccc;
+    border: none;
+    border-radius: 8px;
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    cursor: not-allowed;
+    padding: 0 20px;
+    position: relative;
+
+    .FarmingContent {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        .FarmingContainer {
+            display: flex;
+            align-items: center;
+            margin-right: 20vw;
+        }
+    }
+
+    .BalanceIcon {
+        width: 28px;
+        height: 28px;
+        stroke: #ccc;
+        margin: 0 10px;
+    }
+
+    .Bird {
+        width: 40px;
+        height: auto;
+        filter: blur(0.3px);
+        margin-right: 20px;
+    }
+
+    .TimeLeft {
+        font-size: 18px;
+        color: #bbb;
+        position: absolute;
+        right: 20px;
+    }
+}
+
+.Claim {
+    width: 90%;
+    height: 9vh;
+    background-color: #a1e65a;
+    color: #000;
+    border: none;
+    border-radius: 12px;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease;
+    .BalanceIcon {
+        width: 28px;
+        height: 28px;
+        margin-left: 15px;
+        stroke: #000;
+    }
+}
+
 .NavbarPlaceholder {
     height: 9vh;
     width: 100%;
+}
+
+.PageLoader {
+    background-color: #000;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
