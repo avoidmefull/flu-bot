@@ -5,6 +5,8 @@ import {
     UserBaseParametrs,
     UserSchema,
     GameSchema,
+    FriendsArray,
+    FriendsBalance,
 } from "../types/userSchema";
 
 const initialState: UserSchema = {
@@ -25,6 +27,15 @@ const initialState: UserSchema = {
             message: null,
             id: null,
         },
+        friends: {
+            friendsArray: [],
+            claimBalance: {
+                claimEarnings: null,
+                referralToken: null,
+                friendPercent: null,
+                friendOfFriendPercent: null,
+            }
+        }
     },
 };
 
@@ -47,6 +58,12 @@ const userSlice = createSlice({
         setGameParametrs: (state, action: PayloadAction<GameSchema>) => {
             state.user.game = action.payload;
         },
+        setFriendsArray: (state, action: PayloadAction<FriendsArray[]>) => {
+            state.user.friends.friendsArray = action.payload;
+        },
+        setFriendsBalance: (state, action:PayloadAction<FriendsBalance>) => {
+            state.user.friends.claimBalance = action.payload;
+        }
     },
 });
 
