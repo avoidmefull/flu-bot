@@ -6,6 +6,7 @@ export interface User {
     userBaseParametrs: UserBaseParametrs;
     userBalance: UserBalance;
     game: GameSchema;
+    friends: Friends;
 }
 
 export interface UserBaseParametrs {
@@ -32,4 +33,23 @@ export interface GameSchema {
     status: boolean;
     id?: string;
     message?: string; 
+}
+
+export interface Friends {
+    friendsArray: FriendsArray[];
+    claimBalance: FriendsBalance;
+}
+
+export interface FriendsArray {
+    username: string;
+    totalFriends: number;
+    balance: number;
+    avatar: string;
+}
+
+export interface FriendsBalance {
+    claimEarnings: number;
+    referralToken: string;
+    friendPercent: number;
+    friendOfFriendPercent: number;
 }

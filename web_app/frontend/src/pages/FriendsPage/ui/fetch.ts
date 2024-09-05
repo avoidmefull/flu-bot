@@ -1,30 +1,57 @@
-export const getServerResponse = async (): Promise<any> => {
-    // Simulate a delay
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+import axios from "axios";
+import settings from "@settings";
 
-    // Simulated response
-    return {
-        totalRewards: 300000,  // Change this to test different scenarios
-        referrals: [
+export const getFriends = async (token: string) => {
+    try {
+        const response = await axios.get(`${settings.API_HOST}/friends`,
             {
-                name: 'bebra',
-                referals: 1,
-                currency: 1000,
-                img: require('shared/assets/imgs/testAvatar.jpg').default
-            },
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    Accept: "application/json",
+                    "ngrok-skip-browser-warning": true,
+                }
+            }
+        )
+        return response.data;
+    }catch(error) {
+        console.error("Error getting friends: ", error);
+        throw error;
+    }
+}
+
+export const getFriendsBalance = async (token: string) => {
+    try {
+        const response = await axios.get(`${settings.API_HOST}/friends/balance`,
             {
-                name: 'sperm',
-                referals: 30,
-                currency: 1000000,
-                img: require('shared/assets/imgs/testAvatar.jpg').default
-            },
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    Accept: "application/json",
+                    "ngrok-skip-browser-warning": true,
+                }
+            }
+        );
+        return response.data;
+    } catch (error) {
+        console.error("Error get friends balance: ", error);
+        throw error;
+    }
+}
+
+export const claimFriendsBalance = async (token: string) => {
+    try {
+        const response = await axios.post(`${settings.API_HOST}/friends/claim`,
+            null,
             {
-                name: 'abobus_monster',
-                referals: 3,
-                currency: 4000,
-                img: require('shared/assets/imgs/testAvatar.jpg').default
-            },
-        ], // Add referral objects to this array to simulate having referrals
-        referralsCount: 3, // Adjust this based on the number of referrals
-    };
-};
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    Accept: "application/json",
+                    "ngrok-skip-browser-warning": true,
+                },
+            }
+        );
+        return response.data;
+    } catch (error) {
+        console.error("Error in getting friends balance: ", error);
+        throw error;
+    }
+} 

@@ -6,32 +6,28 @@ import Lottie from "lottie-react";
 import happyFace from "shared/assets/lottieJsons/happyFace.json";
 import { Navbar } from "widgets/Navbar";
 import CurrencyIcon from "shared/assets/icons/currencyIcon.svg";
-import { getServerResponse } from "./fetch";
+import { getFriends, getFriendsBalance, claimFriendsBalance } from "./fetch";
 import FriendIcon from "shared/assets/icons/gameIcon.svg";
 import { DownModalWindow } from "widgets/DownModalWindow";
-import { PageLoader } from "pages/PageLoader"; 
-
-interface Friend {
-    name: string;
-    currency: number;
-    referals: number;
-    img: string;
-}
-
-interface ServerResponse {
-    totalRewards: number;
-    referrals: Friend[];
-    referralsCount: number;
-}
+import { PageLoader } from "pages/PageLoader";
+import { useDispatch, useSelector } from "react-redux";
+import { getUserToken } from "entities/User/model/selectors/getUserToken/getUserToken";
+import { userActions } from "entities/User/model/slice/userSlice";
+import { FriendsArray, FriendsBalance } from "entities/User/model/types/userSchema";
 
 interface FriendsPageProps {
     className?: string;
 }
 
 const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
-    const [data, setData] = useState<ServerResponse | null>(null);
-    const [loading, setLoading] = useState(true); 
+    const [loading, setLoading] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false);
+
+    const userToken = useSelector(getUserToken) || localStorage.getItem("userToken");
+    const dispatch = useDispatch();
+    
+    const friendsArray = useSelector((state: any) => state.user.user.friends.friendsArray);
+    const claimBalance = useSelector((state: any) => state.user.user.friends.claimBalance);
 
     const handleInviteClick = () => {
         setIsModalOpen(true);
@@ -41,40 +37,93 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
         setIsModalOpen(false);
     };
 
+    const handleClaimClick = async () => {
+        try {
+            await claimFriendsBalance(userToken);
+            const updatedBalance = await getFriendsBalance(userToken);
+
+            const balanceResponceData:FriendsBalance = {
+                claimEarnings: updatedBalance.claim_earnings,
+                referralToken: updatedBalance.referral_token,
+                friendPercent: updatedBalance.friend_percent,
+                friendOfFriendPercent: updatedBalance.friend_of_friend_percent,
+            }
+
+            dispatch(userActions.setFriendsBalance(balanceResponceData));
+        } catch (error) {
+            console.error("Error claiming balance:", error);
+        }
+    };
+
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await getServerResponse();
-                setData(response);
+                const friendsResponse = await getFriends(userToken);
+                if (friendsResponse.friendsArray.length > 0) {
+
+                    useEffect(() => {
+                        const fetchData = async () => {
+                            try {
+                                const friendsResponse = await getFriends(userToken);
+                                if (friendsResponse.friends.length > 0) {
+                                    const friendsArrayData: FriendsArray[] = friendsResponse.friends.map((friend: any) => ({
+                                        username: friend.username,
+                                        totalFriends: friend.total_friends,
+                                        balance: friend.balance,
+                                        avatar: friend.avatar,
+                                    }));
+                    
+                                    dispatch(userActions.setFriendsArray(friendsArrayData));
+                    
+                                    const balanceResponse = await getFriendsBalance(userToken);
+
+                                    const balanceResponceData:FriendsBalance = {
+                                        claimEarnings: balanceResponse.claim_earnings,
+                                        referralToken: balanceResponse.referral_token,
+                                        friendPercent: balanceResponse.friend_percent,
+                                        friendOfFriendPercent: balanceResponse.friend_of_friend_percent,
+                                    }
+
+                                    dispatch(userActions.setFriendsBalance(balanceResponceData));
+                                }
+                            } catch (error) {
+                                console.error("Error fetching friends or balance data", error);
+                            } finally {
+                                setLoading(false);
+                            }
+                        };
+                    
+                        fetchData();
+                    }, [userToken, dispatch]);
+
+
+                    dispatch(userActions.setFriendsArray(friendsResponse.friendsArray));
+                    console.log(friendsArray)
+
+                    const balanceResponse = await getFriendsBalance(userToken);
+                    dispatch(userActions.setFriendsBalance(balanceResponse));
+                    
+                }
             } catch (error) {
-                console.error("Error fetching data", error);
+                console.error("Error fetching friends or balance data", error);
             } finally {
-                setLoading(false); 
+                setLoading(false);
             }
         };
 
         fetchData();
-    }, []);
+    }, [userToken, dispatch]);
 
     if (loading) {
-        return <PageLoader className={cls.PageLoader}/>; 
-    }
-
-    if (!data) {
-        return <div>Error loading data</div>; 
+        return <PageLoader className={cls.PageLoader} />;
     }
 
     return (
         <div className={classNames(cls.FriendsPage, {}, [className])}>
-            {isModalOpen && (
-                <div className={cls.Overlay} onClick={handleCloseModal}></div>
-            )}
-            {data.referrals.length === 0 ? (
+            {isModalOpen && <div className={cls.Overlay} onClick={handleCloseModal}></div>}
+            {friendsArray.length === 0 ? (
                 <div className={cls.Content}>
-                    <Lottie
-                        animationData={happyFace}
-                        className={cls.AnimatedEmoji}
-                    ></Lottie>
+                    <Lottie animationData={happyFace} className={cls.AnimatedEmoji}></Lottie>
                     <h1 className={cls.Title}>Invite friends. Earn points</h1>
                     <h2 className={cls.Subtitle}>How it works</h2>
                     <div className={cls.List}>
@@ -88,7 +137,7 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
                         <div className={cls.ListBlock}>
                             <div className={cls.Point}></div>
                             <div className={cls.ListItem}>
-                                <strong>Your friends join "name"</strong>
+                                <strong>Your friends join the game</strong>
                                 <span>And start farming points</span>
                             </div>
                         </div>
@@ -96,74 +145,54 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
                             <div className={cls.Point}></div>
                             <div className={cls.ListItem}>
                                 <strong>Score 10% from buddies</strong>
-                                <span>
-                                    Plus an extra 2.5% from their referrals
-                                </span>
+                                <span>Plus an extra 2.5% from their referrals{(():any=>{
+                            console.log(friendsArray)
+                                    console.log(claimBalance)
+                    })()}</span>
                             </div>
                         </div>
                     </div>
                 </div>
             ) : (
                 <div className={cls.ReferralContent}>
-                    <Lottie
-                        animationData={happyFace}
-                        className={cls.AnimatedEmojiReferals}
-                    ></Lottie>
+                    <Lottie animationData={happyFace} className={cls.AnimatedEmojiReferals}></Lottie>
                     <h1 className={cls.ReferalTitle}>Invite Friends</h1>
                     <div className={cls.RewardsBox}>
                         <span className={cls.RewardsCurrency}>
                             <CurrencyIcon className={cls.currencyIcon} />
-                            {data.totalRewards}
+                            {claimBalance.claimEarnings}
                         </span>
-                        <Button className={cls.ClaimButton}>Claim</Button>
+                        <Button className={cls.ClaimButton} onClick={handleClaimClick}>
+                            Claim
+                        </Button>
                     </div>
                     <p>Score 10% from buddies + 2.5% from their referrals</p>
-                    <p>Get a 🍪 play pass for each fren.</p>
+                    <p>Get a 🍪 play pass for each friend.</p>
 
                     <h2 className={cls.ReferralCount}>
-                        {data.referralsCount} friend
-                        {data.referralsCount > 1 && "s"}
+                        {friendsArray.length} friend{friendsArray.length > 1 && "s"}
                     </h2>
-                    {data.referrals.map((referral, index) => (
+                    {friendsArray.map((friend: FriendsArray, index: number) => (
                         <div key={index} className={cls.ReferralItem}>
-                            <img
-                                src={referral.img}
-                                alt={referral.name}
-                                className={cls.ReferralImage}
-                            />
+                            <img src={friend.avatar} alt={friend.username} className={cls.ReferralImage} />
                             <div className={cls.NameAndReferalsContainer}>
-                                <span className={cls.ReferralName}>
-                                    {referral.name}
-                                </span>
+                                <span className={cls.ReferralName}>{friend.username}</span>
                                 <span className={cls.ReferralCount}>
-                                    {" "}
-                                    <FriendIcon
-                                        className={cls.FriendIcon}
-                                    />{" "}
-                                    {referral.referals}
+                                    <FriendIcon className={cls.FriendIcon} /> {friend.totalFriends}
                                 </span>
                             </div>
-                            <span className={cls.ReferralCurrency}>
-                                {referral.currency} FL
-                            </span>
+                            <span className={cls.ReferralCurrency}>{friend.balance} FL</span>
                         </div>
                     ))}
                 </div>
             )}
             <div className={cls.ButtonContainer}>
-                <Button
-                    onClick={handleInviteClick}
-                    className={cls.InviteFriendsButton}
-                >
+                <Button onClick={handleInviteClick} className={cls.InviteFriendsButton}>
                     Invite a friend
                 </Button>
             </div>
             <Navbar className={cls.NavbarPlaceholder}></Navbar>
-            <DownModalWindow
-                className={cls.DownModalWindow}
-                isOpen={isModalOpen}
-                onClose={handleCloseModal}
-            />
+            <DownModalWindow className={cls.DownModalWindow} isOpen={isModalOpen} onClose={handleCloseModal} />
         </div>
     );
 };
