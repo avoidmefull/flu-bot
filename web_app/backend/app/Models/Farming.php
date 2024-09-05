@@ -51,7 +51,7 @@ class Farming extends Model
 
     public function getDurationAttribute(): int
     {
-        return 5; // return 60 * 60 * 8;
+        return 60 * 60 * 8;
     }
 
     public function getEarningsRateAttribute(): float
