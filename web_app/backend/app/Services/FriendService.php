@@ -16,6 +16,7 @@ class FriendService
 
         $bodyResponse = [
             'status' => true,
+            'referral_token' => $user->referral_token,
             'friends' => $userFriendsPagination->items()
         ];
 
@@ -37,7 +38,6 @@ class FriendService
         return response()->json([
             'status' => true,
             'claim_earnings' => $claimEarnings,
-            'referral_token' => $user->referral_token,
             'friend_percent' => Friend::FRIEND_MULTIPLIER * 100,
             'friend_of_friend_percent' => Friend::FRIEND_OF_FRIEND_MULTIPLIER * 100
         ], 200);
