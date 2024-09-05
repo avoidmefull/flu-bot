@@ -58,13 +58,13 @@ class UserTask extends Model
 
     public function getIconAttribute(?string $icon = null): string
     {
-        $storage = Storage::disk('icons');
+        $storage = Storage::disk('task-icons');
 
         if ($icon && $storage->exists($icon)) {
             return $storage->url($icon);
         }
 
-        return $storage->url('default-task');
+        return $storage->url('default');
     }
 
     public function getStatusAttribute(?string $status = null): string
