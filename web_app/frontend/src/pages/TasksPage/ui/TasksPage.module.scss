@@ -5,14 +5,14 @@
     background-color: #000;
     height: 100vh;
     padding-bottom: 9vh;
-    overflow: hidden; 
+    overflow: hidden;
 }
 
 .TasksPageContent {
     width: 100%;
     max-width: 600px;
     padding: 20px;
-    overflow-y: auto; 
+    overflow-y: auto;
     box-sizing: border-box;
     flex-grow: 1;
 }
@@ -35,6 +35,15 @@
 }
 
 .NavbarPlaceholder {
-    height: 9vh; 
+    height: 9vh;
     width: 100%;
+}
+
+.PageLoader {
+    background-color: #000;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }

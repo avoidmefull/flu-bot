@@ -40,5 +40,6 @@ export const getUserBalance = async (token: string) => {
         return response.data;
     } catch (error) {
         console.error("Error in getting balance: ", error);
+        throw error;
     }
 };

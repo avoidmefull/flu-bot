@@ -6,10 +6,23 @@ interface DownModalWindowProps {
     className?: string;
     isOpen: boolean;
     onClose: () => void;
+    referalLink: string;
 }
 
 export const DownModalWindow = (props: DownModalWindowProps) => {
-    const { className, isOpen, onClose } = props;
+    const { className, isOpen, onClose, referalLink } = props;
+
+    const sendReferalLink = async (text: string) => {
+        const tg = window.Telegram.WebApp;
+        const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent(
+            referalLink
+        )}&text=${encodeURIComponent(text)}`;
+        tg.openTelegramLink(telegramUrl);
+    };
+
+    const copyReferalLink = () => {
+        navigator.clipboard.writeText(referalLink);
+    };
 
     return (
         <div
@@ -21,12 +34,26 @@ export const DownModalWindow = (props: DownModalWindowProps) => {
                 <div className={cls.Header}>
                     <h2>Invite a friend</h2>
                     <button className={cls.CloseButton} onClick={onClose}>
-                        <CrossIcon className={cls.crossIcon}/>
+                        <CrossIcon className={cls.crossIcon} />
                     </button>
                 </div>
                 <div className={cls.Body}>
-                    <button className={cls.ActionButton}>Send</button>
-                    <button className={cls.ActionButton}>Copy Link</button>
+                    <button
+                        className={cls.ActionButton}
+                        onClick={() => {
+                            sendReferalLink(
+                                "Join me on Flu and let's earn together! Use my invite link to join the fun. 🌟"
+                            );
+                        }}
+                    >
+                        Send
+                    </button>
+                    <button
+                        className={cls.ActionButton}
+                        onClick={copyReferalLink}
+                    >
+                        Copy Link
+                    </button>
                 </div>
                 <div className={cls.Footer}>
                     <button className={cls.CloseFooterButton} onClick={onClose}>

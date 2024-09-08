@@ -1,32 +1,68 @@
-import React from 'react';
-import { classNames } from 'shared/lib/classNames/classNames';
-import { Button, ThemeButton } from 'shared/ui/Button/Button';
-import cls from './Task.module.scss';
+import { progressTarget } from "entities/User/model/types/userSchema";
+import React from "react";
+import { classNames } from "shared/lib/classNames/classNames";
+import { Button, ThemeButton } from "shared/ui/Button/Button";
+import cls from "./Task.module.scss";
+import { Loader } from "shared/ui/Loader";
+import DoneIcon from "shared/assets/icons/doneIcon.svg";
 
 interface TaskProps {
     title: string;
     points: number;
     buttonText: string;
-    Icon: React.VFC<React.SVGProps<SVGSVGElement>>;
+    iconUrl: string;
     onClick: () => void;
+    isDisabled?: boolean;
+    progressTarget?: progressTarget | null;
+    isClaimButton?: boolean;
+    isInitialStarted?: boolean;
+    isFinished?: boolean;
 }
 
-export const Task: React.FC<TaskProps> = ({ title, points, buttonText, Icon, onClick }) => {
+export const Task: React.FC<TaskProps> = ({
+    title,
+    points,
+    buttonText,
+    iconUrl,
+    onClick,
+    isDisabled = false,
+    progressTarget,
+    isClaimButton = false,
+    isInitialStarted = false,
+    isFinished = false,
+}) => {
     return (
         <div className={cls.Task}>
             <div className={cls.Icon}>
-                <Icon />
+                <img src={iconUrl} alt={`${title} icon`} />
             </div>
             <div className={cls.Content}>
                 <h3>{title}</h3>
-                <p>+{points} FL</p>
+                {progressTarget ? (
+                    <p>
+                        {progressTarget.progress}/{progressTarget.target}, +
+                        {points} FL
+                    </p>
+                ) : (
+                    <p>+{points} FL</p>
+                )}
             </div>
             <Button
-                className={cls.TaskButton}
+                className={classNames(cls.TaskButton, {
+                    [cls.ClaimButton]: isClaimButton,
+                    [cls.Disabled]: isDisabled,
+                })}
                 theme={ThemeButton.TASK}
-                onClick={onClick}
+                onClick={isDisabled ? undefined : onClick}
+                disabled={isDisabled}
             >
-                {buttonText}
+                {isFinished ? (
+                    <DoneIcon className={cls.DoneIcon} /> 
+                ) : isInitialStarted ? (
+                    <Loader className={cls.Loader} isThin /> 
+                ) : (
+                    buttonText 
+                )}
             </Button>
         </div>
     );
