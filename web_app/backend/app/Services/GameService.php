@@ -39,7 +39,7 @@ class GameService
         if (!$game) {
             return response()->json([
                 'status' => false,
-                'message' => 'Game not found'
+                'message' => 'Game is not found'
             ], 400);
         }
 

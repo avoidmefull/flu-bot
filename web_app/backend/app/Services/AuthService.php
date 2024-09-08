@@ -86,6 +86,7 @@ class AuthService
 
         if ($user->wasRecentlyCreated) {
 
+            $user->activity()->create();
             $user->balance()->create();
             $user->farming()->create();
 
@@ -100,9 +101,12 @@ class AuthService
                     $inviter = User::where('referral_token', $matches[1])->first();
 
                     if ($inviter) {
+
                         $user->inviter()->create([
                             'inviter_id' => $inviter->id
                         ]);
+
+                        $inviter->balance()->increment('game_tickets', 1);
                     }
                 }
             }

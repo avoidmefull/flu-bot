@@ -60,7 +60,7 @@ class FriendService
 
         return response()->json([
             'status' => false,
-            'message' => 'Zero earnings cannot be claimed'
+            'message' => 'Zero earnings can not be claimed'
         ], 200);
     }
 

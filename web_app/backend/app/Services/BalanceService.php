@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Models\Balance;
 use App\Models\Friend;
 use App\Models\User;
 
@@ -44,10 +43,5 @@ class BalanceService
                 }
             }
         }
-    }
-
-    public function addGameTickets(User $user, int $tickets): void
-    {
-        $user->balance()->increment('game_tickets', $tickets);
     }
 }

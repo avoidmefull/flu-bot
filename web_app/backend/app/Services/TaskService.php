@@ -78,7 +78,7 @@ class TaskService
 
         return response()->json([
             'status' => false,
-            'message' => 'Task not found'
+            'message' => 'Task is not found'
         ], 400);
     }
 
@@ -115,7 +115,7 @@ class TaskService
 
         return response()->json([
             'status' => false,
-            'message' => 'Task not found'
+            'message' => 'Task is not found'
         ], 400);
     }
 

@@ -2,16 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use \Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\{HasMany, HasOne};
-use Illuminate\Database\Query\JoinClause;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\HasApiTokens;
-use Storage;
 
 class User extends Authenticatable
 {
@@ -50,6 +47,11 @@ class User extends Authenticatable
         'avatar'
     ];
 
+    public function activity(): HasOne
+    {
+        return $this->hasOne(Activity::class);
+    }
+
     public function balance(): HasOne
     {
         return $this->hasOne(Balance::class);
@@ -73,21 +75,6 @@ class User extends Authenticatable
     public function friends(): HasMany
     {
         return $this->hasMany(Friend::class, 'inviter_id');
-    }
-
-    public function userTasks(): HasMany
-    {
-        return $this->hasMany(UserTask::class);
-    }
-
-    public function allFriends(): Collection
-    {
-        return Friend::leftJoin('friends as ff', function (JoinClause $join) {
-            $join->on('friends.user_id', '=', 'ff.inviter_id')->where(['friends.inviter_id' => $this->id]);
-        })
-            ->groupBy('friends.user_id')
-            ->select(['friends.user_id', 'friends.amount', 'friends.total_amount', DB::raw('COUNT(ff.user_id) AS friends')])
-            ->get();
     }
 
     public function getAvatarAttribute(): string
