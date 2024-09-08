@@ -188,7 +188,10 @@ class TaskService
 
                 if ($url = $specs->get('url')) {
 
-                    $attributeValue = ['url' => $url];
+                    $attributeValue = [
+                        'open_in_telegram' => (bool) $specs->get('open_in_telegram') ?? false,
+                        'url' => $url
+                    ];
 
                     $userTask->setAttribute('social_subscription', $attributeValue);
 
