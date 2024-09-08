@@ -7,6 +7,7 @@ import {
     GameSchema,
     FriendsArray,
     FriendsBalance,
+    Task,
 } from "../types/userSchema";
 
 const initialState: UserSchema = {
@@ -31,11 +32,26 @@ const initialState: UserSchema = {
             friendsArray: [],
             claimBalance: {
                 claimEarnings: null,
-                referralToken: null,
                 friendPercent: null,
                 friendOfFriendPercent: null,
-            }
-        }
+            },
+            referralToken: null,
+        },
+        tasks: [
+            {
+                id: null,
+                kind: null,
+                type: null,
+                icon: null,
+                title: null,
+                description: null,
+                reward: null,
+                hidden: null,
+                status: null,
+                socialSubscription: null,
+                progressTarget: null,
+            },
+        ],
     },
 };
 
@@ -61,9 +77,34 @@ const userSlice = createSlice({
         setFriendsArray: (state, action: PayloadAction<FriendsArray[]>) => {
             state.user.friends.friendsArray = action.payload;
         },
-        setFriendsBalance: (state, action:PayloadAction<FriendsBalance>) => {
+        setFriendsBalance: (state, action: PayloadAction<FriendsBalance>) => {
             state.user.friends.claimBalance = action.payload;
-        }
+        },
+        setReferalToken: (state, action: PayloadAction<string>) => {
+            state.user.friends.referralToken = action.payload;
+        },
+        setUserTasks: (state, action: PayloadAction<Task[]>) => {
+            state.user.tasks = action.payload;
+        },
+        updateTaskById: (state, action: PayloadAction<Task>) => {
+            const updatedTask = action.payload;
+            const taskIndex = state.user.tasks.findIndex(
+                (task) => task.id === updatedTask.id
+            );
+            if (taskIndex !== -1) {
+                state.user.tasks[taskIndex] = updatedTask;
+            }
+        },
+        sortTasks: (state) => {
+            state.user.tasks.sort((a, b) => {
+                if (a.status === "FINISHED" && b.status !== "FINISHED") {
+                    return 1;
+                } else if (a.status !== "FINISHED" && b.status === "FINISHED") {
+                    return -1;
+                }
+                return 0;
+            });
+        },
     },
 });
 

@@ -7,6 +7,7 @@ export interface User {
     userBalance: UserBalance;
     game: GameSchema;
     friends: Friends;
+    tasks: Task[];
 }
 
 export interface UserBaseParametrs {
@@ -32,12 +33,13 @@ export interface Farming {
 export interface GameSchema {
     status: boolean;
     id?: string;
-    message?: string; 
+    message?: string;
 }
 
 export interface Friends {
     friendsArray: FriendsArray[];
     claimBalance: FriendsBalance;
+    referralToken: string;
 }
 
 export interface FriendsArray {
@@ -49,7 +51,30 @@ export interface FriendsArray {
 
 export interface FriendsBalance {
     claimEarnings: number;
-    referralToken: string;
     friendPercent: number;
     friendOfFriendPercent: number;
+}
+
+export interface Task {
+    id: string;
+    kind: string;
+    type: string;
+    icon: string;
+    title: string;
+    description: string;
+    reward: number;
+    hidden: boolean;
+    status: string;
+    socialSubscription?: socialSubscription;
+    progressTarget?: progressTarget;
+}
+
+export interface socialSubscription {
+    url: string;
+    openInTelegram: boolean;
+}
+
+export interface progressTarget {
+    target: number;
+    progress: number;
 }

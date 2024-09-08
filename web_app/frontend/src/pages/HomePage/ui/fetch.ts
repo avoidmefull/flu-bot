@@ -45,6 +45,7 @@ export const startFarming = async (token: string) => {
         return response.data;
     } catch (error) {
         console.error("Error with start farming: ", error);
+        throw error;
     }
 };
 
@@ -64,5 +65,6 @@ export const claimFarming = async (token: string) => {
         return response.data;
     } catch (error) {
         console.error("Error with start farming: ", error);
+        throw error;
     }
 };

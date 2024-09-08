@@ -49,6 +49,11 @@ const EndDialog: React.FC<EndDialogProps> = ({ score }) => {
                     };
 
                     dispatch(userActions.setUserBalance(balanceData));
+                    try {
+                        claimGameFetch(userToken, gameId, score);
+                    } catch (error) {
+                        console.error("Error in claiming game:", error);
+                    }
                 }
 
                 setLoading(false);
@@ -60,13 +65,16 @@ const EndDialog: React.FC<EndDialogProps> = ({ score }) => {
 
     const handlePlayClick = async () => {
         if (tickets > 0) {
-            try {
-                await claimGameFetch(userToken, gameId, score);
-                window.location.reload();
-            } catch (error) {
-                console.error("Error in claiming game:", error);
-            }
+            window.location.reload();
         }
+    };
+
+    const handleShareClick = async (url: string, text: string) => {
+        const tg = window.Telegram.WebApp;
+        const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent(
+            url
+        )}&text=${encodeURIComponent(text)}`;
+        tg.openTelegramLink(telegramUrl);
     };
 
     if (!downModalState) return null;
@@ -89,7 +97,15 @@ const EndDialog: React.FC<EndDialogProps> = ({ score }) => {
                         </div>
                         <p>Rewards</p>
                         <div className={styles.buttonContainer}>
-                            <button className={styles.shareButton}>
+                            <button
+                                onClick={() => {
+                                    handleShareClick(
+                                        "https://t.me/TestDecentBondsBot",
+                                        "Got 140 FL! Join me and try to top my score!"
+                                    );
+                                }}
+                                className={styles.shareButton}
+                            >
                                 Share your win
                             </button>
                             <button
