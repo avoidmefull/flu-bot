@@ -4,15 +4,19 @@ namespace App\Telegram;
 
 use DefStudio\Telegraph\Handlers\WebhookHandler;
 use DefStudio\Telegraph\Keyboard\{Button, Keyboard};
+use Illuminate\Support\Facades\Storage;
 
 class Handler extends WebhookHandler
 {
     public function start()
     {
-        $this->chat->message('Россия ZoVет, играй в нашу игру и поднимай экономику РФ, стань настоящим патриотом')
-            ->photo('https://s0.rbk.ru/v6_top_pics/media/img/1/79/347091966166791.jpeg')
+        $this->chat->message(
+            'Hey @' . $this->message->from()->username() . ', it\'s Flu! 🌟 ' . PHP_EOL . PHP_EOL .
+            'Now we\'re rolling out our Telegram mini app! Start farming points now, and who knows what cool stuff you\'ll snag with them soon! 🚀'
+        )
+            ->photo(Storage::path('public/telegram-bot/logo_2048.png'))
             ->keyboard(Keyboard::make()->buttons([
-                Button::make('Начать игру')->webApp(env('APP_URL'))
+                Button::make('Launch Flu')->webApp(env('APP_URL'))
             ]))
             ->send();
     }
