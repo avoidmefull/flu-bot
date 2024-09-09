@@ -94,9 +94,9 @@ class AuthService
              * Referral connection
              */
 
-            if ($data->contains('start_param')) {
+            if ($start_param = $data->get('start_param')) {
 
-                if (preg_match('/^ref_(\w{10})$/ui', $data->get('start_param'), $matches)) {
+                if (preg_match('/^ref_(\w{10})$/ui', $start_param, $matches)) {
 
                     $inviter = User::where('referral_token', $matches[1])->first();
 
