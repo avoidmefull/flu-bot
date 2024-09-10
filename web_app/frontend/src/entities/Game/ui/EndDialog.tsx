@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { getUserToken } from "entities/User/model/selectors/getUserToken/getUserToken";
 import { userActions } from "entities/User/model/slice/userSlice";
 import { UserBalance } from "entities/User/model/types/userSchema";
+import { useNavigate } from "react-router-dom";
 
 interface EndDialogProps {
     score: number;
@@ -16,6 +17,7 @@ interface EndDialogProps {
 
 const EndDialog: React.FC<EndDialogProps> = ({ score }) => {
     const [loading, setLoading] = useState(true);
+    const navigate = useNavigate();
     const dispatch = useDispatch();
 
     const userToken =
@@ -66,6 +68,8 @@ const EndDialog: React.FC<EndDialogProps> = ({ score }) => {
     const handlePlayClick = async () => {
         if (tickets > 0) {
             window.location.reload();
+        } else {
+            navigate("/");
         }
     };
 
@@ -100,7 +104,7 @@ const EndDialog: React.FC<EndDialogProps> = ({ score }) => {
                             <button
                                 onClick={() => {
                                     handleShareClick(
-                                        "https://t.me/TestDecentBondsBot",
+                                        "https://t.me/FluCryptoBot/app",
                                         "Got 140 FL! Join me and try to top my score!"
                                     );
                                 }}
@@ -112,10 +116,9 @@ const EndDialog: React.FC<EndDialogProps> = ({ score }) => {
                                 onClick={handlePlayClick}
                                 className={styles.playAgainButton}
                             >
-                                Play{" "}
-                                <span className={styles.ticketCount}>
-                                    ({tickets} attempts left)
-                                </span>
+                                {tickets > 0
+                                    ? `Play (${tickets} attempts left)`
+                                    : "Back to main menu"}
                             </button>
                         </div>
                     </>

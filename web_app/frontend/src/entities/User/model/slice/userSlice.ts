@@ -8,6 +8,7 @@ import {
     FriendsArray,
     FriendsBalance,
     Task,
+    DailyReward,
 } from "../types/userSchema";
 
 const initialState: UserSchema = {
@@ -52,6 +53,13 @@ const initialState: UserSchema = {
                 progressTarget: null,
             },
         ],
+        dailyReward: {
+            daysInRow: null,
+            reward: {
+                points: null,
+                tickets: null,
+            },
+        },
     },
 };
 
@@ -104,6 +112,12 @@ const userSlice = createSlice({
                 }
                 return 0;
             });
+        },
+        setDailyReward: (state, action: PayloadAction<DailyReward>) => {
+            state.user.dailyReward = action.payload;
+        },
+        setNullInDaysInRow: (state) => {
+            state.user.dailyReward.daysInRow = null;
         },
     },
 });

@@ -11,6 +11,10 @@ import pipeImageSrc from "shared/assets/gameImgs/pipe.png";
 import styles from "./Game.module.scss";
 import { useDispatch, useSelector } from "react-redux";
 import { openModal } from "../model/slice/gameSlice";
+import { startGameFetch } from "./fetch";
+import { getUserToken } from "entities/User/model/selectors/getUserToken/getUserToken";
+import { GameSchema } from "entities/User/model/types/userSchema";
+import { userActions } from "entities/User/model/slice/userSlice";
 
 let groundX = 0;
 let birdX = 60;
@@ -91,6 +95,9 @@ const Game: React.FC = () => {
     const canvas = useRef<HTMLCanvasElement>(null);
     const birdRef = useRef<HTMLDivElement>(null);
     const downModalState = useSelector((state: any) => state.game.showModal);
+    const [gameError, setGameError] = useState<string | null>(null);
+    const userToken =
+        useSelector(getUserToken) || localStorage.getItem("userToken");
     const dispatch = useDispatch();
 
     useEffect(() => {
@@ -141,12 +148,51 @@ const Game: React.FC = () => {
         return () => clearInterval(interval);
     }, []);
 
+    const handleStartGame = async () => {
+        if (!userToken) {
+            console.error("No user token available");
+            return;
+        }
+
+        try {
+            const response = await startGameFetch(userToken);
+            console.log("Game started:", response);
+
+            const gameData: GameSchema = {
+                status: response.status,
+                id: response.game.id,
+            };
+
+            dispatch(userActions.setGameParametrs(gameData));
+            hasStarted = true;
+        } catch (error: any) {
+            if (error.response) {
+                const errorGameData: GameSchema = {
+                    status: error.response.data.status,
+                    message: error.response.data.message,
+                };
+
+                dispatch(userActions.setGameParametrs(errorGameData));
+
+                return (
+                    <div className={styles.ErrorPage}>
+                        <h2>Error</h2>
+                        <p>{error.response.data.message} :(</p>
+                    </div>
+                );
+            } else {
+                setGameError("Unexpected error occurred");
+            }
+        }
+    };
+
     const jump = () => {
         if (hasFinished) {
             return;
         }
         if (!hasStarted) {
             hasStarted = true;
+            handleStartGame();
         }
         birdYSpeed = -constants.JUMP_SPEED;
     };
@@ -305,7 +351,9 @@ const Game: React.FC = () => {
                     className={styles.birdImage}
                 />
             </div>
-            <div className={styles.score}>{score}</div>
+            <div className={styles.score}>
+                {hasStarted ? score : "Tap to start"}
+            </div>
             {downModalState && <EndDialog score={score} bestScore={1} />}
         </div>
     );

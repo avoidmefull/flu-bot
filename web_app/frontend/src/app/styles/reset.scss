@@ -13,3 +13,22 @@ select {
 
     font: inherit;
 }
+
+button {
+    outline: none;
+    box-shadow: none;
+    border: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus {
+    outline: none;
+    box-shadow: none;
+    border: none;
+}
+
+button:active {
+    outline: none;
+    box-shadow: none;
+    border: none;
+}
