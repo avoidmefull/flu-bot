@@ -8,6 +8,13 @@ interface GamePageProps {
 }
 
 const GamePage: FC<GamePageProps> = ({ className }) => {
+    window.Telegram.WebApp.BackButton.show();
+
+    window.Telegram.WebApp.BackButton.onClick(() => {
+        window.history.back();
+        window.Telegram.WebApp.BackButton.hide();
+    });
+
     return (
         <div className={classNames(cls.GamePage, {}, [className])}>
             <Game />{" "}
