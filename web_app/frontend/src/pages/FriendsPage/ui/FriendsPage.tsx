@@ -128,7 +128,7 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
     }, [friendsArray, userToken, dispatch]);
 
     const generateReferalLink = (tgAppName: string): string => {
-        const referalUrl = `https://t.me/${tgAppName}/app?startapp=ref_${referalToken}`;
+        const referalUrl = `https://t.me/${tgAppName}?startapp=ref_${referalToken}`;
         return referalUrl;
     };
 
@@ -184,7 +184,7 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
                     <div className={cls.RewardsBox}>
                         <span className={cls.RewardsCurrency}>
                             <CurrencyIcon className={cls.currencyIcon} />
-                            {claimBalance.claimEarnings}
+                            {Math.floor(claimBalance.claimEarnings) }
                         </span>
                         <Button
                             className={cls.ClaimButton}
@@ -241,7 +241,7 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
                 isOpen={isModalOpen}
                 onClose={handleCloseModal}
                 //add real app name
-                referalLink={generateReferalLink("kirill_penis")}
+                referalLink={generateReferalLink("FluCryptoBot/app")}
             />
         </div>
     );

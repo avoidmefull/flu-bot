@@ -13,6 +13,7 @@ import { useNavigate } from "react-router-dom";
 import {
     authenticateUser,
     claimFarming,
+    dailyReward as dailyRewardFetch,
     getUserBalance,
     startFarming,
 } from "./fetch";
@@ -21,10 +22,12 @@ import { useSelector, useDispatch } from "react-redux";
 import { userActions } from "entities/User/model/slice/userSlice";
 import { getUserToken } from "entities/User/model/selectors/getUserToken/getUserToken";
 import {
+    DailyReward as DailyRewardTypes,
     Farming,
     UserBalance,
     UserBaseParametrs,
 } from "entities/User/model/types/userSchema";
+import { DailyReward } from "widgets/DailyReward";
 
 interface HomePageProps {
     className?: string;
@@ -34,6 +37,7 @@ export const HomePage: FC<HomePageProps> = ({ className }) => {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const [loading, setLoading] = useState(true);
+    const [dailyRewardFetched, setDailyRewardFetched] = useState(false);
     const [buttonState, setButtonState] = useState<
         "StartFarming" | "Farming" | "Claim"
     >("StartFarming");
@@ -44,6 +48,9 @@ export const HomePage: FC<HomePageProps> = ({ className }) => {
 
     const userToken = useSelector(getUserToken);
     const user = useSelector((state: any) => state.user.user);
+    const dailyReward = useSelector(
+        (state: any) => state.user.user.dailyReward
+    );
 
     const handlePlayClick = () => {
         if (user.userBalance.tickets > 0) {
@@ -59,17 +66,17 @@ export const HomePage: FC<HomePageProps> = ({ className }) => {
 
                     const initData =
                         tg.initData ||
-                        "query_id=AAHhx9seAAAAAOHH2x57Lqng&user=%7B%22id%22%3A517720033%2C%22first_name%22%3A%22%3F%22%2C%22last_name%22%3A%22%22%2C%22username%22%3A%22freddieka%22%2C%22language_code%22%3A%22ru%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1725063442&hash=b86ef32ade5a02202f20979e13b7f07a3d29ecd995bcc3efa7ef496b84a5feb8";
+                        "query_id=AAHhx9seAAAAAOHH2x4MUc8y&user=%7B%22id%22%3A517720033%2C%22first_name%22%3A%22Vadim%22%2C%22last_name%22%3A%22%22%2C%22username%22%3A%22freddieka%22%2C%22language_code%22%3A%22ru%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1725893701&hash=164514de643495f2411cdfd8b508382b8eb6a1e6d071ab503f4bd7d78e0adb01";
 
                     if (initData) {
-                        const response = await authenticateUser(initData);
+                        const userResponse = await authenticateUser(initData);
                         const userData: UserBaseParametrs = {
-                            token: response.token,
-                            username: response.user.username,
-                            avatar: response.user.avatar,
+                            token: userResponse.token,
+                            username: userResponse.user.username,
+                            avatar: userResponse.user.avatar,
                         };
 
-                        localStorage.setItem("userToken", response.token);
+                        localStorage.setItem("userToken", userResponse.token);
 
                         dispatch(userActions.setUserBaseParametrs(userData));
                     }
@@ -81,6 +88,37 @@ export const HomePage: FC<HomePageProps> = ({ className }) => {
 
         fetchData();
     }, [dispatch, userToken]);
+
+    useEffect(() => {
+        const fetchDailyReward = async () => {
+            if (userToken) {
+                try {
+                    const dailyRewardResponse = await dailyRewardFetch(
+                        userToken
+                    );
+                    const dailyRewardData: DailyRewardTypes = {
+                        daysInRow: dailyRewardResponse.days_in_row,
+                        reward: {
+                            points: dailyRewardResponse.reward.points,
+                            tickets: dailyRewardResponse.reward.tickets,
+                        },
+                    };
+
+                    dispatch(userActions.setDailyReward(dailyRewardData));
+                    console.log(dailyReward);
+
+                    setDailyRewardFetched(true);
+                } catch (error) {
+                    console.error("Failed to fetch daily reward: ", error);
+                    setDailyRewardFetched(true);
+                }
+            }
+        };
+
+        if (userToken) {
+            fetchDailyReward();
+        }
+    }, [userToken, dispatch]);
 
     useEffect(() => {
         const getBalance = async () => {
@@ -142,10 +180,10 @@ export const HomePage: FC<HomePageProps> = ({ className }) => {
             }
         };
 
-        if (userToken) {
+        if (dailyRewardFetched && userToken) {
             getBalance();
         }
-    }, [userToken]);
+    }, [userToken, dailyRewardFetched, dispatch]);
 
     useEffect(() => {
         let interval: NodeJS.Timeout | null = null;
@@ -283,6 +321,10 @@ export const HomePage: FC<HomePageProps> = ({ className }) => {
 
     if (loading) {
         return <PageLoader className={cls.PageLoader} />;
+    }
+
+    if (dailyReward.daysInRow) {
+        return <DailyReward />;
     }
 
     if (!userToken) {

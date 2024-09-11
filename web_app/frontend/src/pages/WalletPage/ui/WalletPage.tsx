@@ -11,6 +11,7 @@ interface WalletPageProps {
 }
 
 const WalletPage: FC<WalletPageProps> = ({ className }) => {
+
     return (
         <div className={classNames(cls.WalletPage, {}, [className])}>
             <div className={cls.Content}>
@@ -28,9 +29,9 @@ const WalletPage: FC<WalletPageProps> = ({ className }) => {
                 </p>
             </div>
             <div className={cls.ButtonContainer}>
-                <Button className={cls.ConnectWalletButton}>
+                {/* <Button className={cls.ConnectWalletButton}>
                     Connect wallet
-                </Button>
+                </Button> */}
             </div>
             <Navbar className={cls.NavbarPlaceholder}></Navbar>
         </div>

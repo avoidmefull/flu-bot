@@ -21,7 +21,13 @@ export const DownModalWindow = (props: DownModalWindowProps) => {
     };
 
     const copyReferalLink = () => {
-        navigator.clipboard.writeText(referalLink);
+        navigator.clipboard.writeText(referalLink).then(() => {
+            window.Telegram.WebApp.showPopup({
+                title: "Link copied",
+                message: "The referral link has been copied to your clipboard.",
+                buttons: [{ id: "ok", type: "close" }],
+            });
+        });
     };
 
     return (

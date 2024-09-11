@@ -5,6 +5,7 @@
     height: 100vh;
     background-color: #000;
     overflow: hidden;
+    font-family: var(--font-family-main);
 }
 
 .Content {
@@ -39,6 +40,7 @@
     font-size: 18px;
     font-weight: 400;
     margin-bottom: 20px;
+    font-family: var(--font-family-main);
     color: #b3b3b3;
     margin-right: 120px;
 }

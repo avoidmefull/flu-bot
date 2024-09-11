@@ -68,3 +68,19 @@ export const claimFarming = async (token: string) => {
         throw error;
     }
 };
+
+export const dailyReward = async (token: string) => {
+    try {
+        const response = await axios.get(`${settings.API_HOST}/daily-reward`, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+                Accept: "application/json",
+                "ngrok-skip-browser-warning": true,
+            },
+        });
+        return response.data;
+    } catch (error) {
+        console.error("Failed to get daily rewards: ", error);
+        throw error;
+    }
+};

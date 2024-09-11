@@ -8,6 +8,7 @@ export interface User {
     game: GameSchema;
     friends: Friends;
     tasks: Task[];
+    dailyReward: DailyReward;
 }
 
 export interface UserBaseParametrs {
@@ -77,4 +78,14 @@ export interface socialSubscription {
 export interface progressTarget {
     target: number;
     progress: number;
+}
+
+export interface DailyReward {
+    daysInRow: number;
+    reward: Reward;
+}
+
+export interface Reward {
+    points: number;
+    tickets: number;
 }
