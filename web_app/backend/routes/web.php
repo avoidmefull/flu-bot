@@ -1,10 +1,11 @@
 <?php
 
-use App\Http\Controllers\Api\v1\AuthController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/login', [AuthController::class, 'login'])->name('login');
-
-Route::get('/', function () {
+Route::any('{all}', function () {
     return view('welcome');
-});
+})->where('all', '^(?!api).*$');
+
+/* Route::fallback( function () {
+    return view('welcome');
+}); */
