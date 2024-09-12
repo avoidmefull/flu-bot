@@ -66,9 +66,9 @@ export const HomePage: FC<HomePageProps> = ({ className }) => {
                 if (!userToken) {
                     const tg = window.Telegram.WebApp;
 
-                    const initData =
-                        tg.initData ||
-                        "query_id=AAHhx9seAAAAAOHH2x4MUc8y&user=%7B%22id%22%3A517720033%2C%22first_name%22%3A%22Vadim%22%2C%22last_name%22%3A%22%22%2C%22username%22%3A%22freddieka%22%2C%22language_code%22%3A%22ru%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1725893701&hash=164514de643495f2411cdfd8b508382b8eb6a1e6d071ab503f4bd7d78e0adb01";
+                    const initData = tg.initData;
+                    // ||
+                    // "query_id=AAHhx9seAAAAAOHH2x4MUc8y&user=%7B%22id%22%3A517720033%2C%22first_name%22%3A%22Vadim%22%2C%22last_name%22%3A%22%22%2C%22username%22%3A%22freddieka%22%2C%22language_code%22%3A%22ru%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1725893701&hash=164514de643495f2411cdfd8b508382b8eb6a1e6d071ab503f4bd7d78e0adb01";
 
                     if (initData) {
                         const userResponse = await authenticateUser(initData);
