@@ -28,6 +28,7 @@ import {
     UserBaseParametrs,
 } from "entities/User/model/types/userSchema";
 import { DailyReward } from "widgets/DailyReward";
+import { Alert } from "widgets/Alert";
 
 interface HomePageProps {
     className?: string;
@@ -43,6 +44,8 @@ export const HomePage: FC<HomePageProps> = ({ className }) => {
     >("StartFarming");
     const [timeLeft, setTimeLeft] = useState<number | null>(null);
     const [farmedCoins, setFarmedCoins] = useState<number>(0);
+    const [showClaimAlert, setShowClaimAlert] = useState<boolean>(false);
+    const [claimedBalance, setClaimedBalance] = useState<number>(0);
     const [currentBirdImage, setCurrentBirdImage] =
         useState<string>(birdWingsUpImageSrc);
 
@@ -53,9 +56,8 @@ export const HomePage: FC<HomePageProps> = ({ className }) => {
     );
 
     const handlePlayClick = () => {
-        if (user.userBalance.tickets > 0) {
-            navigate("/game");
-        }
+        navigate("/game");
+        window.location.reload();
     };
 
     useEffect(() => {
@@ -284,6 +286,10 @@ export const HomePage: FC<HomePageProps> = ({ className }) => {
                         })
                     );
                     setButtonState("StartFarming");
+
+                    setClaimedBalance(claimData.earnings);
+                    setShowClaimAlert(true);
+                    setInterval(() => setShowClaimAlert(false), 4000);
                 }
             }
         } catch (error) {
@@ -371,6 +377,7 @@ export const HomePage: FC<HomePageProps> = ({ className }) => {
                             className={cls.PlayButton}
                             theme={ThemeButton.TASK}
                             onClick={handlePlayClick}
+                            disabled={user.userBalance.tickets === 0}
                         >
                             Play
                         </Button>
@@ -413,6 +420,9 @@ export const HomePage: FC<HomePageProps> = ({ className }) => {
                     )}
                 </Button>
             </div>
+            {showClaimAlert && (
+                <Alert alertText={`You got +${claimedBalance} Flu Points!`} />
+            )}
             <Navbar className={cls.NavbarPlaceholder}></Navbar>
         </div>
     );

@@ -22,6 +22,7 @@ export const DailyReward = ({ className }: DailyRewardProps) => {
             <Lottie
                 animationData={explosionBackground}
                 className={cls.BackgroundAnimation}
+                loop={false}
             />
 
             <div className={cls.CenterContent}>

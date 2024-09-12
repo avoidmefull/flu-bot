@@ -1,0 +1,79 @@
+@keyframes slideIn {
+    0% {
+        transform: translate(-50%, -150%);
+        opacity: 0;
+    }
+    100% {
+        transform: translate(-50%, 3vh);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    0% {
+        transform: translate(-50%, 3vh);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -150%);
+        opacity: 0;
+    }
+}
+
+.Alert {
+    position: fixed;
+    top: 3vh;
+    width: 80%;
+    left: 50%;
+    transform: translate(-50%, -150%);
+    display: flex;
+    align-items: center;
+    background-color: #333;
+    border: 1px solid #666;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    opacity: 1;
+    z-index: 1000;
+    transform: translateY(0);
+
+    .CheckIcon {
+        padding-top: 5px;
+        margin-right: 10px;
+        fill: #4caf50;
+        height: 24px;
+        width: 24px;
+    }
+
+    .ErrorIcon {
+        padding-top: 5px;
+        margin-right: 10px;
+        height: 32px;
+        width: auto;
+        fill: #f44336;
+        stroke: #f44336;
+    }
+
+    .ErrorIcon path {
+        fill: #f44336;
+    }
+
+    .AlertText {
+        flex: 1;
+        text-align: center;
+        word-wrap: break-word;
+        white-space: normal;
+    }
+
+    &.show {
+        animation: slideIn 1s ease forwards;
+    }
+
+    &.hide {
+        animation: slideOut 1s ease forwards;
+    }
+}

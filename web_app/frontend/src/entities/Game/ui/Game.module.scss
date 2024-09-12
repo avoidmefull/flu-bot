@@ -7,6 +7,7 @@
     background-color: black;
     overflow: hidden;
     position: relative;
+    user-select: none;
 }
 
 .canvas {
@@ -16,20 +17,22 @@
 }
 
 .bird {
-    max-width: 10vw;
-    max-height: 10vw;
+    width: 12vw;
+    height: 12vw;
     position: absolute;
     width: var(--bird-width);
     height: var(--bird-height);
     top: var(--bird-top);
     left: var(--bird-left);
     pointer-events: none;
+    user-select: none;
 }
 
 .birdImage {
     width: 10vw;
     height: 10vw;
     object-fit: contain;
+    user-select: none;
 }
 
 .score {
