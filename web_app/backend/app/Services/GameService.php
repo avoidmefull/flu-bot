@@ -51,7 +51,7 @@ class GameService
             ], 400);
         }
 
-        if ($game->status === Game::STATUS_STARTED) {
+        if ($game->status !== Game::STATUS_STARTED) {
             return response()->json([
                 'status' => false,
                 'message' => 'Game is already over'
