@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Game;
 use App\Models\Task;
 use App\Models\User;
 use App\Models\UserTask;
@@ -154,14 +155,36 @@ class TaskService
             return
                 $userProgressData->has('earnings.game')
                 ? (float) $userProgressData->get('earnings.game')
-                : (float) $userProgressData->put('earnings.game', $user->games()->sum('score'))->last();
+                : (float) $userProgressData->put(
+                    'earnings.game',
+                    $user->games()
+                        ->where('status', Game::STATUS_FINISHED)
+                        ->sum('score')
+                )->last();
         }
 
         if ($subject === 'games') {
             return
                 $userProgressData->has('games')
                 ? (int) $userProgressData->get('games')
-                : (int) $userProgressData->put('games', $user->games()->count())->last();
+                : (int) $userProgressData->put(
+                    'games',
+                    $user->games()
+                        ->where('status', Game::STATUS_FINISHED)
+                        ->count()
+                )->last();
+        }
+
+        if ($subject === 'games.score') {
+            return
+                $userProgressData->has('games.score')
+                ? (int) $userProgressData->get('games.score')
+                : (int) $userProgressData->put(
+                    'games.score',
+                    $user->games()
+                        ->where('status', Game::STATUS_FINISHED)
+                        ->max('score')
+                )->last();
         }
 
         if ($subject === 'invitations') {

@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Casts\AsCollection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Task extends Model
 {
@@ -35,9 +34,4 @@ class Task extends Model
         'created_at' => 'timestamp',
         'updated_at' => 'timestamp'
     ];
-
-    public function userTasks(): HasMany
-    {
-        return $this->hasMany(UserTask::class);
-    }
 }
