@@ -59,7 +59,7 @@ return [
         'task-icons' => [
             'driver' => 'local',
             'root' => storage_path('app/public/task-icons'),
-            'url' => env('APP_URL').'/task-icons',
+            'url' => 'task-icons',
             'visibility' => 'public',
             'throw' => false,
         ],
@@ -67,7 +67,7 @@ return [
         'avatars' => [
             'driver' => 'local',
             'root' => storage_path('app/public/avatars'),
-            'url' => env('APP_URL').'/avatars',
+            'url' => 'avatars',
             'visibility' => 'public',
             'throw' => false,
         ],
