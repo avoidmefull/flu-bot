@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Game;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 
@@ -22,7 +23,14 @@ class GameService
             'game_tickets' => $balance->game_tickets - 1
         ]);
 
-        $game = $user->games()->create();
+        $game = $user->games()->create([
+            'score' => 0,
+            'status' => Game::STATUS_STARTED
+        ]);
+
+        $user->games()->where('status', Game::STATUS_STARTED)->update([
+            'status' => Game::STATUS_CANCELED
+        ]);
 
         return response()->json([
             'status' => true,
@@ -43,15 +51,31 @@ class GameService
             ], 400);
         }
 
-        if ($game->score) {
+        if ($game->status === Game::STATUS_STARTED) {
             return response()->json([
                 'status' => false,
                 'message' => 'Game is already over'
             ], 400);
         }
 
-        $game->score = $score;
+        $now = now();
 
+        if (
+            $score > 225
+            || $game->created_at + floor($score * 1.25) > $now->timestamp
+        ) {
+
+            $game->status = Game::STATUS_CANCELED;
+            $game->save();
+
+            return response()->json([
+                'status' => false,
+                'message' => 'Game is cancelled'
+            ], 400);
+        }
+
+        $game->status = Game::STATUS_FINISHED;
+        $game->score = $score;
         $game->save();
 
         (new BalanceService)->addEarnings($user, $score);

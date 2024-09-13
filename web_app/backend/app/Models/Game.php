@@ -11,9 +11,14 @@ class Game extends Model
 {
     use HasUuids, HasFactory;
 
+    public const STATUS_STARTED = 'STARTED';
+    public const STATUS_FINISHED = 'FINISHED';
+    public const STATUS_CANCELED = 'CANCELED';
+
     protected $fillable = [
         'user_id',
-        'score'
+        'score',
+        'status'
     ];
 
     protected $hidden = [
@@ -32,10 +37,10 @@ class Game extends Model
         return $this->belongsTo(User::class);
     }
 
-    /*public function setScoreAttribute(?int $score): void
-    {
-        $this->makeHiddenIf($score === null, 'score');
+    // public function setScoreAttribute(?int $score): void
+    // {
+    //     $this->makeHiddenIf($score === null, 'score');
 
-        $this->attributes['score'] = $score;
-    }*/
+    //     $this->attributes['score'] = $score;
+    // }
 }

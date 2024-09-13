@@ -14,7 +14,8 @@ return new class extends Migration
         Schema::create('games', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->foreignUuid('user_id')->constrained('users')->cascadeOnDelete();
-            $table->float('score', 3)->nullable();
+            $table->enum('status', ['STARTED', 'FINISHED', 'CANCELED']);
+            $table->float('score', 3);
             $table->timestamps();
         });
     }
