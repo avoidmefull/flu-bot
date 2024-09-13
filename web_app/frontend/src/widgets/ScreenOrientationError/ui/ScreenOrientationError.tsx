@@ -13,10 +13,8 @@ export const ScreenOrientationError = (props: ScreenOrientationErrorProps) => {
             className={classNames(cls.ScreenOrientationError, {}, [className])}
         >
             <div className={cls.TextWrapper}>
-                <span className={cls.ErrorText}>
-                    For normal operation of the application, rotate the screen
-                    to vertical position
-                </span>
+                <div className={cls.rotateYourPhone}></div>
+                <span className={cls.ErrorText}>Please rotate your device</span>
             </div>
         </div>
     );

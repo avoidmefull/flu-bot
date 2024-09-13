@@ -9,6 +9,7 @@ import { userActions } from "entities/User/model/slice/userSlice";
 import { Task as TaskType } from "entities/User/model/types/userSchema";
 import { PageLoader } from "pages/PageLoader";
 import { getUserToken } from "entities/User/model/selectors/getUserToken/getUserToken";
+import { Alert } from "widgets/Alert";
 
 interface TasksPageProps {
     className?: string;
@@ -19,7 +20,9 @@ const TasksPage: React.FC<TasksPageProps> = ({ className }) => {
     const userToken =
         useSelector(getUserToken) || localStorage.getItem("userToken");
     const tasks = useSelector((state: any) => state.user.user.tasks);
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [showClaimAlert, setShowClaimAlert] = useState<boolean>(false);
+    const [claimedBalance, setClaimedBalance] = useState<number>(0);
 
     useEffect(() => {
         const fetchTasks = async () => {
@@ -161,6 +164,10 @@ const TasksPage: React.FC<TasksPageProps> = ({ className }) => {
 
                 dispatch(userActions.updateTaskById(updatedTask));
                 dispatch(userActions.sortTasks());
+
+                setClaimedBalance(updatedTask.reward);
+                setShowClaimAlert(true);
+                setInterval(() => setShowClaimAlert(false), 4000);
             } catch (error) {
                 console.error(`Error claiming task: ${task.title}`, error);
             }
@@ -208,6 +215,9 @@ const TasksPage: React.FC<TasksPageProps> = ({ className }) => {
                     ))}
                 </div>
             </div>
+            {showClaimAlert && (
+                <Alert alertText={`You got +${claimedBalance} Flu Points!`} />
+            )}
             <Navbar className={cls.NavbarPlaceholder}></Navbar>
         </div>
     );

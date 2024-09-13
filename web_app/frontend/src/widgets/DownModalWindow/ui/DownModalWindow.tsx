@@ -1,6 +1,8 @@
 import { classNames } from "shared/lib/classNames/classNames";
 import cls from "./DownModalWindow.module.scss";
 import CrossIcon from "shared/assets/icons/crossIcon.svg";
+import { Alert } from "widgets/Alert/index";
+import { useState } from "react";
 
 interface DownModalWindowProps {
     className?: string;
@@ -11,6 +13,7 @@ interface DownModalWindowProps {
 
 export const DownModalWindow = (props: DownModalWindowProps) => {
     const { className, isOpen, onClose, referalLink } = props;
+    const [showAlert, setShowAlert] = useState<boolean>(false);
 
     const sendReferalLink = async (text: string) => {
         const tg = window.Telegram.WebApp;
@@ -21,13 +24,8 @@ export const DownModalWindow = (props: DownModalWindowProps) => {
     };
 
     const copyReferalLink = () => {
-        navigator.clipboard.writeText(referalLink).then(() => {
-            window.Telegram.WebApp.showPopup({
-                title: "Link copied",
-                message: "The referral link has been copied to your clipboard.",
-                buttons: [{ id: "ok", type: "close" }],
-            });
-        });
+        setShowAlert(true);
+        setInterval(() => setShowAlert(false), 4000);
     };
 
     return (
@@ -67,6 +65,9 @@ export const DownModalWindow = (props: DownModalWindowProps) => {
                     </button>
                 </div>
             </div>
+            {showAlert && (
+                <Alert alertText="Referral link copied successfully!" />
+            )}
         </div>
     );
 };

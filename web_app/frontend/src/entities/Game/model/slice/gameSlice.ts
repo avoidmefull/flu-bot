@@ -14,6 +14,7 @@ interface GameState {
     status: "ready" | "playing" | "over";
     obstacles: Obstacle[];
     showModal: boolean;
+    score: number;
 }
 
 const initialState: GameState = {
@@ -21,6 +22,7 @@ const initialState: GameState = {
     status: "ready",
     obstacles: [],
     showModal: false,
+    score: 0,
 };
 
 const gameSlice = createSlice({
@@ -42,6 +44,9 @@ const gameSlice = createSlice({
         closeModal: (state) => {
             state.showModal = false;
         },
+        increaseScore: (state) => {
+            state.score = state.score + 1;
+        },
     },
 });
 
@@ -51,5 +56,6 @@ export const {
     addObstacle,
     openModal,
     closeModal,
+    increaseScore,
 } = gameSlice.actions;
 export default gameSlice.reducer;

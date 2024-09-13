@@ -73,6 +73,8 @@
     position: relative;
     padding-left: 5px;
     margin-bottom: 20px;
+    font-weight: bold;
+    font-family: var(--font-family-main);
 }
 
 .Point {
@@ -174,6 +176,13 @@
     font-weight: bold;
     width: 100%;
     margin-top: 10px;
+
+    &.Disabled {
+        background-color: #333;
+        color: #666;
+        pointer-events: none;
+        cursor: not-allowed;
+    }
 }
 
 .ReferralItem {

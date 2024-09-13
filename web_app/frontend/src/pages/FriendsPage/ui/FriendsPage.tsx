@@ -17,6 +17,7 @@ import {
     FriendsArray,
     FriendsBalance,
 } from "entities/User/model/types/userSchema";
+import { Alert } from "widgets/Alert";
 
 interface FriendsPageProps {
     className?: string;
@@ -41,6 +42,9 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
         (state: any) => state.user.user.friends.referralToken
     );
 
+    const [showClaimAlert, setShowClaimAlert] = useState<boolean>(false);
+    const [claimedBalance, setClaimedBalance] = useState<number>(0);
+
     const handleInviteClick = () => {
         setIsModalOpen(true);
     };
@@ -55,6 +59,8 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
                 await claimFriendsBalance(userToken);
                 const updatedBalance = await getFriendsBalance(userToken);
 
+                setClaimedBalance(claimBalance.claimEarnings);
+
                 const balanceResponceData: FriendsBalance = {
                     claimEarnings: updatedBalance.claim_earnings,
                     friendPercent: updatedBalance.friend_percent,
@@ -63,6 +69,9 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
                 };
 
                 dispatch(userActions.setFriendsBalance(balanceResponceData));
+
+                setShowClaimAlert(true);
+                setInterval(() => setShowClaimAlert(false), 4000);
             } catch (error) {
                 console.error("Error claiming balance:", error);
             }
@@ -184,10 +193,12 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
                     <div className={cls.RewardsBox}>
                         <span className={cls.RewardsCurrency}>
                             <CurrencyIcon className={cls.currencyIcon} />
-                            {Math.floor(claimBalance.claimEarnings) }
+                            {Math.floor(claimBalance.claimEarnings)}
                         </span>
                         <Button
-                            className={cls.ClaimButton}
+                            className={classNames(cls.ClaimButton, {
+                                [cls.Disabled]: claimBalance.claimEarnings < 1,
+                            })}
                             onClick={handleClaimClick}
                         >
                             Claim
@@ -235,6 +246,13 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
                     Invite a friend
                 </Button>
             </div>
+            {showClaimAlert && (
+                <Alert
+                    alertText={`You got +${Math.floor(
+                        claimedBalance
+                    )} Flu Points!`}
+                />
+            )}
             <Navbar className={cls.NavbarPlaceholder}></Navbar>
             <DownModalWindow
                 className={cls.DownModalWindow}

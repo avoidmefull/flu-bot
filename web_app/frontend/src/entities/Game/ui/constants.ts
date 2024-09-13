@@ -2,13 +2,13 @@ export const CANVAS_WIDTH = 800;
 export const CANVAS_HEIGHT = 600;
 export const PIPE_WIDTH = 80;
 export const PIPE_HEIGHT = 300;
-export const PIPE_GAP = 200;
+export const PIPE_GAP = 150;
 export const HEIGHT_GROUND = 112;
 export const BIRD_WIDTH = 34;
 export const BIRD_HEIGHT = 24;
-export const SPEED = 6;
-export const JUMP_SPEED = 220;
-export const FALL_SPEED = 400;
+export const SPEED = 5;
+export const JUMP_SPEED = 240;
+export const FALL_SPEED = 450;
 export const INTERVAL = 15;
 
 export const GROUND_HEIGHT = 200;

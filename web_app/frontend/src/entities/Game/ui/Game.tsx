@@ -10,11 +10,12 @@ import birdWingsDownImageSrc from "shared/assets/gameImgs/birdWingsDown.png";
 import pipeImageSrc from "shared/assets/gameImgs/pipe.png";
 import styles from "./Game.module.scss";
 import { useDispatch, useSelector } from "react-redux";
-import { openModal } from "../model/slice/gameSlice";
+import { openModal, increaseScore } from "../model/slice/gameSlice";
 import { startGameFetch } from "./fetch";
 import { getUserToken } from "entities/User/model/selectors/getUserToken/getUserToken";
 import { GameSchema } from "entities/User/model/types/userSchema";
 import { userActions } from "entities/User/model/slice/userSlice";
+import { useNavigate } from "react-router-dom";
 
 let groundX = 0;
 let birdX = 60;
@@ -22,6 +23,8 @@ let birdY = 250;
 let birdYSpeed = 0;
 let pipeGapBottomY = constants.PIPE_HEIGHT;
 let pipeX = constants.CANVAS_WIDTH;
+let speed = constants.SPEED;
+let currentPipeGap = constants.PIPE_GAP;
 
 const checkCollision = (circle: Circle, rect: Rectangle) => {
     if (
@@ -49,17 +52,17 @@ const touchedPipe = () => {
         x: pipeX,
         y: 0,
         width: constants.PIPE_WIDTH,
-        height: pipeGapBottomY,
+        height: pipeGapBottomY - 15,
     };
 
     const lowerPipe: Rectangle = {
         x: pipeX,
-        y: pipeGapBottomY + constants.PIPE_GAP,
+        y: pipeGapBottomY + currentPipeGap + 15,
         width: constants.PIPE_WIDTH,
         height:
             constants.CANVAS_HEIGHT -
             constants.HEIGHT_GROUND -
-            (pipeGapBottomY + constants.PIPE_GAP),
+            (pipeGapBottomY + currentPipeGap + 15),
     };
 
     return (
@@ -91,14 +94,16 @@ const Game: React.FC = () => {
     const [currentBirdImage, setCurrentBirdImage] =
         useState<string>(birdWingsUpImageSrc);
     const [pipeImage, setPipeImage] = useState<HTMLImageElement | null>(null);
-    const [score, setScore] = useState<number>(0);
     const canvas = useRef<HTMLCanvasElement>(null);
     const birdRef = useRef<HTMLDivElement>(null);
+    const birdAnimationRef = useRef<number | null>(null);
     const downModalState = useSelector((state: any) => state.game.showModal);
     const [gameError, setGameError] = useState<string | null>(null);
+    const score = useSelector((state: any) => state.game.score);
     const userToken =
         useSelector(getUserToken) || localStorage.getItem("userToken");
     const dispatch = useDispatch();
+    const navigate = useNavigate();
 
     useEffect(() => {
         const background = new Image();
@@ -136,18 +141,6 @@ const Game: React.FC = () => {
         pipe.onerror = () => console.error("Failed to load pipe image");
     }, []);
 
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setCurrentBirdImage((prevImage) =>
-                prevImage === birdWingsUpImageSrc
-                    ? birdWingsDownImageSrc
-                    : birdWingsUpImageSrc
-            );
-        }, 300);
-
-        return () => clearInterval(interval);
-    }, []);
-
     const handleStartGame = async () => {
         if (!userToken) {
             console.error("No user token available");
@@ -166,32 +159,35 @@ const Game: React.FC = () => {
             dispatch(userActions.setGameParametrs(gameData));
             hasStarted = true;
         } catch (error: any) {
-            if (error.response) {
-                const errorGameData: GameSchema = {
-                    status: error.response.data.status,
-                    message: error.response.data.message,
-                };
+            console.error("Failed started game: ", error);
+            navigate("/");
+        }
+    };
 
-                dispatch(userActions.setGameParametrs(errorGameData));
+    const startBirdAnimation = () => {
+        birdAnimationRef.current = window.setInterval(() => {
+            setCurrentBirdImage((prevImage) =>
+                prevImage === birdWingsUpImageSrc
+                    ? birdWingsDownImageSrc
+                    : birdWingsUpImageSrc
+            );
+        }, 200);
+    };
 
-                return (
-                    <div className={styles.ErrorPage}>
-                        <h2>Error</h2>
-                        <p>{error.response.data.message} :(</p>
-                    </div>
-                );
-            } else {
-                setGameError("Unexpected error occurred");
-            }
+    const stopBirdAnimation = () => {
+        if (birdAnimationRef.current !== null) {
+            clearInterval(birdAnimationRef.current);
         }
     };
 
     const jump = () => {
         if (hasFinished) {
+            stopBirdAnimation();
             return;
         }
         if (!hasStarted) {
             hasStarted = true;
+            startBirdAnimation();
             handleStartGame();
         }
         birdYSpeed = -constants.JUMP_SPEED;
@@ -259,11 +255,11 @@ const Game: React.FC = () => {
             context.drawImage(
                 pipeImage,
                 pipeX,
-                pipeGapBottomY + constants.PIPE_GAP,
+                pipeGapBottomY + currentPipeGap,
                 constants.PIPE_WIDTH,
                 constants.CANVAS_HEIGHT -
                     constants.HEIGHT_GROUND -
-                    (pipeGapBottomY + constants.PIPE_GAP)
+                    (pipeGapBottomY + currentPipeGap)
             );
         }
 
@@ -287,6 +283,16 @@ const Game: React.FC = () => {
         }
     };
 
+    const generateRandomPipeGap = (): number => {
+        const minGap = 100;
+        const maxGap = 175;
+        return Math.random() * (maxGap - minGap) + minGap;
+    };
+
+    const generateRandomBool = (): boolean => {
+        return Math.random() < 0.25;
+    };
+
     useEffect(() => {
         if (canvas.current && imagesLoaded) {
             const context = canvas.current.getContext("2d");
@@ -305,8 +311,10 @@ const Game: React.FC = () => {
 
                     if (canGetScore && birdX > pipeX + constants.PIPE_WIDTH) {
                         canGetScore = false;
-                        setScore((score) => score + 1);
+                        dispatch(increaseScore());
                     }
+
+                    speed = constants.SPEED + Math.floor(score / 5) * 1;
 
                     draw(context);
 
@@ -316,7 +324,19 @@ const Game: React.FC = () => {
 
                     if (pipeX < -constants.PIPE_WIDTH) {
                         pipeX = constants.CANVAS_WIDTH;
-                        pipeGapBottomY = constants.PIPE_GAP * Math.random();
+
+                        if (generateRandomBool()) {
+                            if (Math.random() > 0.5) {
+                                pipeGapBottomY = constants.PIPE_GAP * 2;
+                            } else {
+                                pipeGapBottomY = constants.PIPE_GAP * 0.2;
+                            }
+                        } else {
+                            pipeGapBottomY = constants.PIPE_GAP * Math.random();
+                        }
+
+                        currentPipeGap = generateRandomPipeGap();
+
                         canGetScore = true;
                     }
 
@@ -324,8 +344,8 @@ const Game: React.FC = () => {
                         groundX = 0;
                     }
 
-                    pipeX -= constants.SPEED;
-                    groundX -= constants.SPEED;
+                    pipeX -= speed;
+                    groundX -= speed;
                     birdY += birdYSpeed * (constants.INTERVAL / 1000);
                     birdYSpeed +=
                         constants.FALL_SPEED * (constants.INTERVAL / 1000);
@@ -334,7 +354,7 @@ const Game: React.FC = () => {
                 return () => clearInterval(interval);
             }
         }
-    }, [imagesLoaded]);
+    }, [imagesLoaded, score]);
 
     return (
         <div className={styles.gameContainer} onClick={jump} onKeyPress={jump}>

@@ -21,5 +21,10 @@ declare module "*.json" {
     export default value;
 }
 
+declare module "vanta/dist/vanta.topology.min" {
+    const VANTA: any;
+    export default VANTA;
+}
+
 declare const __IS_DEV__: boolean;
 declare const API_HOST: string;
