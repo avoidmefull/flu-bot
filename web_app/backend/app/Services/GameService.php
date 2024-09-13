@@ -23,13 +23,11 @@ class GameService
             'game_tickets' => $balance->game_tickets - 1
         ]);
 
+        $user->games()->where('status', Game::STATUS_STARTED)->delete();
+
         $game = $user->games()->create([
             'score' => 0,
             'status' => Game::STATUS_STARTED
-        ]);
-
-        $user->games()->where('status', Game::STATUS_STARTED)->update([
-            'status' => Game::STATUS_CANCELED
         ]);
 
         return response()->json([
@@ -70,7 +68,7 @@ class GameService
 
             return response()->json([
                 'status' => false,
-                'message' => 'Game is cancelled'
+                'message' => 'Game is canceled'
             ], 400);
         }
 
