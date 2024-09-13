@@ -15,7 +15,7 @@ return new class extends Migration
                 $table->uuid('id')->primary();
                 $table->enum('kind', ['INITIAL', 'ONGOING']);
                 $table->enum('type', ['SOCIAL_SUBSCRIPTION', 'PROGRESS_TARGET']);
-                $table->uuid('icon');
+                $table->uuid('icon')->nullable();
                 $table->string('title');
                 $table->text('description')->nullable();
                 $table->integer('reward');

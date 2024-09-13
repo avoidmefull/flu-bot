@@ -12,7 +12,7 @@ use Illuminate\Support\Str;
 
 class AuthService
 {
-    private static ?TelegraphBot $telegraphBot;
+    protected static ?TelegraphBot $telegraphBot;
 
     public function loginResponse(string $initData): JsonResponse
     {
@@ -41,7 +41,7 @@ class AuthService
         ], 401);
     }
 
-    private static function getTelegraphBot(): ?TelegraphBot
+    public static function getTelegraphBot(): ?TelegraphBot
     {
         return self::$telegraphBot ?? (self::$telegraphBot = TelegraphBot::first());
     }

@@ -24,20 +24,19 @@ class TaskFactory extends Factory
                 $type === 'PROGRESS_TARGET' => 'ONGOING',
                 default => 'INITIAL'
             },
-            'icon' => Str::uuid(),
             'title' => fake()->sentence(),
             'reward' => rand(50, 1000),
             'specs' => match (true) {
-                $type === 'SOCIAL_SUBSCRIPTION' => json_encode(['url' => 'https://youtube.com']),
-                $type === 'PROGRESS_TARGET' => json_encode(
-                    fake()->randomElement([
-                        ['subject' => 'earnings', 'target' => rand(1, 100000)],
-                        ['subject' => 'earnings.farming', 'target' => rand(1, 1000)],
-                        ['subject' => 'earnings.game', 'target' => rand(1, 10000)],
-                        ['subject' => 'games', 'target' => rand(1, 100)],
-                        ['subject' => 'invitations', 'target' => rand(1, 100)]
-                    ])
-                ),
+                $type === 'SOCIAL_SUBSCRIPTION' => ['url' => 'https://youtube.com'],
+                $type === 'PROGRESS_TARGET' =>
+                fake()->randomElement([
+                    ['subject' => 'earnings', 'target' => rand(1, 100000)],
+                    ['subject' => 'earnings.farming', 'target' => rand(1, 10000)],
+                    ['subject' => 'earnings.game', 'target' => rand(1, 10000)],
+                    ['subject' => 'games', 'target' => rand(1, 100)],
+                    ['subject' => 'games.score', 'target' => rand(1, 100)],
+                    ['subject' => 'invitations', 'target' => rand(1, 100)]
+                ]),
                 default => '[]'
             }
         ];
