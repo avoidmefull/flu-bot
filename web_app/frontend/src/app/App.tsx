@@ -4,12 +4,13 @@ import { useTheme } from "./providers/ThemeProviders/index";
 import { classNames } from "shared/lib/classNames/classNames";
 import { AppRouter } from "./providers/router";
 import { ScreenOrientationError } from "widgets/ScreenOrientationError";
+import { useAxiosUnauthorized } from "./providers/FetchErrorsProvider";
+import { UnautorizedError } from "widgets/UnautorizedError";
 
 export const App = () => {
-    const { theme, toggleTheme } = useTheme();
+    const { theme } = useTheme();
     const [isPortrait, setIsPortrait] = useState(true);
-
-    window.Telegram.WebApp.setHeaderColor("bg_color", "#000000");
+    const isUnauthorized = useAxiosUnauthorized();
 
     useEffect(() => {
         const handleOrientationChange = () => {
@@ -29,10 +30,20 @@ export const App = () => {
             window.removeEventListener("resize", handleOrientationChange);
     }, []);
 
+    useEffect(() => {
+        if (window.Telegram?.WebApp) {
+            window.Telegram.WebApp.setHeaderColor("bg_color", "#000000");
+            window.Telegram.WebApp.expand();
+        }
+    }, []);
+
     if (!isPortrait) {
         return <ScreenOrientationError />;
     }
 
+    if (isUnauthorized) {
+        return <UnautorizedError />;
+    }
     return (
         <div className={classNames("app", {}, [theme])}>
             <Suspense fallback="">

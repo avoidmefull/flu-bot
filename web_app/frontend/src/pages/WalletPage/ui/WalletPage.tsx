@@ -11,7 +11,6 @@ interface WalletPageProps {
 }
 
 const WalletPage: FC<WalletPageProps> = ({ className }) => {
-
     return (
         <div className={classNames(cls.WalletPage, {}, [className])}>
             <div className={cls.Content}>

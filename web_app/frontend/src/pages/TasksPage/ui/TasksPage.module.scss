@@ -4,7 +4,6 @@
     align-items: center;
     background-color: #000;
     height: 100vh;
-    padding-bottom: 9vh;
     overflow: hidden;
 }
 
@@ -12,9 +11,10 @@
     width: 100%;
     max-width: 600px;
     padding: 20px;
-    overflow-y: auto;
     box-sizing: border-box;
-    flex-grow: 1;
+    overflow-y: auto;
+    margin-bottom: 9vh;
+    position: static;
 }
 
 .Title {
@@ -25,6 +25,7 @@
 
 .Description {
     font-size: 16px;
+    font-weight: bold;
     color: #bbb;
     margin-bottom: 20px;
     text-align: left;
@@ -32,11 +33,17 @@
 
 .TaskList {
     width: 100%;
+    z-index: 1;
 }
 
 .NavbarPlaceholder {
     height: 9vh;
     width: 100%;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    background-color: #000;
+    z-index: 100;
 }
 
 .PageLoader {

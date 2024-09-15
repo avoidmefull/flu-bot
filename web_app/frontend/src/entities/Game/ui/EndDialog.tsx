@@ -105,7 +105,7 @@ const EndDialog: React.FC<EndDialogProps> = ({ score }) => {
                                 onClick={() => {
                                     handleShareClick(
                                         "https://t.me/FluCryptoBot/app",
-                                        "Got 140 FL! Join me and try to top my score!"
+                                        `Got ${score} FL! Join me and try to top my score!`
                                     );
                                 }}
                                 className={styles.shareButton}

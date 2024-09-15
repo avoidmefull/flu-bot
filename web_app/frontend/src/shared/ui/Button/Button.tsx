@@ -11,7 +11,8 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 export enum ThemeButton {
     CLEAR = "clear",
-    TASK = 'task',
+    TASK = "task",
+    RELOAD = "reload",
 }
 
 export enum ButtonSize {
@@ -21,7 +22,14 @@ export enum ButtonSize {
 }
 
 export const Button: FC<ButtonProps> = (props) => {
-    const { className, children, theme = ThemeButton.CLEAR, square, size, ...otherProps } = props;
+    const {
+        className,
+        children,
+        theme = ThemeButton.CLEAR,
+        square,
+        size,
+        ...otherProps
+    } = props;
 
     const mods: Record<string, boolean> = {
         [cls.square]: square,
