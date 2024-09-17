@@ -5,20 +5,31 @@
     height: 100vh;
     background-color: #000;
     overflow: hidden;
+    position: relative;
     font-family: var(--font-family-main);
 }
 
-.Content {
-    flex-grow: 1;
+.ContentWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    height: 100%;
     overflow-y: auto;
+    box-sizing: border-box;
+    margin-bottom: 18vh;
+}
+
+.Content {
     display: flex;
     flex-direction: column;
     align-items: center;
-    text-align: center;
-    color: #fff;
+    justify-content: flex-start;
     padding: 20px;
     width: 100%;
-    box-sizing: border-box;
+    max-width: 100vw;
+    overflow-y: auto;
+    overflow: hidden;
 }
 
 .AnimatedEmoji {
@@ -34,37 +45,16 @@
     padding-bottom: 20px;
     color: #fff;
     width: 70%;
+    text-align: center;
 }
 
 .Subtitle {
     font-size: 18px;
-    font-weight: 400;
+    font-weight: bold;
     margin-bottom: 20px;
     font-family: var(--font-family-main);
-    color: #b3b3b3;
+    color: #777;
     margin-right: 120px;
-}
-
-.List {
-    text-align: left;
-    width: 80%;
-    max-width: 600px;
-    margin: 0 auto;
-    padding-left: 20px;
-    position: relative;
-}
-
-.List::before {
-    content: "";
-    height: 155px;
-    position: absolute;
-    left: 30px;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    margin-top: 20px;
-    background-color: #fff;
-    z-index: 0;
 }
 
 .ListBlock {
@@ -84,7 +74,7 @@
     border-radius: 50%;
     margin-right: 10px;
     z-index: 1;
-    box-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
 }
 
 .ListItem {
@@ -95,12 +85,12 @@
 .ListItem strong {
     font-size: 16px;
     font-weight: 600;
+    color: #fff;
 }
 
 .ListItem span {
     font-size: 14px;
-    color: #b3b3b3;
-    max-width: 230px;
+    color: #777;
 }
 
 .ButtonContainer {
@@ -137,7 +127,6 @@
 
 .ReferralContent {
     width: 100%;
-    max-width: 600px;
     padding: 20px;
     overflow-y: auto;
     box-sizing: border-box;
@@ -179,7 +168,7 @@
 
     &.Disabled {
         background-color: #333;
-        color: #666;
+        color: #777;
         pointer-events: none;
         cursor: not-allowed;
     }
@@ -190,7 +179,6 @@
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    max-width: 600px;
     background-color: #111;
     border: 1px solid #333;
     border-radius: 8px;
@@ -221,7 +209,7 @@
 
 .ReferralCount {
     font-size: 14px;
-    color: #b3b3b3;
+    color: #777;
     text-align: left;
     font-family: var(--font-family-main);
 }
@@ -260,7 +248,6 @@
     border-radius: 12px;
     padding: 20px;
     width: 80%;
-    max-width: 600px;
     margin: 0 auto 20px auto;
 }
 

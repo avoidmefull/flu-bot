@@ -28,7 +28,6 @@ import {
     UserBaseParametrs,
 } from "entities/User/model/types/userSchema";
 import { DailyReward } from "widgets/DailyReward";
-import { Alert } from "widgets/Alert";
 import { useNotification } from "app/providers/NotificationProvider/index";
 
 interface HomePageProps {
@@ -48,6 +47,7 @@ export const HomePage: FC<HomePageProps> = ({ className }) => {
     const [currentBirdImage, setCurrentBirdImage] =
         useState<string>(birdWingsUpImageSrc);
     const { addNotification } = useNotification();
+    const [imageLoaded, setImageLoaded] = useState(false);
 
     const userToken = useSelector(getUserToken);
     const user = useSelector((state: any) => state.user.user);
@@ -326,6 +326,10 @@ export const HomePage: FC<HomePageProps> = ({ className }) => {
         return farming.earningsRate * totalTime;
     }, []);
 
+    const handleImageLoad = () => {
+        setImageLoaded(true);
+    };
+
     if (loading) {
         return <PageLoader className={cls.PageLoader} />;
     }
@@ -336,52 +340,59 @@ export const HomePage: FC<HomePageProps> = ({ className }) => {
 
     return (
         <div className={classNames(cls.HomePage, {}, [className])}>
-            <div className={cls.Content}>
-                <BirdsBackground className={cls.BirdsBackground} />
-                <div className={cls.ProfileSection}>
-                    <img
-                        src={user.userBaseParametrs.avatar}
-                        alt="Profile"
-                        className={cls.ProfilePicture}
-                    />
-                    <h2 className={cls.Username}>
-                        {user.userBaseParametrs.username}
-                    </h2>
-                    <h1 className={cls.Balance}>
-                        <CurrencyIcon className={cls.BalanceIcon} />{" "}
-                        {addingCommaToBalance(user.userBalance.balance)}
-                    </h1>
-                </div>
-                <div className={cls.GameSection}>
-                    <div className={cls.GameCard}>
+            <div className={cls.ContentWrapper}>
+                <div className={cls.Content}>
+                    <div className={cls.ProfileSection}>
                         <img
-                            src={gameBackground}
-                            alt="Game Background"
-                            loading="lazy"
-                            className={cls.GameBackground}
+                            src={user.userBaseParametrs.avatar}
+                            alt="Profile"
+                            className={`${cls.ProfilePicture} ${
+                                imageLoaded ? cls.visible : ""
+                            }`}
+                            onLoad={handleImageLoad}
                         />
-                        <div className={cls.GameInfo}>
+                        <h2 className={cls.Username}>
+                            {user.userBaseParametrs.username}
+                        </h2>
+                        <h1 className={cls.Balance}>
+                            <CurrencyIcon className={cls.BalanceIcon} />{" "}
+                            {addingCommaToBalance(user.userBalance.balance)}
+                        </h1>
+                    </div>
+                    <div className={cls.GameSection}>
+                        <div className={cls.GameCard}>
                             <img
-                                src={Bird}
-                                alt="Game Icon"
-                                className={cls.GameIcon}
+                                src={gameBackground}
+                                alt="Game Background"
+                                loading="lazy"
+                                className={cls.GameBackground}
                             />
-                            <h3 className={cls.GameTitle}>Flappy game</h3>
-                            <p className={cls.GamePoints}>
-                                🍪{user.userBalance.tickets}
-                            </p>
+                            <div className={cls.GameInfo}>
+                                <img
+                                    src={Bird}
+                                    alt="Game Icon"
+                                    className={cls.GameIcon}
+                                />
+                                <h3 className={cls.GameTitle}>Flappy game</h3>
+                                <p className={cls.GamePoints}>
+                                    🍪{user.userBalance.tickets}
+                                </p>
+                            </div>
+                            <Button
+                                className={cls.PlayButton}
+                                theme={ThemeButton.TASK}
+                                onClick={handlePlayClick}
+                                disabled={user.userBalance.tickets === 0}
+                            >
+                                Play
+                            </Button>
                         </div>
-                        <Button
-                            className={cls.PlayButton}
-                            theme={ThemeButton.TASK}
-                            onClick={handlePlayClick}
-                            disabled={user.userBalance.tickets === 0}
-                        >
-                            Play
-                        </Button>
                     </div>
                 </div>
             </div>
+
+            <BirdsBackground className={cls.BirdsBackground} />
+
             <div className={cls.ButtonContainer}>
                 <Button
                     className={cls[buttonState]}

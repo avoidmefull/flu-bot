@@ -150,35 +150,41 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
                 <div className={cls.Overlay} onClick={handleCloseModal}></div>
             )}
             {friendsArray.length === 0 ? (
-                <div className={cls.Content}>
-                    <Lottie
-                        animationData={happyFace}
-                        className={cls.AnimatedEmoji}
-                    ></Lottie>
-                    <h1 className={cls.Title}>Invite friends. Earn points</h1>
-                    <h2 className={cls.Subtitle}>How it works</h2>
-                    <div className={cls.List}>
-                        <div className={cls.ListBlock}>
-                            <div className={cls.Point}></div>
-                            <div className={cls.ListItem}>
-                                <strong>Share your invitation link</strong>
-                                <span>Get a 🍪 play pass for each friend</span>
+                <div className={cls.ContentWrapper}>
+                    <div className={cls.Content}>
+                        <Lottie
+                            animationData={happyFace}
+                            className={cls.AnimatedEmoji}
+                        ></Lottie>
+                        <h1 className={cls.Title}>
+                            Invite friends. Earn points
+                        </h1>
+                        <h2 className={cls.Subtitle}>How it works</h2>
+                        <div className={cls.List}>
+                            <div className={cls.ListBlock}>
+                                <div className={cls.Point}></div>
+                                <div className={cls.ListItem}>
+                                    <strong>Share your invitation link</strong>
+                                    <span>
+                                        Get a 🍪 play pass for each friend
+                                    </span>
+                                </div>
                             </div>
-                        </div>
-                        <div className={cls.ListBlock}>
-                            <div className={cls.Point}></div>
-                            <div className={cls.ListItem}>
-                                <strong>Your friends join the game</strong>
-                                <span>And start farming points</span>
+                            <div className={cls.ListBlock}>
+                                <div className={cls.Point}></div>
+                                <div className={cls.ListItem}>
+                                    <strong>Your friends join the game</strong>
+                                    <span>And start farming points</span>
+                                </div>
                             </div>
-                        </div>
-                        <div className={cls.ListBlock}>
-                            <div className={cls.Point}></div>
-                            <div className={cls.ListItem}>
-                                <strong>Score 10% from buddies</strong>
-                                <span>
-                                    Plus an extra 2.5% from their referrals
-                                </span>
+                            <div className={cls.ListBlock}>
+                                <div className={cls.Point}></div>
+                                <div className={cls.ListItem}>
+                                    <strong>Score 10% from buddies</strong>
+                                    <span>
+                                        Plus an extra 2.5% from their referrals
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     </div>

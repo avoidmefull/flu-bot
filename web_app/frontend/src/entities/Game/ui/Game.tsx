@@ -204,13 +204,16 @@ const Game: React.FC = () => {
         birdYSpeed = -constants.JUMP_SPEED;
     };
 
-    const handler = (key: any) => {
+    const handler = async (key: any) => {
         if (hasFinished) {
+            await handleStartGame();
             return;
         }
         if (key.code === "Space") {
             if (!hasStarted) {
+                await handleStartGame();
                 hasStarted = true;
+                startBirdAnimation();
             }
             jump();
         }
