@@ -35,13 +35,23 @@ class TaskSeeder extends Seeder
             [
                 'kind' => 'INITIAL',
                 'type' => 'SOCIAL_SUBSCRIPTION',
+                'icon' => 'x',
+                'title' => 'Follow Flu on X',
+                'specs' => [
+                    'url' => 'https://x.com/flucryptobot'
+                ],
+                'reward' => 100,
+            ],
+            [
+                'kind' => 'INITIAL',
+                'type' => 'SOCIAL_SUBSCRIPTION',
                 'icon' => 'telegram',
                 'title' => 'Boost Flu',
                 'specs' => [
                     'url' => 'https://t.me/flucrypto?boost',
                     'open_in_telegram' => true
                 ],
-                'reward' => 100,
+                'reward' => 500,
             ],
             [
                 'kind' => 'ONGOING',
@@ -189,11 +199,11 @@ class TaskSeeder extends Seeder
             [
                 'kind' => 'ONGOING',
                 'type' => 'PROGRESS_TARGET',
-                'icon' => 'flappy',
-                'title' => 'Score 75 points in Flappy Game',
+                'icon' => 'flappy_cup',
+                'title' => 'Score 100 points in Flappy Game',
                 'specs' => [
                     'subject' => 'games.score',
-                    'target' => 75
+                    'target' => 100
                 ],
                 'reward' => 1000,
             ],
@@ -217,6 +227,7 @@ class TaskSeeder extends Seeder
             'discord' => '6189ad46-e1fe-400a-a89f-5f178de40e60',
             'facebook' => '566311ef-1a03-42f6-aeb2-a30fee6066f9',
             'flappy' => 'ceade1a9-8600-49e7-a389-b83af2bb2a34',
+            'flappy_cup' => '6071c8b8-292e-481e-a879-ddaffa8a40a0',
             'flappy_currency' => '0a50bc69-15dc-411c-b82a-3ec0f38cfb8c',
             'inst' => '1a9e15f8-42ba-4349-b482-fde79ef34af3',
             'invitation' => '69325ee3-8b11-4fa0-82bd-f3dac4895def',
