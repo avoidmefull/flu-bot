@@ -327,8 +327,6 @@ class EditUser extends EditRecord
 
     public function submitEditUserBalanceForm(): void
     {
-        ds()->queriesOn();
-
         $data = $this->editUserBalanceForm->getState();
 
         $updatable = [];
@@ -352,8 +350,6 @@ class EditUser extends EditRecord
 
     public function submitEditUserFarmingForm(): void
     {
-        ds()->queriesOn();
-
         $data = $this->editUserFarmingForm->getState();
 
         $updatable = [];
