@@ -5,11 +5,9 @@ namespace App\Filament\Resources\UserResource\Pages;
 use App\Filament\Resources\UserResource;
 use Filament\Actions\DeleteAction;
 use Filament\Forms\Components\DateTimePicker;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Group;
 use Filament\Forms\Components\Section;
-use Filament\Forms\Components\Split;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Notifications\Notification;
@@ -17,8 +15,6 @@ use Filament\Resources\Pages\EditRecord;
 use Filament\Forms\Components\Actions\Action;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Storage;
-use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class EditUser extends EditRecord
 {
@@ -367,7 +363,7 @@ class EditUser extends EditRecord
         $startTime = $data['start_time'] ? Carbon::parse($data['start_time']) : null;
         if ($startTime?->timestamp !== $this->record->farming->start_time) {
             $updatable['start_time'] = $startTime;
-            $updatable['end_time'] = $startTime->copy()->addSeconds($this->record->farming->duration);
+            $updatable['end_time'] = $startTime ? $startTime->copy()->addSeconds($this->record->farming->duration) : null;
         }
 
         if ($updatable) {
