@@ -6,6 +6,7 @@ import spinningStar from "shared/assets/lottieJsons/spinningStar.json";
 import CurrencyIcon from "shared/assets/icons/currencyIcon.svg";
 import { useSelector, useDispatch } from "react-redux";
 import { userActions } from "entities/User/model/slice/userSlice";
+import { useNotification } from "app/providers/NotificationProvider/index";
 
 export interface DailyRewardProps {
     className?: string;
@@ -16,6 +17,22 @@ export const DailyReward = ({ className }: DailyRewardProps) => {
     const dailyReward = useSelector(
         (state: any) => state.user.user.dailyReward
     );
+    const { addNotification } = useNotification();
+
+    const dailyRewardsNotify = () => {
+        dispatch(userActions.setNullInDaysInRow());
+
+        addNotification(
+            `You've got ${dailyReward.reward.points} Flu Points`,
+            "success"
+        );
+        setTimeout(() => {
+            addNotification(
+                `You've got 🍪 ${dailyReward.reward.tickets}`,
+                "success"
+            );
+        }, 500);
+    };
 
     return (
         <div className={cls.DailyReward}>
@@ -53,10 +70,7 @@ export const DailyReward = ({ className }: DailyRewardProps) => {
             <p className={cls.Subtext}>
                 Come back tomorrow for check-in day {dailyReward.daysInRow + 1}
             </p>
-            <Button
-                className={cls.ContinueButton}
-                onClick={() => dispatch(userActions.setNullInDaysInRow())}
-            >
+            <Button className={cls.ContinueButton} onClick={dailyRewardsNotify}>
                 Continue
             </Button>
             <div className={cls.Footer}></div>

@@ -28,7 +28,7 @@ import {
     UserBaseParametrs,
 } from "entities/User/model/types/userSchema";
 import { DailyReward } from "widgets/DailyReward";
-import { Alert } from "widgets/Alert";
+import { useNotification } from "app/providers/NotificationProvider/index";
 
 interface HomePageProps {
     className?: string;
@@ -44,10 +44,10 @@ export const HomePage: FC<HomePageProps> = ({ className }) => {
     >("StartFarming");
     const [timeLeft, setTimeLeft] = useState<number | null>(null);
     const [farmedCoins, setFarmedCoins] = useState<number>(0);
-    const [showClaimAlert, setShowClaimAlert] = useState<boolean>(false);
-    const [claimedBalance, setClaimedBalance] = useState<number>(0);
     const [currentBirdImage, setCurrentBirdImage] =
         useState<string>(birdWingsUpImageSrc);
+    const { addNotification } = useNotification();
+    const [imageLoaded, setImageLoaded] = useState(false);
 
     const userToken = useSelector(getUserToken);
     const user = useSelector((state: any) => state.user.user);
@@ -66,9 +66,9 @@ export const HomePage: FC<HomePageProps> = ({ className }) => {
                 if (!userToken) {
                     const tg = window.Telegram.WebApp;
 
-                    const initData = tg.initData;
-                    // ||
-                    // "query_id=AAHhx9seAAAAAOHH2x4MUc8y&user=%7B%22id%22%3A517720033%2C%22first_name%22%3A%22Vadim%22%2C%22last_name%22%3A%22%22%2C%22username%22%3A%22freddieka%22%2C%22language_code%22%3A%22ru%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1725893701&hash=164514de643495f2411cdfd8b508382b8eb6a1e6d071ab503f4bd7d78e0adb01";
+                    const initData =
+                        tg.initData ||
+                        "query_id=AAHhx9seAAAAAOHH2x4MUc8y&user=%7B%22id%22%3A517720033%2C%22first_name%22%3A%22Vadim%22%2C%22last_name%22%3A%22%22%2C%22username%22%3A%22freddieka%22%2C%22language_code%22%3A%22ru%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1725893701&hash=164514de643495f2411cdfd8b508382b8eb6a1e6d071ab503f4bd7d78e0adb01";
 
                     if (initData) {
                         const userResponse = await authenticateUser(initData);
@@ -287,9 +287,10 @@ export const HomePage: FC<HomePageProps> = ({ className }) => {
                     );
                     setButtonState("StartFarming");
 
-                    setClaimedBalance(claimData.earnings);
-                    setShowClaimAlert(true);
-                    setInterval(() => setShowClaimAlert(false), 4000);
+                    addNotification(
+                        `You got +${claimData.earnings} Flu Points!`,
+                        "success"
+                    );
                 }
             }
         } catch (error) {
@@ -325,6 +326,10 @@ export const HomePage: FC<HomePageProps> = ({ className }) => {
         return farming.earningsRate * totalTime;
     }, []);
 
+    const handleImageLoad = () => {
+        setImageLoaded(true);
+    };
+
     if (loading) {
         return <PageLoader className={cls.PageLoader} />;
     }
@@ -333,57 +338,61 @@ export const HomePage: FC<HomePageProps> = ({ className }) => {
         return <DailyReward />;
     }
 
-    if (!userToken) {
-        return <div>Error loading data</div>;
-    }
-
     return (
         <div className={classNames(cls.HomePage, {}, [className])}>
-            <div className={cls.Content}>
-                <BirdsBackground className={cls.BirdsBackground} />
-                <div className={cls.ProfileSection}>
-                    <img
-                        src={user.userBaseParametrs.avatar}
-                        alt="Profile"
-                        className={cls.ProfilePicture}
-                    />
-                    <h2 className={cls.Username}>
-                        {user.userBaseParametrs.username}
-                    </h2>
-                    <h1 className={cls.Balance}>
-                        <CurrencyIcon className={cls.BalanceIcon} />{" "}
-                        {addingCommaToBalance(user.userBalance.balance)}
-                    </h1>
-                </div>
-                <div className={cls.GameSection}>
-                    <div className={cls.GameCard}>
+            <div className={cls.ContentWrapper}>
+                <div className={cls.Content}>
+                    <div className={cls.ProfileSection}>
                         <img
-                            src={gameBackground}
-                            alt="Game Background"
-                            className={cls.GameBackground}
+                            src={user.userBaseParametrs.avatar}
+                            alt="Profile"
+                            className={`${cls.ProfilePicture} ${
+                                imageLoaded ? cls.visible : ""
+                            }`}
+                            onLoad={handleImageLoad}
                         />
-                        <div className={cls.GameInfo}>
+                        <h2 className={cls.Username}>
+                            {user.userBaseParametrs.username}
+                        </h2>
+                        <h1 className={cls.Balance}>
+                            <CurrencyIcon className={cls.BalanceIcon} />{" "}
+                            {addingCommaToBalance(user.userBalance.balance)}
+                        </h1>
+                    </div>
+                    <div className={cls.GameSection}>
+                        <div className={cls.GameCard}>
                             <img
-                                src={Bird}
-                                alt="Game Icon"
-                                className={cls.GameIcon}
+                                src={gameBackground}
+                                alt="Game Background"
+                                loading="lazy"
+                                className={cls.GameBackground}
                             />
-                            <h3 className={cls.GameTitle}>Flappy game</h3>
-                            <p className={cls.GamePoints}>
-                                🍪{user.userBalance.tickets}
-                            </p>
+                            <div className={cls.GameInfo}>
+                                <img
+                                    src={Bird}
+                                    alt="Game Icon"
+                                    className={cls.GameIcon}
+                                />
+                                <h3 className={cls.GameTitle}>Flappy game</h3>
+                                <p className={cls.GamePoints}>
+                                    🍪{user.userBalance.tickets}
+                                </p>
+                            </div>
+                            <Button
+                                className={cls.PlayButton}
+                                theme={ThemeButton.TASK}
+                                onClick={handlePlayClick}
+                                disabled={user.userBalance.tickets === 0}
+                            >
+                                Play
+                            </Button>
                         </div>
-                        <Button
-                            className={cls.PlayButton}
-                            theme={ThemeButton.TASK}
-                            onClick={handlePlayClick}
-                            disabled={user.userBalance.tickets === 0}
-                        >
-                            Play
-                        </Button>
                     </div>
                 </div>
             </div>
+
+            <BirdsBackground className={cls.BirdsBackground} />
+
             <div className={cls.ButtonContainer}>
                 <Button
                     className={cls[buttonState]}
@@ -420,9 +429,6 @@ export const HomePage: FC<HomePageProps> = ({ className }) => {
                     )}
                 </Button>
             </div>
-            {showClaimAlert && (
-                <Alert alertText={`You got +${claimedBalance} Flu Points!`} />
-            )}
             <Navbar className={cls.NavbarPlaceholder}></Navbar>
         </div>
     );

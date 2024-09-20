@@ -17,7 +17,7 @@ import {
     FriendsArray,
     FriendsBalance,
 } from "entities/User/model/types/userSchema";
-import { Alert } from "widgets/Alert";
+import { useNotification } from "app/providers/NotificationProvider/index";
 
 interface FriendsPageProps {
     className?: string;
@@ -27,6 +27,7 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
     const [loadingFriends, setLoadingFriends] = useState(true);
     const [loadingBalance, setLoadingBalance] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const { addNotification } = useNotification();
 
     const userToken =
         useSelector(getUserToken) || localStorage.getItem("userToken");
@@ -42,9 +43,6 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
         (state: any) => state.user.user.friends.referralToken
     );
 
-    const [showClaimAlert, setShowClaimAlert] = useState<boolean>(false);
-    const [claimedBalance, setClaimedBalance] = useState<number>(0);
-
     const handleInviteClick = () => {
         setIsModalOpen(true);
     };
@@ -59,8 +57,6 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
                 await claimFriendsBalance(userToken);
                 const updatedBalance = await getFriendsBalance(userToken);
 
-                setClaimedBalance(claimBalance.claimEarnings);
-
                 const balanceResponceData: FriendsBalance = {
                     claimEarnings: updatedBalance.claim_earnings,
                     friendPercent: updatedBalance.friend_percent,
@@ -70,8 +66,12 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
 
                 dispatch(userActions.setFriendsBalance(balanceResponceData));
 
-                setShowClaimAlert(true);
-                setInterval(() => setShowClaimAlert(false), 4000);
+                addNotification(
+                    `You got +${Math.floor(
+                        claimBalance.claimEarnings
+                    )} Flu Points!`,
+                    "success"
+                );
             } catch (error) {
                 console.error("Error claiming balance:", error);
             }
@@ -150,35 +150,41 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
                 <div className={cls.Overlay} onClick={handleCloseModal}></div>
             )}
             {friendsArray.length === 0 ? (
-                <div className={cls.Content}>
-                    <Lottie
-                        animationData={happyFace}
-                        className={cls.AnimatedEmoji}
-                    ></Lottie>
-                    <h1 className={cls.Title}>Invite friends. Earn points</h1>
-                    <h2 className={cls.Subtitle}>How it works</h2>
-                    <div className={cls.List}>
-                        <div className={cls.ListBlock}>
-                            <div className={cls.Point}></div>
-                            <div className={cls.ListItem}>
-                                <strong>Share your invitation link</strong>
-                                <span>Get a 🍪 play pass for each friend</span>
+                <div className={cls.ContentWrapper}>
+                    <div className={cls.Content}>
+                        <Lottie
+                            animationData={happyFace}
+                            className={cls.AnimatedEmoji}
+                        ></Lottie>
+                        <h1 className={cls.Title}>
+                            Invite friends. Earn points
+                        </h1>
+                        <h2 className={cls.Subtitle}>How it works</h2>
+                        <div className={cls.List}>
+                            <div className={cls.ListBlock}>
+                                <div className={cls.Point}></div>
+                                <div className={cls.ListItem}>
+                                    <strong>Share your invitation link</strong>
+                                    <span>
+                                        Get a 🍪 play pass for each friend
+                                    </span>
+                                </div>
                             </div>
-                        </div>
-                        <div className={cls.ListBlock}>
-                            <div className={cls.Point}></div>
-                            <div className={cls.ListItem}>
-                                <strong>Your friends join the game</strong>
-                                <span>And start farming points</span>
+                            <div className={cls.ListBlock}>
+                                <div className={cls.Point}></div>
+                                <div className={cls.ListItem}>
+                                    <strong>Your friends join the game</strong>
+                                    <span>And start farming points</span>
+                                </div>
                             </div>
-                        </div>
-                        <div className={cls.ListBlock}>
-                            <div className={cls.Point}></div>
-                            <div className={cls.ListItem}>
-                                <strong>Score 10% from buddies</strong>
-                                <span>
-                                    Plus an extra 2.5% from their referrals
-                                </span>
+                            <div className={cls.ListBlock}>
+                                <div className={cls.Point}></div>
+                                <div className={cls.ListItem}>
+                                    <strong>Score 10% from buddies</strong>
+                                    <span>
+                                        Plus an extra 2.5% from their referrals
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -246,19 +252,12 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
                     Invite a friend
                 </Button>
             </div>
-            {showClaimAlert && (
-                <Alert
-                    alertText={`You got +${Math.floor(
-                        claimedBalance
-                    )} Flu Points!`}
-                />
-            )}
             <Navbar className={cls.NavbarPlaceholder}></Navbar>
             <DownModalWindow
                 className={cls.DownModalWindow}
                 isOpen={isModalOpen}
                 onClose={handleCloseModal}
-                //add real app name
+                //real app name
                 referalLink={generateReferalLink("FluCryptoBot/app")}
             />
         </div>

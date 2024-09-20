@@ -165,6 +165,8 @@ const Game: React.FC = () => {
     };
 
     const startBirdAnimation = () => {
+        if (birdAnimationRef.current !== null) return;
+
         birdAnimationRef.current = window.setInterval(() => {
             setCurrentBirdImage((prevImage) =>
                 prevImage === birdWingsUpImageSrc
@@ -177,29 +179,41 @@ const Game: React.FC = () => {
     const stopBirdAnimation = () => {
         if (birdAnimationRef.current !== null) {
             clearInterval(birdAnimationRef.current);
+            birdAnimationRef.current = null;
         }
     };
 
-    const jump = () => {
+    useEffect(() => {
+        if (hasStarted) {
+            startBirdAnimation();
+        }
+
+        return () => stopBirdAnimation();
+    }, [hasStarted]);
+
+    const jump = async () => {
         if (hasFinished) {
             stopBirdAnimation();
             return;
         }
         if (!hasStarted) {
+            await handleStartGame();
             hasStarted = true;
             startBirdAnimation();
-            handleStartGame();
         }
         birdYSpeed = -constants.JUMP_SPEED;
     };
 
-    const handler = (key: any) => {
+    const handler = async (key: any) => {
         if (hasFinished) {
+            await handleStartGame();
             return;
         }
         if (key.code === "Space") {
             if (!hasStarted) {
+                await handleStartGame();
                 hasStarted = true;
+                startBirdAnimation();
             }
             jump();
         }
@@ -314,7 +328,11 @@ const Game: React.FC = () => {
                         dispatch(increaseScore());
                     }
 
-                    speed = constants.SPEED + Math.floor(score / 5) * 1;
+                    let speedFactor =
+                        Math.floor((1 + Math.sqrt(1 + (8 * score) / 5)) / 2) -
+                        1;
+
+                    speed = constants.SPEED + 1 * speedFactor;
 
                     draw(context);
 
