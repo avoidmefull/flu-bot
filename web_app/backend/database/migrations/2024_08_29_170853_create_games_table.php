@@ -15,7 +15,7 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->foreignUuid('user_id')->constrained('users')->cascadeOnDelete();
             $table->enum('status', ['STARTED', 'FINISHED', 'CANCELED']);
-            $table->float('score', 3);
+            $table->decimal('score', 15, 3);
             $table->timestamps();
         });
     }

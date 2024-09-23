@@ -19,15 +19,13 @@ class GameService
             ], 400);
         }
 
-        $user->balance()->update([
-            'game_tickets' => $balance->game_tickets - 1
-        ]);
+        $user->balance()->decrement('game_tickets', 1);
 
         $user->games()->where('status', Game::STATUS_STARTED)->delete();
 
         $game = $user->games()->create([
-            'score' => 0,
-            'status' => Game::STATUS_STARTED
+            'status' => Game::STATUS_STARTED,
+            'score' => 0
         ]);
 
         return response()->json([

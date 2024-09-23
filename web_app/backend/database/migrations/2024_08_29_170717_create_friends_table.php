@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('friends', function (Blueprint $table) {
             $table->foreignUuid('user_id')->unique()->constrained('users')->cascadeOnDelete();
             $table->foreignUuid('inviter_id')->constrained('users')->cascadeOnDelete();
-            $table->float('earnings', 3)->default(0);
-            $table->float('total_earnings', 3)->default(0);
+            $table->decimal('earnings', 15, 3)->default(0);
+            $table->decimal('total_earnings', 15, 3)->default(0);
             $table->timestamps();
         });
     }

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('farmings', function (Blueprint $table) {
             $table->foreignUuid('user_id')->constrained('users')->cascadeOnDelete();
             $table->unsignedInteger('count')->default(0);
-            $table->float('total_earnings', 3)->default(0);
+            $table->decimal('total_earnings', 15, 3)->default(0);
             $table->timestamp('start_time')->nullable();
             $table->timestamp('end_time')->nullable();
         });
