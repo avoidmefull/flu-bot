@@ -37,6 +37,7 @@ const initialState: UserSchema = {
                 friendOfFriendPercent: null,
             },
             referralToken: null,
+            nextPage: null,
         },
         tasks: [
             {
@@ -85,11 +86,20 @@ const userSlice = createSlice({
         setFriendsArray: (state, action: PayloadAction<FriendsArray[]>) => {
             state.user.friends.friendsArray = action.payload;
         },
+        appendFriendsArray: (state, action: PayloadAction<FriendsArray[]>) => {
+            state.user.friends.friendsArray = [
+                ...state.user.friends.friendsArray,
+                ...action.payload,
+            ];
+        },
         setFriendsBalance: (state, action: PayloadAction<FriendsBalance>) => {
             state.user.friends.claimBalance = action.payload;
         },
         setReferalToken: (state, action: PayloadAction<string>) => {
             state.user.friends.referralToken = action.payload;
+        },
+        setPageToken: (state, action: PayloadAction<string>) => {
+            state.user.friends.nextPage = action.payload;
         },
         setUserTasks: (state, action: PayloadAction<Task[]>) => {
             state.user.tasks = action.payload;

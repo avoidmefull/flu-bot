@@ -41,6 +41,7 @@ export interface Friends {
     friendsArray: FriendsArray[];
     claimBalance: FriendsBalance;
     referralToken: string;
+    nextPage: string;
 }
 
 export interface FriendsArray {

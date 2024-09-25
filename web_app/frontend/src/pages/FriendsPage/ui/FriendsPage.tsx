@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from "react";
+import { FC, useEffect, useRef, useState } from "react";
 import { classNames } from "shared/lib/classNames/classNames";
 import cls from "./FriendsPage.module.scss";
 import { Button } from "shared/ui/Button/Button";
@@ -27,6 +27,9 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
     const [loadingFriends, setLoadingFriends] = useState(true);
     const [loadingBalance, setLoadingBalance] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [loadingMoreFriends, setLoadingMoreFriends] = useState(false);
+    const [hasMoreFriends, setHasMoreFriends] = useState(true);
+    const pageRef = useRef<HTMLDivElement>(null);
     const { addNotification } = useNotification();
 
     const userToken =
@@ -41,6 +44,9 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
     );
     const referalToken = useSelector(
         (state: any) => state.user.user.friends.referralToken
+    );
+    const pageToken = useSelector(
+        (state: any) => state.user.user.friends.nextPage
     );
 
     const handleInviteClick = () => {
@@ -78,38 +84,43 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
         }
     };
 
-    useEffect(() => {
-        const fetchFriends = async () => {
-            try {
-                const friendsResponse = await getFriends(userToken);
+    const fetchFriends = async () => {
+        try {
+            const friendsResponse = await getFriends(userToken);
+            dispatch(
+                userActions.setReferalToken(friendsResponse.referral_token)
+            );
 
-                dispatch(
-                    userActions.setReferalToken(friendsResponse.referral_token)
-                );
-
-                if (friendsResponse.friends.length > 0) {
-                    const friendsArrayData: FriendsArray[] =
-                        friendsResponse.friends.map((friend: any) => ({
-                            username: friend.username,
-                            totalFriends: friend.total_friends,
-                            balance: friend.balance,
-                            avatar: friend.avatar,
-                        }));
-
-                    dispatch(userActions.setFriendsArray(friendsArrayData));
-                }
-            } catch (error) {
-                console.error("Error fetching friends data", error);
-            } finally {
-                setLoadingFriends(false);
+            if (friendsResponse.next_page) {
+                dispatch(userActions.setPageToken(friendsResponse.next_page));
+            } else {
+                dispatch(userActions.setPageToken(null));
+                setHasMoreFriends(false);
             }
-        };
 
+            const friendsArrayData: FriendsArray[] =
+                friendsResponse.friends.map((friend: any) => ({
+                    username: friend.username,
+                    totalFriends: friend.total_friends,
+                    balance: friend.balance,
+                    avatar: friend.avatar,
+                }));
+
+            dispatch(userActions.appendFriendsArray(friendsArrayData));
+        } catch (error) {
+            console.error("Error fetching friends data:", error);
+            dispatch(userActions.setPageToken(null));
+        } finally {
+            setLoadingFriends(false);
+        }
+    };
+
+    useEffect(() => {
         fetchFriends();
     }, [userToken, dispatch]);
 
     useEffect(() => {
-        if (friendsArray.length > 0) {
+        if (friendsArray.length > 0 && friendsArray.length <= 50) {
             const fetchBalance = async () => {
                 try {
                     const balanceResponse = await getFriendsBalance(userToken);
@@ -140,6 +151,64 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
         const referalUrl = `https://t.me/${tgAppName}?startapp=ref_${referalToken}`;
         return referalUrl;
     };
+
+    const loadMoreFriends = async () => {
+        if (pageToken && !loadingMoreFriends && hasMoreFriends) {
+            setLoadingMoreFriends(true);
+            try {
+                const friendsResponse = await getFriends(userToken, pageToken);
+                if (friendsResponse.next_page) {
+                    dispatch(
+                        userActions.setPageToken(friendsResponse.next_page)
+                    );
+                } else {
+                    setHasMoreFriends(false);
+                    setLoadingMoreFriends(false);
+                    dispatch(userActions.setPageToken(null));
+                }
+                const friendsArrayData: FriendsArray[] =
+                    friendsResponse.friends.map((friend: any) => ({
+                        username: friend.username,
+                        totalFriends: friend.total_friends,
+                        balance: friend.balance,
+                        avatar: friend.avatar,
+                    }));
+                dispatch(userActions.appendFriendsArray(friendsArrayData));
+            } catch (error) {
+                console.error("Error loading more friends: ", error);
+                dispatch(userActions.setPageToken(null));
+            } finally {
+                setLoadingMoreFriends(false);
+            }
+        }
+    };
+
+    const scrollHandler = () => {
+        const { scrollTop, scrollHeight, clientHeight } = pageRef.current || {};
+        if (
+            scrollTop &&
+            clientHeight &&
+            scrollHeight &&
+            scrollTop + clientHeight >= scrollHeight - 50
+        ) {
+            setLoadingMoreFriends(true);
+            loadMoreFriends();
+        }
+    };
+
+    useEffect(() => {
+        const element = pageRef.current;
+        console.log(element);
+        if (element) {
+            element.addEventListener("scroll", scrollHandler);
+        }
+
+        return () => {
+            if (element) {
+                element.removeEventListener("scroll", scrollHandler);
+            }
+        };
+    }, [pageRef.current, loadingMoreFriends]);
 
     if (loadingFriends || loadingBalance) {
         return <PageLoader className={cls.PageLoader} />;
@@ -190,7 +259,7 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
                     </div>
                 </div>
             ) : (
-                <div className={cls.ReferralContent}>
+                <div ref={pageRef} className={cls.ReferralContent}>
                     <Lottie
                         animationData={happyFace}
                         className={cls.AnimatedEmojiReferals}
