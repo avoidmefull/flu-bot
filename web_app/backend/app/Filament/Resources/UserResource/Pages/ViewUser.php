@@ -3,10 +3,7 @@
 namespace App\Filament\Resources\UserResource\Pages;
 
 use App\Filament\Resources\UserResource;
-use App\Models\Game;
-use App\Models\Task;
 use App\Models\User;
-use App\Models\UserTask;
 use Filament\Infolists\Components\Grid;
 use Filament\Infolists\Components\Group;
 use Filament\Infolists\Components\Split;
@@ -145,48 +142,6 @@ class ViewUser extends ViewRecord
                             ]),
                         ])
                 ]),
-
-            /* Section::make('Friends Information')
-                ->schema([
-                    Grid::make(3)
-                        ->schema([
-                            TextEntry::make('friends_count')
-                                ->label('Count')
-                                ->getStateUsing(fn($record) => $record->friends()->count()),
-                            TextEntry::make('friends_total_points')
-                                ->label('Total Points')
-                                ->getStateUsing(fn($record) => $record->friends()->sum('total_earnings')),
-                        ])
-                ]),
-
-            Section::make('Games Information')
-                ->schema([
-                    Grid::make(3)
-                        ->schema([
-                            TextEntry::make('games_count')
-                                ->label('Count')
-                                ->getStateUsing(fn($record) => $record->games()->where('status', Game::STATUS_FINISHED)->count()),
-                            TextEntry::make('games_total_score')
-                                ->label('Total Score')
-                                ->getStateUsing(fn($record) => $record->games()->sum('score')),
-                            TextEntry::make('games_max_score')
-                                ->label('Max Score')
-                                ->getStateUsing(fn($record) => $record->games()->max('score') ?? 0),
-                        ])
-                ]),
-
-            Section::make('Tasks Information')
-                ->schema([
-                    TextEntry::make('tasks_finished_count')
-                        ->label('Finished Count')
-                        ->getStateUsing(
-                            fn($record)
-                            =>
-                            UserTask::where('user_id', $record->id)
-                                ->whereIn('status', [Task::STATUS_READY_FOR_CLAIM, Task::STATUS_FINISHED])
-                                ->count()
-                        ),
-                ]), */
         ]);
     }
 }

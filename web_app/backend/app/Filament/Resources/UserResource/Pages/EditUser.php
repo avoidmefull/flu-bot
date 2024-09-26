@@ -148,6 +148,7 @@ class EditUser extends EditRecord
                                             ->disabled(),
                                         TextInput::make('username')
                                             ->label('Username')
+                                            ->required()
                                             ->rules([
                                                 fn(): \Closure => function (string $attribute, $value, \Closure $fail) {
                                                     if (!preg_match('/^\w{5,32}$/iu', $value)) {
@@ -197,12 +198,15 @@ class EditUser extends EditRecord
                             ->schema([
                                 TextInput::make('days')
                                     ->label('Days')
+                                    ->required()
                                     ->numeric(),
                                 TextInput::make('days_in_row')
                                     ->label('Days In Row')
+                                    ->required()
                                     ->numeric(),
                                 DateTimePicker::make('last_joined_at')
                                     ->label('Last Login Date')
+                                    ->required()
                                     ->maxDate(now()),
                             ]),
                     ])
@@ -225,9 +229,11 @@ class EditUser extends EditRecord
                             ->schema([
                                 TextInput::make('amount')
                                     ->label('Points')
+                                    ->required()
                                     ->numeric(),
                                 TextInput::make('game_tickets')
                                     ->label('Tickets')
+                                    ->required()
                                     ->numeric(),
                             ]),
                     ])
@@ -251,15 +257,18 @@ class EditUser extends EditRecord
                                 Group::make([
                                     TextInput::make('count')
                                         ->label('Count')
+                                        ->required()
                                         ->numeric(),
                                     TextInput::make('total_earnings')
                                         ->label('Total Points')
+                                        ->required()
                                         ->numeric(),
                                 ]),
                                 Group::make([
                                     DateTimePicker::make('start_time')
                                         ->label('Start Date')
-                                        ->maxDate(now()),
+                                        ->maxDate(now())
+                                        ->nullable(),
                                     DateTimePicker::make('end_time')
                                         ->label('End Date')
                                         ->disabled(),
@@ -364,6 +373,7 @@ class EditUser extends EditRecord
         if ($startTime?->timestamp !== $this->record->farming->start_time) {
             $updatable['start_time'] = $startTime;
             $updatable['end_time'] = $startTime ? $startTime->copy()->addSeconds($this->record->farming->duration) : null;
+            $this->userFarmingData['end_time'] = $updatable['end_time']?->toDateTimeString();
         }
 
         if ($updatable) {

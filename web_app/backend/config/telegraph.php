@@ -20,7 +20,7 @@ return [
          * Sets the webhook URL that will be exposed by the server,
          * this can be customized or entirely disabled (by setting it to NULL)
          */
-        'url' => 'telegraph/{token}/webhook',
+        'url' => 'bot/{token}/webhook',
 
         /*
          * Sets the handler to be used when Telegraph
@@ -113,7 +113,7 @@ return [
                 /**
                  * Folder inside filesystem to be used as root for Telegraph storage
                  */
-                'root' => 'telegraph',
+                'root' => 'telegram-bot',
             ],
             'cache' => [
                 /**
@@ -131,7 +131,7 @@ return [
                 /*
                  * Prefix to be prepended to cache keys
                  */
-                'key_prefix' => 'tgph',
+                'key_prefix' => 'cache_tg_',
             ],
         ],
     ],

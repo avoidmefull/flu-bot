@@ -49,22 +49,28 @@ class UserResource extends Resource
                     ->url(fn (User $record) => "https://t.me/{$record->username}", true),
                 TextColumn::make('balance.amount')
                     ->label('Points')
-                    ->numeric(decimalPlaces: 0),
+                    ->numeric(decimalPlaces: 0)
+                    ->sortable(),
                 TextColumn::make('balance.game_tickets')
                     ->label('Tickets')
-                    ->numeric(),
+                    ->numeric()
+                    ->sortable(),
                 TextColumn::make('activity.last_joined_at')
                     ->label('Last Login Date')
-                    ->dateTime(),
+                    ->dateTime()
+                    ->sortable(),
                 TextColumn::make('activity.days')
                     ->label('Login Days')
-                    ->numeric(),
+                    ->numeric()
+                    ->sortable(),
                 TextColumn::make('activity.days_in_row')
                     ->label('Login Days In Row')
-                    ->numeric(),
+                    ->numeric()
+                    ->sortable(),
                 TextColumn::make('created_at')
                     ->label('Creation Date')
-                    ->dateTime(),
+                    ->dateTime()
+                    ->sortable(),
             ])
             ->defaultSort('created_at', 'desc')
             ->actions([

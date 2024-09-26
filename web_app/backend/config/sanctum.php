@@ -61,7 +61,7 @@ return [
     |
     */
 
-    'token_prefix' => env('SANCTUM_TOKEN_PREFIX', ''),
+    'token_prefix' => env('SANCTUM_TOKEN_PREFIX', 'EwOEuxqT600ndTuMMjT6RJTpkmF7abwmbs17tgoiUyPttjRN'),
 
     /*
     |--------------------------------------------------------------------------

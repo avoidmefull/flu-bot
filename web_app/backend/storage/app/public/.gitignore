@@ -3,6 +3,4 @@
 !avatars/default
 !task-icons/
 !task-icons/*
-!telegram-bot/
-!telegram-bot/*
 !.gitignore
