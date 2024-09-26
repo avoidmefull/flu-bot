@@ -4,6 +4,7 @@ namespace App\Telegram;
 
 use DefStudio\Telegraph\Handlers\WebhookHandler;
 use DefStudio\Telegraph\Keyboard\{Button, Keyboard};
+use Illuminate\Support\Facades\Storage;
 
 class Handler extends WebhookHandler
 {
@@ -19,7 +20,10 @@ class Handler extends WebhookHandler
             'Start earning points today and be among the first to discover cool new features coming soon! 👀' . PHP_EOL . PHP_EOL .
             'Stay Flu-tastic! 👾'
         )
-            ->photo('start.png')
+            ->photo(
+                Storage::disk(config('telegraph.storage.stores.file.disk'))
+                    ->path(config('telegraph.storage.stores.file.root') . '/start.png')
+            )
             ->keyboard(Keyboard::make()->buttons([
                 Button::make('Launch Flu')->webApp(config('app.url')),
                 Button::make('Join community')->url('https://t.me/flucrypto')

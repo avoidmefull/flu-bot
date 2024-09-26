@@ -4,29 +4,36 @@
 
 ## Installation
 
-Composer
-```
-composer install
-```
-
-App Key:
-```
-php artisan key:generate
+Install vendor via composer:
+```bash
+composer install --optimize-autoloader --no-dev
 ```
 
-Migrations:
+Edit the project `.env` file:
+```bash
+nano .env
 ```
+
+If the `APP_KEY` variable is not specified, then generate it using the artisan command `php artisan key:generate`
+
+Run the migrations:
+```bash
 php artisan migrate
 ```
 
-Storage:
-```
+Create storage symlinks:
+```bash
 php artisan storage:link
 ```
 
-Telegram Bot:
-```
+Configure telegram bot token:
+```bash
 php artisan telegraph:new-bot
+```
+
+Finally, optimize the configuration:
+```bash
+php artisan optimize
 ```
 
 ## License
