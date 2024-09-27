@@ -31,7 +31,6 @@ class AdminPanelProvider extends PanelProvider
             ->userMenuItems([
                 'profile' => MenuItem::make()->url(fn (): string => EditProfile::getUrl())
             ])
-            ->brandName('@FluCryptoBot')
             ->colors([
                 'primary' => Color::Amber,
             ])

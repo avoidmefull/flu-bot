@@ -31,9 +31,17 @@ Configure telegram bot token:
 php artisan telegraph:new-bot
 ```
 
+Set up Filament assets:
+```bash
+php artisan filament:assets
+```
+
 Finally, optimize the configuration:
 ```bash
 php artisan optimize
+```
+```bash
+php artisan filament:optimize
 ```
 
 ## License
