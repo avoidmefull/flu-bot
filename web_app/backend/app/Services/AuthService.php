@@ -81,7 +81,7 @@ class AuthService
 
         $user = User::firstOrCreate(
             ['telegram_id' => $telegramUser->id],
-            ['username' => $telegramUser?->username ?? 'Unknown', 'referral_token' => Str::random(10), 'avatar_uuid' => Str::uuid()]
+            ['username' => $telegramUser->username ?? 'Unknown', 'referral_token' => Str::random(10), 'avatar_uuid' => Str::uuid()]
         );
 
         if ($user->wasRecentlyCreated) {
@@ -112,7 +112,7 @@ class AuthService
             }
 
         } else {
-            $user->update(['username' => $telegramUser?->username ?? 'Unknown']);
+            $user->update(['username' => $telegramUser->username ?? 'Unknown']);
         }
 
         return $user;
