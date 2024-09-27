@@ -25,6 +25,10 @@ class Balance extends Model
         'user_id'
     ];
 
+    protected $casts = [
+        'amount' => 'float'
+    ];
+
     protected function setKeysForSaveQuery($query): Builder
     {
         $query->where('user_id', $this->getAttribute('user_id'));

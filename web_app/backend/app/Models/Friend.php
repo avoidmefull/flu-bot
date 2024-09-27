@@ -32,6 +32,8 @@ class Friend extends Model
     ];
 
     protected $casts = [
+        'earnings' => 'float',
+        'total_earnings' => 'float',
         'created_at' => 'timestamp',
         'updated_at' => 'timestamp'
     ];

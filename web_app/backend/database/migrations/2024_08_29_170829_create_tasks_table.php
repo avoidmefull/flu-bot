@@ -18,7 +18,7 @@ return new class extends Migration
                 $table->uuid('icon')->nullable();
                 $table->string('title');
                 $table->text('description')->nullable();
-                $table->integer('reward');
+                $table->decimal('reward', 15, 3);
                 $table->json('specs');
                 $table->boolean('hidden')->default(false);
                 $table->timestamps();

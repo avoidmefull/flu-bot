@@ -28,6 +28,7 @@ class Farming extends Model
     ];
 
     protected $casts = [
+        'total_earnings' => 'float',
         'start_time' => 'timestamp',
         'end_time' => 'timestamp'
     ];

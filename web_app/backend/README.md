@@ -9,12 +9,8 @@ Install vendor via composer:
 composer install --optimize-autoloader --no-dev
 ```
 
-Edit the project `.env` file:
-```bash
-nano .env
-```
-
-If the `APP_KEY` variable is not specified, then generate it using the artisan command `php artisan key:generate`
+Edit the project `.env` file. 
+- If the `APP_KEY` variable is not specified, then generate it using the artisan command `php artisan key:generate`
 
 Run the migrations:
 ```bash
@@ -26,7 +22,7 @@ Create storage symlinks:
 php artisan storage:link
 ```
 
-Configure telegram bot token:
+Configure Telegram Bot token:
 ```bash
 php artisan telegraph:new-bot
 ```

@@ -28,6 +28,7 @@ class Game extends Model
     ];
 
     protected $casts = [
+        'score' => 'float',
         'created_at' => 'timestamp',
         'updated_at' => 'timestamp'
     ];

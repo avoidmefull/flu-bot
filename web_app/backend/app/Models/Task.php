@@ -29,6 +29,7 @@ class Task extends Model
     ];
 
     protected $casts = [
+        'reward' => 'float',
         'specs' => AsCollection::class,
         'hidden' => 'boolean',
         'created_at' => 'timestamp',

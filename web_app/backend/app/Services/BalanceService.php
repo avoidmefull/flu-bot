@@ -7,7 +7,7 @@ use App\Models\User;
 
 class BalanceService
 {
-    public function addEarnings(User $user, float $earnings, bool $referrable = true): void
+    public function addEarnings(User $user, float|int $earnings, bool $referrable = true): void
     {
         $earnings = round($earnings, 3);
 
