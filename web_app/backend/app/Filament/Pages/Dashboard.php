@@ -2,8 +2,7 @@
 
 namespace App\Filament\Pages;
 
-use Filament\Forms\Components\DatePicker;
-use Filament\Forms\Get;
+use Filament\Forms;
 use Filament\Pages\Actions\ButtonAction;
 use Filament\Pages\Dashboard as BaseDashboard;
 use Filament\Pages\Dashboard\Actions\FilterAction;
@@ -19,11 +18,11 @@ class Dashboard extends BaseDashboard
         return [
             FilterAction::make()
                 ->form([
-                    DatePicker::make('start_date')
-                        ->maxDate(fn (Get $get) => $get('end_date') ?: now())
+                    Forms\Components\DatePicker::make('start_date')
+                        ->maxDate(fn(Forms\Get $get) => $get('end_date') ?: now())
                         ->live(),
-                    DatePicker::make('end_date')
-                        ->minDate(fn (Get $get) => $get('start_date') ?: null)
+                    Forms\Components\DatePicker::make('end_date')
+                        ->minDate(fn(Forms\Get $get) => $get('start_date') ?: null)
                         ->maxDate(now())
                         ->live(),
                 ])

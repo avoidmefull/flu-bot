@@ -22,7 +22,7 @@ Create storage symlinks:
 php artisan storage:link
 ```
 
-Configure Telegram Bot token:
+Configure Telegram Bot:
 ```bash
 php artisan telegraph:new-bot
 ```
@@ -32,12 +32,17 @@ Set up Filament assets:
 php artisan filament:assets
 ```
 
-Finally, optimize the configuration:
+Optimize the configuration:
 ```bash
 php artisan optimize
 ```
 ```bash
 php artisan filament:optimize
+```
+
+Finally, configure cron for Laravel scheduler
+```bash
+* * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1
 ```
 
 ## License

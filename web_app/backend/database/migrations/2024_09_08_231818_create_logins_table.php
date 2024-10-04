@@ -11,11 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('activities', function (Blueprint $table) {
+        Schema::create('logins', function (Blueprint $table) {
             $table->foreignUuid('user_id')->constrained('users')->cascadeOnDelete();
-            $table->unsignedInteger('days')->default(1);
-            $table->unsignedInteger('days_in_row')->default(1);
-            $table->timestamp('last_joined_at')->nullable();
+            $table->unsignedInteger('days')->default(0);
+            $table->unsignedInteger('days_in_row')->default(0);
+            $table->timestamp('last_logged_at')->nullable();
         });
     }
 
@@ -24,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('activities');
+        Schema::dropIfExists('logins');
     }
 };

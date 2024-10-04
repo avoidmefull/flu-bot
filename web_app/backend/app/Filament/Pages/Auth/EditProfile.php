@@ -2,14 +2,12 @@
 
 namespace App\Filament\Pages\Auth;
 
+use App\Filament\Pages\Concerns\HasCustomNotifications;
 use App\Models\Admin;
-use Filament\Forms\Components\Actions\Action;
-use Filament\Forms\Components\Section;
-use Filament\Forms\Components\TextInput;
+use Filament\Forms;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Forms\Form;
-use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Facades\Filament;
 use Illuminate\Contracts\Auth\Authenticatable;
@@ -18,7 +16,7 @@ use Illuminate\Validation\Rules\Password;
 
 class EditProfile extends Page implements HasForms
 {
-    use InteractsWithForms;
+    use InteractsWithForms, HasCustomNotifications;
 
     protected static ?string $navigationIcon = 'heroicon-o-user-circle';
 
@@ -27,6 +25,7 @@ class EditProfile extends Page implements HasForms
     protected static string $view = 'filament.pages.auth.edit-profile';
 
     public ?array $profileData = [];
+
     public ?array $passwordData = [];
 
     protected function getAdmin(): Authenticatable|Admin
@@ -55,11 +54,11 @@ class EditProfile extends Page implements HasForms
     public function editProfileForm(Form $form): Form
     {
         return $form->schema([
-            Section::make('Profile Information')
+            Forms\Components\Section::make('Profile Information')
                 ->aside()
                 ->description('Update your account\'s profile information.')
                 ->schema([
-                    TextInput::make('name')
+                    Forms\Components\TextInput::make('name')
                         ->required()
                         ->minLength(1)
                         ->maxLength(255)
@@ -70,11 +69,11 @@ class EditProfile extends Page implements HasForms
                                 }
                             },
                         ]),
-                    TextInput::make('username')
+                    Forms\Components\TextInput::make('username')
                         ->disabled()
                 ])
                 ->footerActions([
-                    Action::make('submitEditProfileForm')
+                    Forms\Components\Actions\Action::make('submitEditProfileForm')
                         ->label('Save Profile')
                         ->submit('editProfileForm'),
                 ]),
@@ -86,26 +85,26 @@ class EditProfile extends Page implements HasForms
     public function editPasswordForm(Form $form): Form
     {
         return $form->schema([
-            Section::make('Update Password')
+            Forms\Components\Section::make('Password')
                 ->aside()
                 ->description('Ensure your account is using long, random password to stay secure.')
                 ->schema([
-                    TextInput::make('current_password')
+                    Forms\Components\TextInput::make('current_password')
                         ->required()
                         ->password()
                         ->currentPassword(),
-                    TextInput::make('password')
+                    Forms\Components\TextInput::make('password')
                         ->required()
                         ->password()
                         ->confirmed()
                         ->dehydrateStateUsing(fn(string $state): string => Hash::make($state))
                         ->rule(Password::default()),
-                    TextInput::make('password_confirmation')
+                    Forms\Components\TextInput::make('password_confirmation')
                         ->required()
                         ->password(),
                 ])
                 ->footerActions([
-                    Action::make('submitEditPasswordForm')
+                    Forms\Components\Actions\Action::make('submitEditPasswordForm')
                         ->label('Save Password')
                         ->submit('editPasswordForm'),
                 ]),
@@ -122,7 +121,7 @@ class EditProfile extends Page implements HasForms
             'name' => $data['name']
         ]);
 
-        $this->sendSuccessNotification('Profile saved successfully.');
+        $this->successNotification('Profile saved successfully.')->send();
     }
 
     public function submitEditPasswordForm(): void
@@ -139,24 +138,6 @@ class EditProfile extends Page implements HasForms
 
         $this->editPasswordForm->fill();
 
-        $this->sendSuccessNotification('Password saved successfully.');
-    }
-
-    private function sendSuccessNotification(?string $title = null, ?string $body = null): void
-    {
-        Notification::make()
-            ->success()
-            ->title($title ?? 'Saved.')
-            ->body($body)
-            ->send();
-    }
-
-    private function sendFailureNotification(?string $title = null, ?string $body = null): void
-    {
-        Notification::make()
-            ->danger()
-            ->title($title ?? 'Problem occurred.')
-            ->body($body)
-            ->send();
+        $this->successNotification('Password saved successfully.')->send();
     }
 }

@@ -7,12 +7,17 @@ use App\Models\User;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Pagination\CursorPaginator;
+use Illuminate\Support\Facades\DB;
 
 class FriendService
 {
     public function indexResponse(User $user, int $pageSize, ?string $cursor = null): JsonResponse
     {
         $userFriendsPagination = $this->getUserFriendsPagination($user, $pageSize, $cursor);
+
+        $userFriendsPagination->each(fn(Friend $friend) => $friend->mergeCasts([
+            'balance' => 'float'
+        ]));
 
         $bodyResponse = [
             'status' => true,
@@ -33,7 +38,7 @@ class FriendService
 
     public function balanceResponse(User $user): JsonResponse
     {
-        $claimEarnings = $user->friends()->sum('earnings');
+        $claimEarnings = (float) $user->friends()->sum('earnings');
 
         return response()->json([
             'status' => true,
@@ -71,17 +76,22 @@ class FriendService
 
         return $friends
             ->leftJoin('friends as fof', function (JoinClause $join) {
-                $join->on('friends.user_id', '=', 'fof.inviter_id');
+                $join->on('fof.inviter_id', '=', 'friends.user_id');
             })
             ->leftJoin('users', function (JoinClause $join) {
-                $join->on('friends.user_id', '=', 'users.id');
+                $join->on('users.id', '=', 'friends.user_id');
             })
             ->leftJoin('balances', function (JoinClause $join) {
-                $join->on('friends.user_id', '=', 'balances.user_id');
+                $join->on('balances.user_id', '=', 'friends.user_id');
             })
             ->groupBy('friends.user_id')
             ->orderBy('users.username')
-            ->selectRaw('ANY_VALUE(users.username) AS username, COUNT(fof.user_id) AS total_friends, ANY_VALUE(balances.amount) as balance, ANY_VALUE(users.avatar_uuid) as avatar')
+            ->select([
+                'users.username',
+                DB::raw('count(`fof`.`user_id`) as `total_friends`'),
+                DB::raw('any_value(`balances`.`amount`) as `balance`'),
+                'users.avatar_uuid as avatar'
+            ])
             ->cursorPaginate($pageSize, cursorName: 'page', cursor: $cursor);
     }
 

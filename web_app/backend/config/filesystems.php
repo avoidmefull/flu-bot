@@ -96,7 +96,7 @@ return [
     'links' => [
         public_path('task-icons') => storage_path('app/public/task-icons'),
         public_path('avatars') => storage_path('app/public/avatars'),
-        // public_path('tmp') => storage_path('app/public/tmp'),
+        public_path('tmp') => storage_path('app/public/tmp'),
     ],
 
 ];

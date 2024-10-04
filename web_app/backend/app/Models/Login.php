@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class Activity extends Model
+class Login extends Model
 {
     use HasFactory;
 
@@ -37,7 +37,7 @@ class Activity extends Model
     ];
 
     protected $casts = [
-        'last_joined_at' => 'timestamp'
+        'last_logged_at' => 'timestamp'
     ];
 
     protected function setKeysForSaveQuery($query): Builder

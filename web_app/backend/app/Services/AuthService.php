@@ -86,9 +86,9 @@ class AuthService
 
         if ($user->wasRecentlyCreated) {
 
-            $user->activity()->create();
             $user->balance()->create();
             $user->farming()->create();
+            $user->login()->create();
 
             /**
              * Referral connection
@@ -112,7 +112,9 @@ class AuthService
             }
 
         } else {
-            $user->update(['username' => $telegramUser->username ?? 'Unknown']);
+            if (isset($telegramUser->username)) {
+                $user->update(['username' => $telegramUser->username ?? 'Unknown']);
+            }
         }
 
         return $user;

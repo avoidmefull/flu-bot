@@ -2,16 +2,12 @@
 
 namespace App\Filament\Resources\UserResource\Pages;
 
+use App\Filament\Enums\FarmingStatus;
 use App\Filament\Resources\UserResource;
 use App\Models\User;
-use Filament\Infolists\Components\Grid;
-use Filament\Infolists\Components\Group;
-use Filament\Infolists\Components\Split;
+use Filament\Infolists;
 use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
-use Filament\Infolists\Components\TextEntry;
-use Filament\Infolists\Components\ImageEntry;
-use Filament\Infolists\Components\Section;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
@@ -32,116 +28,159 @@ class ViewUser extends ViewRecord
 
     public function infolist(Infolist $infolist): Infolist
     {
-        return $infolist->schema([
-            Section::make('User Information')
+        return $infolist
+            ->columns(3)
+            ->schema([
+
+                Infolists\Components\Section::make('User Information')
+                    ->schema($this->getUserSectionComponents())
+                    ->columnSpan([
+                        'md' => 3,
+                        'lg' => 2
+                    ]),
+
+                Infolists\Components\Section::make('Login Information')
+                    ->schema($this->getLoginSectionComponents())
+                    ->columnSpan([
+                        'md' => 2,
+                        'lg' => 1
+                    ]),
+
+                Infolists\Components\Section::make('Balance Information')
+                    ->schema($this->getBalanceSectionComponents())
+                    ->columnSpan([
+                        'md' => 1
+                    ]),
+
+                Infolists\Components\Section::make('Farming Information')
+                    ->schema($this->getFarmingSectionComponents())
+                    ->columnSpan([
+                        'md' => 3,
+                        'lg' => 2
+                    ]),
+            ]);
+    }
+
+    protected function getUserSectionComponents(): array
+    {
+        return [
+            Infolists\Components\Split::make([
+                Infolists\Components\Grid::make([
+                    'sm' => 2
+                ])
+                    ->schema([
+                        Infolists\Components\Group::make([
+                            Infolists\Components\TextEntry::make('telegram_id')
+                                ->label('Telegram ID'),
+                            Infolists\Components\TextEntry::make('username')
+                                ->label('Username')
+                                ->url(fn(User $record) => "https://t.me/{$record->username}", true),
+                            Infolists\Components\TextEntry::make('referral_token')
+                                ->label('Referral Token'),
+                        ]),
+                        Infolists\Components\Group::make([
+                            Infolists\Components\TextEntry::make('created_at')
+                                ->label('Creation Date')
+                                ->dateTime(),
+                            Infolists\Components\TextEntry::make('updated_at')
+                                ->label('Update Date')
+                                ->dateTime()
+                        ]),
+                    ]),
+                Infolists\Components\ImageEntry::make('avatar')
+                    ->hiddenLabel()
+                    ->defaultImageUrl(function (User $record): string {
+                        $storage = Storage::disk('avatars');
+                        return
+                            $storage->exists($record->avatar_uuid)
+                            ? $storage->url($record->avatar_uuid)
+                            : $storage->url('default');
+                    })
+                    ->circular()
+                    // ->extraAttributes([
+                    //     'style' => 'background-color: rgba(24, 24, 27, 1); border-radius: 9999px;',
+                    // ])
+                    ->grow(false),
+            ])
+        ];
+    }
+
+    protected function getLoginSectionComponents(): array
+    {
+        return [
+            Infolists\Components\Grid::make([
+                'sm' => 2,
+                'lg' => 1
+            ])
                 ->schema([
-                    Split::make([
-                        Grid::make(2)
-                            ->schema([
-                                Group::make([
-                                    TextEntry::make('telegram_id')
-                                        ->label('Telegram ID'),
-                                    TextEntry::make('username')
-                                        ->label('Username')
-                                        ->url(fn($record) => "https://t.me/{$record->username}", true),
-                                    TextEntry::make('referral_token')
-                                        ->label('Referral Token'),
-                                ]),
-                                Group::make([
-                                    TextEntry::make('created_at')
-                                        ->label('Creation Date')
-                                        ->dateTime(),
-                                    TextEntry::make('updated_at')
-                                        ->label('Update Date')
-                                        ->dateTime()
-                                ]),
-                            ]),
-                        ImageEntry::make('avatar')
-                            ->hiddenLabel()
-                            ->defaultImageUrl(function (User $record): string {
-                                $storage = Storage::disk('avatars');
-                                return
-                                    $storage->exists($record->avatar_uuid)
-                                    ? $storage->url($record->avatar_uuid)
-                                    : $storage->url('default');
-                            })
-                            ->circular()
-                            ->grow(false),
+                    Infolists\Components\TextEntry::make('login.last_logged_at')
+                        ->label('Login Date')
+                        ->dateTime(),
+                    Infolists\Components\Group::make([
+                        Infolists\Components\TextEntry::make('login.days')
+                            ->label('Days')
+                            ->numeric(),
+                        Infolists\Components\TextEntry::make('login.days_in_row')
+                            ->label('Days Streak')
+                            ->numeric(),
                     ])
                 ]),
+        ];
+    }
 
-            Section::make('Login Information')
+    protected function getBalanceSectionComponents(): array
+    {
+        return [
+            Infolists\Components\Grid::make([
+                'sm' => 2,
+                'md' => 1
+            ])
                 ->schema([
-                    Grid::make(3)
-                        ->schema([
-                            TextEntry::make('activity.days')
-                                ->label('Days')
-                                ->numeric(),
-                            TextEntry::make('activity.days_in_row')
-                                ->label('Days In Row')
-                                ->numeric(),
-                            TextEntry::make('activity.last_joined_at')
-                                ->label('Last Login Date')
-                                ->dateTime(),
-                        ])
+                    Infolists\Components\TextEntry::make('balance.amount')
+                        ->label('Points')
+                        ->numeric(),
+                    Infolists\Components\TextEntry::make('balance.game_tickets')
+                        ->label('Tickets')
+                        ->numeric(),
                 ]),
+        ];
+    }
 
-            Section::make('Balance Information')
+    protected function getFarmingSectionComponents(): array
+    {
+        return [
+            Infolists\Components\Grid::make([
+                'sm' => 3
+            ])
                 ->schema([
-                    Grid::make(3)
-                        ->schema([
-                            TextEntry::make('balance.amount')
-                                ->label('Points')
-                                ->numeric(decimalPlaces: 0),
-                            TextEntry::make('balance.game_tickets')
-                                ->label('Game Tickets')
-                                ->numeric(),
-                        ])
-                ]),
-
-            Section::make('Farming Information')
-                ->schema([
-                    Grid::make(3)
-                        ->schema([
-                            Group::make([
-                                TextEntry::make('farming.count')
-                                    ->label('Count')
-                                    ->numeric(),
-                                TextEntry::make('farming.total_earnings')
-                                    ->label('Total Points')
-                                    ->numeric(decimalPlaces: 0),
-                            ]),
-                            TextEntry::make('farming_status')
-                                ->label('Status')
-                                ->getStateUsing(function ($record) {
-                                    $status = 'Not started';
-                                    if ($record->farming->start_time && $record->farming->end_time) {
-                                        $status =
-                                            now()->lessThan(Carbon::parse($record->farming->end_time))
-                                            ? 'Started'
-                                            : 'Ready for claim';
-                                    }
-                                    return $status;
-                                })
-                                ->badge()
-                                ->color(fn (string $state) => match($state) {
-                                    'Not started' => 'danger',
-                                    'Started' => 'warning',
-                                    'Ready for claim' => 'success',
-                                    default => 'info'
-                                }),
-                            Group::make([
-                                TextEntry::make('farming.start_time')
-                                    ->label('Start Date')
-                                    ->dateTime()
-                                    ->visible(fn($record) => $record->farming->start_time && $record->farming->end_time),
-                                TextEntry::make('farming.end_time')
-                                    ->label('End Date')
-                                    ->dateTime()
-                                    ->visible(fn($record) => $record->farming->start_time && $record->farming->end_time),
-                            ]),
-                        ])
-                ]),
-        ]);
+                    Infolists\Components\Group::make([
+                        Infolists\Components\TextEntry::make('farming.count')
+                            ->label('Count')
+                            ->numeric(),
+                        Infolists\Components\TextEntry::make('farming.total_earnings')
+                            ->label('Total Points')
+                            ->numeric(),
+                    ]),
+                    Infolists\Components\TextEntry::make('farming.status')
+                        ->label('Status')
+                        ->getStateUsing(function (User $record) {
+                            return
+                                $record->farming && $record->farming->start_time && $record->farming->end_time
+                                ? (now()->lessThan(Carbon::parse($record->farming->end_time)) ? FarmingStatus::STARTED : FarmingStatus::READY_FOR_CLAIM)
+                                : FarmingStatus::NOT_STARTED;
+                        })
+                        ->badge(),
+                    Infolists\Components\Group::make([
+                        Infolists\Components\TextEntry::make('farming.start_time')
+                            ->label('Start Date')
+                            ->dateTime()
+                            ->visible(fn(User $record) => $record->farming && $record->farming->start_time && $record->farming->end_time),
+                        Infolists\Components\TextEntry::make('farming.end_time')
+                            ->label('End Date')
+                            ->dateTime()
+                            ->visible(fn(User $record) => $record->farming && $record->farming->start_time && $record->farming->end_time),
+                    ]),
+                ])
+        ];
     }
 }

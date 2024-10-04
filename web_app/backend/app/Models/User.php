@@ -47,11 +47,6 @@ class User extends Authenticatable
         'avatar'
     ];
 
-    public function activity(): HasOne
-    {
-        return $this->hasOne(Activity::class);
-    }
-
     public function balance(): HasOne
     {
         return $this->hasOne(Balance::class);
@@ -60,6 +55,11 @@ class User extends Authenticatable
     public function farming(): HasOne
     {
         return $this->hasOne(Farming::class);
+    }
+
+    public function friends(): HasMany
+    {
+        return $this->hasMany(Friend::class, 'inviter_id');
     }
 
     public function games(): HasMany
@@ -72,9 +72,9 @@ class User extends Authenticatable
         return $this->hasOne(Friend::class);
     }
 
-    public function friends(): HasMany
+    public function login(): HasOne
     {
-        return $this->hasMany(Friend::class, 'inviter_id');
+        return $this->hasOne(Login::class);
     }
 
     public function getAvatarAttribute(): string

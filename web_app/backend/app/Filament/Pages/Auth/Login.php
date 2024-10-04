@@ -2,8 +2,7 @@
 
 namespace App\Filament\Pages\Auth;
 
-use Filament\Forms\Components\Component;
-use Filament\Forms\Components\TextInput;
+use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Pages\Auth\Login as BaseLogin;
 use Illuminate\Validation\ValidationException;
@@ -21,9 +20,9 @@ class Login extends BaseLogin
             ->statePath('data');
     }
 
-    protected function getLoginFormComponent(): Component
+    protected function getLoginFormComponent(): Forms\Components\Component
     {
-        return TextInput::make('login')
+        return Forms\Components\TextInput::make('login')
             ->label('Login')
             ->required()
             ->autocomplete()

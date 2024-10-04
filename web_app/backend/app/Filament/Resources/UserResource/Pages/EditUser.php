@@ -2,29 +2,32 @@
 
 namespace App\Filament\Resources\UserResource\Pages;
 
+use App\Filament\Pages\Concerns\HasCustomNotifications;
 use App\Filament\Resources\UserResource;
 use Filament\Actions\DeleteAction;
-use Filament\Forms\Components\DateTimePicker;
-use Filament\Forms\Components\Grid;
-use Filament\Forms\Components\Group;
-use Filament\Forms\Components\Section;
-use Filament\Forms\Components\TextInput;
+use Filament\Forms;
 use Filament\Forms\Form;
-use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
-use Filament\Forms\Components\Actions\Action;
 use Illuminate\Contracts\Support\Htmlable;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class EditUser extends EditRecord
 {
+    use HasCustomNotifications;
+
     protected static string $resource = UserResource::class;
 
     protected static string $view = 'filament.resources.pages.edit-user-record';
 
     public ?array $userData = [];
+
     public ?array $userLoginData = [];
+
     public ?array $userBalanceData = [];
+
     public ?array $userFarmingData = [];
 
     public function getTitle(): string|Htmlable
@@ -50,79 +53,6 @@ class EditUser extends EditRecord
         $this->previousUrl = url()->previous();
     }
 
-    protected function fillForms(): void
-    {
-        $userData = $this->getUserDataForFill();
-        $userLoginData = $this->getUserLoginDataForFill();
-        $userBalanceData = $this->getUserBalanceDataForFill();
-        $userFarmingData = $this->getUserFarmingDataForFill();
-
-        foreach ($this->getForms() as $form) {
-            $this->{$form}->fill(
-                match ($form) {
-                    'editUserForm' => $userData,
-                    'editUserLoginForm' => $userLoginData,
-                    'editUserBalanceForm' => $userBalanceData,
-                    'editUserFarmingForm' => $userFarmingData,
-                    default => []
-                }
-            );
-        }
-    }
-
-    protected function getUserDataForFill(): array
-    {
-        return [
-            'telegram_id' => $this->record->telegram_id,
-            'username' => $this->record->username,
-            'referral_token' => $this->record->referral_token,
-            'created_at' => $this->record->created_at,
-            'updated_at' => $this->record->updated_at
-        ];
-
-        // $avatars = Storage::disk('avatars');
-        // $avatar =
-        //     $avatars->exists($this->record->avatar_uuid)
-        //     ? $avatars->get($this->record->avatar_uuid)
-        //     : $avatars->get('default');
-
-        // if ($avatar) {
-        //     $tmpUpload = Storage::disk(config('livewire.temporary_file_upload.disk'));
-        //     $tmpUploadPath = $this->record->avatar_uuid . '.png';
-        //     $tmpUpload->put($tmpUploadPath, $avatar);
-        //     $userData['avatar'] = [$tmpUploadPath];
-        // }
-
-        // return $userData;
-    }
-
-    protected function getUserLoginDataForFill(): array
-    {
-        return [
-            'days' => $this->record->activity->days,
-            'days_in_row' => $this->record->activity->days_in_row,
-            'last_joined_at' => $this->record->activity->last_joined_at,
-        ];
-    }
-
-    protected function getUserBalanceDataForFill(): array
-    {
-        return [
-            'amount' => $this->record->balance->amount,
-            'game_tickets' => $this->record->balance->game_tickets,
-        ];
-    }
-
-    protected function getUserFarmingDataForFill(): array
-    {
-        return [
-            'count' => $this->record->farming->count,
-            'total_earnings' => $this->record->farming->total_earnings,
-            'start_time' => $this->record->farming->start_time,
-            'end_time' => $this->record->farming->end_time,
-        ];
-    }
-
     public function getForms(): array
     {
         return [
@@ -137,16 +67,16 @@ class EditUser extends EditRecord
     {
         return $form
             ->schema([
-                Section::make('User Information')
+                Forms\Components\Section::make('User Information')
                     ->schema([
-                        // Split::make([
-                            Grid::make(2)
+                        Forms\Components\Split::make([
+                            Forms\Components\Grid::make(2)
                                 ->schema([
-                                    Group::make([
-                                        TextInput::make('telegram_id')
+                                    Forms\Components\Group::make([
+                                        Forms\Components\TextInput::make('telegram_id')
                                             ->label('Telegram ID')
                                             ->disabled(),
-                                        TextInput::make('username')
+                                        Forms\Components\TextInput::make('username')
                                             ->label('Username')
                                             ->required()
                                             ->rules([
@@ -155,32 +85,31 @@ class EditUser extends EditRecord
                                                         $fail('The :attribute format is invalid.');
                                                     }
                                                 },
-                                            ])
-                                            ->nullable(false),
-                                        TextInput::make('referral_token')
+                                            ]),
+                                        Forms\Components\TextInput::make('referral_token')
                                             ->label('Referral Token')
                                             ->disabled(),
                                     ]),
-                                    Group::make([
-                                        DateTimePicker::make('created_at')
+                                    Forms\Components\Group::make([
+                                        Forms\Components\DateTimePicker::make('created_at')
                                             ->label('Creation Date')
                                             ->disabled(),
-                                        DateTimePicker::make('updated_at')
+                                        Forms\Components\DateTimePicker::make('updated_at')
                                             ->label('Update Date')
                                             ->disabled(),
                                     ])
                                 ]),
-                        //     FileUpload::make('avatar')
-                        //         ->label('Avatar')
-                        //         ->disk(config('livewire.temporary_file_upload.disk'))
-                        //         ->storeFiles(false)
-                        //         ->avatar()
-                        //         ->acceptedFileTypes(['image/png', 'image/jpeg'])
-                        //         ->grow(false),
-                        // ])
+                            Forms\Components\FileUpload::make('avatar')
+                                ->label('Avatar')
+                                ->disk(config('livewire.temporary_file_upload.disk'))
+                                ->storeFiles(false)
+                                ->avatar()
+                                ->acceptedFileTypes(['image/png', 'image/jpeg'])
+                                ->grow(false),
+                        ])
                     ])
                     ->footerActions([
-                        Action::make('submitEditUserForm')
+                        Forms\Components\Actions\Action::make('submitEditUserForm')
                             ->label('Save changes')
                             ->submit('editUserForm'),
                     ]),
@@ -192,26 +121,30 @@ class EditUser extends EditRecord
     {
         return $form
             ->schema([
-                Section::make('Login Information')
+                Forms\Components\Section::make('Login Information')
                     ->schema([
-                        Grid::make(3)
+                        Forms\Components\Grid::make(3)
                             ->schema([
-                                TextInput::make('days')
-                                    ->label('Days')
-                                    ->required()
-                                    ->numeric(),
-                                TextInput::make('days_in_row')
-                                    ->label('Days In Row')
-                                    ->required()
-                                    ->numeric(),
-                                DateTimePicker::make('last_joined_at')
-                                    ->label('Last Login Date')
+                                Forms\Components\DateTimePicker::make('last_logged_at')
+                                    ->label('Login Date')
                                     ->required()
                                     ->maxDate(now()),
+                                Forms\Components\TextInput::make('days')
+                                    ->label('Days')
+                                    ->required()
+                                    ->numeric()
+                                    ->minValue(1)
+                                    ->live(),
+                                Forms\Components\TextInput::make('days_in_row')
+                                    ->label('Days Streak')
+                                    ->required()
+                                    ->numeric()
+                                    ->minValue(1)
+                                    ->maxValue(fn (Forms\Get $get) => $get('days')),
                             ]),
                     ])
                     ->footerActions([
-                        Action::make('submitEditUserLoginForm')
+                        Forms\Components\Actions\Action::make('submitEditUserLoginForm')
                             ->label('Save changes')
                             ->submit('editUserLoginForm'),
                     ]),
@@ -223,22 +156,26 @@ class EditUser extends EditRecord
     {
         return $form
             ->schema([
-                Section::make('Balance Information')
+                Forms\Components\Section::make('Balance Information')
                     ->schema([
-                        Grid::make(2)
+                        Forms\Components\Grid::make([
+                            'sm' => 2
+                        ])
                             ->schema([
-                                TextInput::make('amount')
+                                Forms\Components\TextInput::make('amount')
                                     ->label('Points')
                                     ->required()
-                                    ->numeric(),
-                                TextInput::make('game_tickets')
+                                    ->numeric()
+                                    ->minValue(0),
+                                Forms\Components\TextInput::make('game_tickets')
                                     ->label('Tickets')
                                     ->required()
-                                    ->numeric(),
+                                    ->numeric()
+                                    ->minValue(0),
                             ]),
                     ])
                     ->footerActions([
-                        Action::make('submitEditUserBalanceForm')
+                        Forms\Components\Actions\Action::make('submitEditUserBalanceForm')
                             ->label('Save changes')
                             ->submit('editUserBalanceForm'),
                     ]),
@@ -250,33 +187,73 @@ class EditUser extends EditRecord
     {
         return $form
             ->schema([
-                Section::make('Farming Information')
+                Forms\Components\Section::make('Farming Information')
                     ->schema([
-                        Grid::make(2)
+                        Forms\Components\Grid::make([
+                            'sm' => 2
+                        ])
                             ->schema([
-                                Group::make([
-                                    TextInput::make('count')
+                                Forms\Components\Group::make([
+                                    Forms\Components\TextInput::make('count')
                                         ->label('Count')
-                                        ->required()
-                                        ->numeric(),
-                                    TextInput::make('total_earnings')
+                                        ->numeric()
+                                        ->readOnly(function (Forms\Get $get, Forms\Set $set) {
+
+                                            $startTime = $get('start_time') ? Carbon::parse($get('start_time')) : null;
+
+                                            if ($this->record->farming) {
+
+                                                $count = $this->record->farming->count;
+
+                                                $set(
+                                                    'count',
+                                                    $this->record->farming->start_time
+                                                    ? ($startTime ? $count : $count - 1)
+                                                    : ($startTime ? $count + 1 : $count)
+                                                );
+                                            }
+
+                                            return true;
+                                        }),
+                                    Forms\Components\TextInput::make('total_earnings')
                                         ->label('Total Points')
-                                        ->required()
-                                        ->numeric(),
+                                        ->numeric()
+                                        ->disabled(),
                                 ]),
-                                Group::make([
-                                    DateTimePicker::make('start_time')
+                                Forms\Components\Group::make([
+                                    Forms\Components\DateTimePicker::make('start_time')
                                         ->label('Start Date')
                                         ->maxDate(now())
-                                        ->nullable(),
-                                    DateTimePicker::make('end_time')
+                                        ->nullable()
+                                        ->live(),
+                                    Forms\Components\DateTimePicker::make('end_time')
                                         ->label('End Date')
-                                        ->disabled(),
+                                        ->disabled()
+                                        ->hidden(function (Forms\Get $get, Forms\Set $set) {
+
+                                            if ($get('start_time')) {
+
+                                                if ($this->record->farming) {
+                                                    $set(
+                                                        'end_time',
+                                                        Carbon::parse($get('start_time'))
+                                                            ->addSeconds($this->record->farming->duration)
+                                                            ->toDateTimeString()
+                                                    );
+                                                }
+
+                                                return false;
+                                            }
+
+                                            $set('end_time', null);
+
+                                            return true;
+                                        }),
                                 ]),
                             ]),
                     ])
                     ->footerActions([
-                        Action::make('submitEditUserFarmingForm')
+                        Forms\Components\Actions\Action::make('submitEditUserFarmingForm')
                             ->label('Save changes')
                             ->submit('editUserFarmingForm'),
                     ]),
@@ -284,120 +261,183 @@ class EditUser extends EditRecord
             ->statePath('userFarmingData');
     }
 
+    protected function fillForms(): void
+    {
+        foreach ($this->getForms() as $form) {
+            $this->{$form}->fill(
+                match ($form) {
+                    'editUserForm' => $this->getUserDataForFill(),
+                    'editUserLoginForm' => $this->getUserLoginDataForFill(),
+                    'editUserBalanceForm' => $this->getUserBalanceDataForFill(),
+                    'editUserFarmingForm' => $this->getUserFarmingDataForFill(),
+                    default => []
+                }
+            );
+        }
+    }
+
+    protected function getUserDataForFill(): array
+    {
+        $userData = [
+            'telegram_id' => $this->record->telegram_id,
+            'username' => $this->record->username,
+            'referral_token' => $this->record->referral_token,
+            'created_at' => $this->record->created_at,
+            'updated_at' => $this->record->updated_at
+        ];
+
+        $avatars = Storage::disk('avatars');
+        $avatar =
+            $avatars->exists($this->record->avatar_uuid)
+            ? $avatars->get($this->record->avatar_uuid)
+            : $avatars->get('default');
+
+        if ($avatar) {
+            $tmpUpload = Storage::disk(config('livewire.temporary_file_upload.disk'));
+            $tmpUploadPath = $this->record->avatar_uuid . '.png';
+            $tmpUpload->put($tmpUploadPath, $avatar);
+            $userData['avatar'] = [$tmpUploadPath];
+        }
+
+        return $userData;
+    }
+
+    protected function getUserLoginDataForFill(): array
+    {
+        return $this->record->login ? [
+            'days' => $this->record->login->days,
+            'days_in_row' => $this->record->login->days_in_row,
+            'last_logged_at' => $this->record->login->last_logged_at,
+        ] : [];
+    }
+
+    protected function getUserBalanceDataForFill(): array
+    {
+        return $this->record->balance ? [
+            'amount' => $this->record->balance->amount,
+            'game_tickets' => $this->record->balance->game_tickets,
+        ] : [];
+    }
+
+    protected function getUserFarmingDataForFill(): array
+    {
+        return $this->record->farming ? [
+            'count' => $this->record->farming->count,
+            'total_earnings' => $this->record->farming->total_earnings,
+            'start_time' => $this->record->farming->start_time,
+            'end_time' => $this->record->farming->end_time,
+        ] : [];
+    }
+
     public function submitEditUserForm(): void
     {
         $data = $this->editUserForm->getState();
 
-        $updatable = [
-            'username' => $data['username'],
-        ];
+        $changes = $this->filterChanges($this->record, [
+            'username' => $data['username']
+        ]);
 
-        // if (($avatar = $data['avatar']) instanceof TemporaryUploadedFile && $avatar->exists()) {
-        //     Storage::disk('avatars')->put($this->record->avatar_uuid, $avatar->get());
-        //     $avatar->delete();
-        // }
+        $avatar = $data['avatar'];
+        $avatars = Storage::disk('avatars');
+        $avatarChanged = false;
 
-        $this->record->update($updatable);
+        if ($avatar instanceof TemporaryUploadedFile && $avatar->exists()) {
+            $avatars->put($this->record->avatar_uuid, $avatar->get());
+            $avatar->delete();
+            $avatarChanged = true;
+        } else if ($avatar === null && $avatars->exists($this->record->avatar_uuid)) {
+            $avatars->delete($this->record->avatar_uuid);
+            $avatarChanged = true;
+        }
 
-        $this->sendSuccessNotification('User information saved successfully.');
+        if ($changes || $avatarChanged) {
+            $this->record->update($changes);
+            $this->successNotification('User information saved successfully.')->send();
+        } else {
+            $this->failureNotification('Nothing changed in user information.')->send();
+        }
     }
 
     public function submitEditUserLoginForm(): void
     {
+        if (!$this->record->login) {
+            $this->failureNotification('Problem occurred.')->send();
+            return;
+        }
+
         $data = $this->editUserLoginForm->getState();
 
-        $updatable = [];
+        $changes = $this->filterChanges($this->record->login, [
+            'days' => (int) $data['days'],
+            'days_in_row' => (int) $data['days_in_row'],
+            'last_logged_at' => Carbon::parse($data['last_logged_at'])
+        ]);
 
-        $days = (int) $data['days'];
-        if ($days !== $this->record->activity->days) {
-            $updatable['days'] = $days;
+        if ($changes) {
+            $this->record->login()->update($changes);
+            $this->successNotification('Login information saved successfully.')->send();
+        } else {
+            $this->failureNotification('Nothing changed in login information.')->send();
         }
-
-        $daysInRow = (int) $data['days_in_row'];
-        if ($daysInRow !== $this->record->activity->days_in_row) {
-            $updatable['days_in_row'] = $daysInRow;
-        }
-
-        $lastJoinedAt = Carbon::parse($data['last_joined_at']);
-        if ($lastJoinedAt->timestamp !== $this->record->activity->last_joined_at) {
-            $updatable['last_joined_at'] = $lastJoinedAt;
-        }
-
-        if ($updatable) {
-            $this->record->activity()->update($updatable);
-        }
-
-        $this->sendSuccessNotification('Login information saved successfully.');
     }
 
     public function submitEditUserBalanceForm(): void
     {
+        if (!$this->record->balance) {
+            $this->failureNotification('Problem occurred.')->send();
+            return;
+        }
+
         $data = $this->editUserBalanceForm->getState();
 
-        $updatable = [];
+        $changes = $this->filterChanges($this->record->balance, [
+            'amount' => round((float) $data['amount'], 3),
+            'game_tickets' => (int) $data['game_tickets']
+        ]);
 
-        $amount = round((float) $data['amount'], 3);
-        if ($amount !== (float) $this->record->balance->amount) {
-            $updatable['amount'] = $amount;
+        if ($changes) {
+            $this->record->balance()->update($changes);
+            $this->successNotification('Balance information saved successfully.')->send();
+        } else {
+            $this->failureNotification('Nothing changed in balance information.')->send();
         }
-
-        $gameTickets = (int) $data['game_tickets'];
-        if ($gameTickets !== $this->record->balance->game_tickets) {
-            $updatable['game_tickets'] = $gameTickets;
-        }
-
-        if ($updatable) {
-            $this->record->balance()->update($updatable);
-        }
-
-        $this->sendSuccessNotification('Balance information saved successfully.');
     }
 
     public function submitEditUserFarmingForm(): void
     {
+        if (!$this->record->farming) {
+            $this->failureNotification('Problem occurred.')->send();
+            return;
+        }
+
         $data = $this->editUserFarmingForm->getState();
 
-        $updatable = [];
-
-        $count = (int) $data['count'];
-        if ($count !== $this->record->farming->count) {
-            $updatable['count'] = $count;
-        }
-
-        $totalEarnings = round((float) $data['total_earnings'], 3);
-        if ($totalEarnings !== (float) $this->record->farming->total_earnings) {
-            $updatable['total_earnings'] = $totalEarnings;
-        }
-
         $startTime = $data['start_time'] ? Carbon::parse($data['start_time']) : null;
-        if ($startTime?->timestamp !== $this->record->farming->start_time) {
-            $updatable['start_time'] = $startTime;
-            $updatable['end_time'] = $startTime ? $startTime->copy()->addSeconds($this->record->farming->duration) : null;
-            $this->userFarmingData['end_time'] = $updatable['end_time']?->toDateTimeString();
-        }
 
-        if ($updatable) {
-            $this->record->farming()->update($updatable);
-        }
+        $changes = $this->filterChanges($this->record->farming, [
+            'count' => (int) $data['count'],
+            'start_time' => $startTime,
+            'end_time' => $startTime ? $startTime->copy()->addSeconds($this->record->farming->duration) : null
+        ]);
 
-        $this->sendSuccessNotification('Farming information saved successfully.');
+        if ($changes) {
+            $this->record->farming()->update($changes);
+            $this->successNotification('Farming information saved successfully.')->send();
+        } else {
+            $this->failureNotification('Nothing changed in farming information.')->send();
+        }
     }
 
-    private function sendSuccessNotification(?string $title = null, ?string $body = null): void
+    protected function filterChanges(Model $model, array $data): array
     {
-        Notification::make()
-            ->success()
-            ->title($title ?? 'Saved.')
-            ->body($body)
-            ->send();
-    }
+        return array_filter($data, function ($value, string $key) use ($model) {
 
-    private function sendFailureNotification(?string $title = null, ?string $body = null): void
-    {
-        Notification::make()
-            ->danger()
-            ->title($title ?? 'Problem occurred.')
-            ->body($body)
-            ->send();
+            if (!$model->hasAttribute($key)) {
+                return false;
+            }
+
+            return ($value instanceof Carbon ? $value->timestamp : $value) !== $model->{$key};
+
+        }, ARRAY_FILTER_USE_BOTH);
     }
 }

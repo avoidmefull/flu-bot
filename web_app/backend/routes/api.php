@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Api\v1\{AuthController, DailyController, FarmingController, FriendController, GameController, TaskController, UserController};
+use App\Http\Controllers\Api\v1\{AuthController, DailyRewardController, FarmingController, FriendController, GameController, TaskController, UserController};
 use Illuminate\Support\Facades\Route;
 
 Route::post('/auth', [AuthController::class, 'login'])->name('login');
@@ -8,8 +8,7 @@ Route::post('/auth', [AuthController::class, 'login'])->name('login');
 Route::group(['middleware' => 'auth:sanctum'], function () {
 
     Route::group(['prefix' => 'daily-reward', 'as' => 'daily-reward.'], function () {
-        Route::get('/', [DailyController::class, 'index'])->name('index');
-        Route::post('/', [DailyController::class, 'claim'])->name('claim');
+        Route::get('/', [DailyRewardController::class, 'index'])->name('index');
     });
 
     Route::group(['prefix' => 'farming', 'as' => 'farming.'], function () {

@@ -126,6 +126,8 @@ class TaskService
             $join->on('tasks.id', '=', 'user_tasks.task_id')->where('user_tasks.user_id', $user->id);
         })
             ->select(['tasks.*', 'user_tasks.status'])
+            ->orderBy('tasks.type')
+            ->orderBy('tasks.id')
             ->get();
     }
 
