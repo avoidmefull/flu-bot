@@ -106,7 +106,7 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
                     avatar: friend.avatar,
                 }));
 
-            dispatch(userActions.appendFriendsArray(friendsArrayData));
+            dispatch(userActions.setFriendsArray(friendsArrayData));
         } catch (error) {
             console.error("Error fetching friends data:", error);
             dispatch(userActions.setPageToken(null));
@@ -307,7 +307,7 @@ const FriendsPage: FC<FriendsPageProps> = ({ className }) => {
                                 </span>
                             </div>
                             <span className={cls.ReferralCurrency}>
-                                {friend.balance} FL
+                                {Math.floor(friend.balance)} FL
                             </span>
                         </div>
                     ))}

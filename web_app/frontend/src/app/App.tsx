@@ -32,7 +32,7 @@ export const App = () => {
 
     useEffect(() => {
         if (window.Telegram?.WebApp) {
-            window.Telegram.WebApp.setHeaderColor("bg_color", "#000000");
+            window.Telegram.WebApp.setHeaderColor("#000000");
             window.Telegram.WebApp.expand();
         }
     }, []);
