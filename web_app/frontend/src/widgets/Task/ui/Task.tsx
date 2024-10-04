@@ -1,4 +1,7 @@
-import { progressTarget } from "entities/User/model/types/userSchema";
+import {
+    progressTarget,
+    socialSubscription,
+} from "entities/User/model/types/userSchema";
 import React, { useCallback } from "react";
 import { classNames } from "shared/lib/classNames/classNames";
 import { Button, ThemeButton } from "shared/ui/Button/Button";
@@ -17,6 +20,7 @@ interface TaskProps {
     isClaimButton?: boolean;
     isInitialStarted?: boolean;
     isFinished?: boolean;
+    socialSubscription?: socialSubscription;
 }
 
 export const Task: React.FC<TaskProps> = ({
@@ -30,6 +34,7 @@ export const Task: React.FC<TaskProps> = ({
     isClaimButton = false,
     isInitialStarted = false,
     isFinished = false,
+    socialSubscription,
 }) => {
     const addingCommaToNumber = useCallback((balance: number): string => {
         const flooredBalance = Math.floor(balance);
@@ -48,13 +53,24 @@ export const Task: React.FC<TaskProps> = ({
         return resultArr.reverse().join("");
     }, []);
 
+    const openLink = (): void => {
+        if (socialSubscription) {
+            const tg = window.Telegram.WebApp;
+            if (socialSubscription.openInTelegram === true) {
+                tg.openTelegramLink(socialSubscription.url);
+            } else {
+                tg.openLink(socialSubscription.url);
+            }
+        }
+    };
+
     return (
         <div className={cls.Task}>
             <div className={cls.Icon}>
                 <img src={iconUrl} alt={`${title} icon`} />
             </div>
             <div className={cls.Content}>
-                <h3>{title}</h3>
+                <h3 onClick={openLink}>{title}</h3>
                 {progressTarget ? (
                     <p>
                         {addingCommaToNumber(progressTarget.progress)}/

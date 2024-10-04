@@ -217,6 +217,7 @@ const TasksPage: React.FC<TasksPageProps> = ({ className }) => {
                                 task.status === "STARTED"
                             }
                             isFinished={task.status === "FINISHED"}
+                            socialSubscription={task?.socialSubscription}
                         />
                     ))}
                 </div>

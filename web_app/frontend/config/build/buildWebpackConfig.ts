@@ -24,7 +24,7 @@ export function buildWebpackConfig(
             rules: buildLoaders(),
         },
         resolve: buildResolvers(options),
-        devtool: "inline-source-map",
+        devtool: options.isDev ? "inline-source-map" : false,
         devServer: buildDevServer(options),
     };
 }
