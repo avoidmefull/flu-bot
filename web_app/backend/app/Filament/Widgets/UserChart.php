@@ -50,6 +50,7 @@ class UserChart extends ChartWidget
                 [
                     'label' => 'Users',
                     'data' => $data->map(fn(TrendValue $value) => $value->aggregate),
+                    'fill' => 'start'
                 ],
             ],
             'labels' => $data->map(fn(TrendValue $value) => Carbon::parse($value->date)->format($days > 31 ? 'M, Y' : 'M d, Y')),
