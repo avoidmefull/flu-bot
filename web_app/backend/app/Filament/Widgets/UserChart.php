@@ -33,7 +33,7 @@ class UserChart extends ChartWidget
             ? $this->startDate->copy()->startOfDay()
             : ($endDate->isEndOfMonth() ? now()->startOfMonth() : $endDate->copy()->subMonth()->startOfDay());
 
-        $days = abs($startDate->diffInDays($endDate));
+        $days = floor(abs($startDate->diffInDays($endDate)));
 
         $per = $days > 31 ? 'perMonth' : 'perDay';
 

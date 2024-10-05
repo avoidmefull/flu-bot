@@ -119,10 +119,22 @@ class FriendsRelationManager extends RelationManager
                 Tables\Grouping\Group::make('last_logged_at')
                     ->label('Login Date')
                     ->date()
+                    ->getTitleFromRecordUsing(function (Friend $record): ?string {
+                        return
+                            $record->last_logged_at
+                            ? Carbon::createFromTimestamp($record->last_logged_at, config('app.timezone'))->format('M d, Y')
+                            : null;
+                    })
                     ->collapsible(),
                 Tables\Grouping\Group::make('created_at')
                     ->label('Creation Date')
                     ->date()
+                    ->getTitleFromRecordUsing(function (Friend $record): ?string {
+                        return
+                            $record->created_at
+                            ? Carbon::createFromTimestamp($record->created_at, config('app.timezone'))->format('M d, Y')
+                            : null;
+                    })
                     ->collapsible(),
             ]);
     }

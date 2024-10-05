@@ -135,10 +135,22 @@ class UserResource extends Resource
                 Tables\Grouping\Group::make('login.last_logged_at')
                     ->label('Login Date')
                     ->date()
+                    ->getTitleFromRecordUsing(function (User $record): ?string {
+                        return
+                            $record->login?->last_logged_at
+                            ? Carbon::createFromTimestamp($record->login->last_logged_at, config('app.timezone'))->format('M d, Y')
+                            : null;
+                    })
                     ->collapsible(),
                 Tables\Grouping\Group::make('created_at')
                     ->label('Creation Date')
                     ->date()
+                    ->getTitleFromRecordUsing(function (User $record): ?string {
+                        return
+                            $record->created_at
+                            ? Carbon::createFromTimestamp($record->created_at, config('app.timezone'))->format('M d, Y')
+                            : null;
+                    })
                     ->collapsible(),
             ]);
     }
