@@ -10,7 +10,6 @@ use Filament\Infolists\Infolist;
 use Filament\Resources\Pages\ViewRecord;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Storage;
 
 class ViewUser extends ViewRecord
 {
@@ -89,13 +88,6 @@ class ViewUser extends ViewRecord
                     ]),
                 Infolists\Components\ImageEntry::make('avatar')
                     ->hiddenLabel()
-                    ->defaultImageUrl(function (User $record): string {
-                        $storage = Storage::disk('avatars');
-                        return
-                            $storage->exists($record->avatar_uuid)
-                            ? $storage->url($record->avatar_uuid)
-                            : $storage->url('default');
-                    })
                     ->circular()
                     // ->extraAttributes([
                     //     'style' => 'background-color: rgba(24, 24, 27, 1); border-radius: 9999px;',

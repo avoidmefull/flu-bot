@@ -13,7 +13,6 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Storage;
 
 class UserResource extends Resource
 {
@@ -33,13 +32,6 @@ class UserResource extends Resource
             ->columns([
                 Tables\Columns\ImageColumn::make('avatar')
                     ->label('Avatar')
-                    ->defaultImageUrl(function (User $record): string {
-                        $storage = Storage::disk('avatars');
-                        return
-                            $storage->exists($record->avatar_uuid)
-                            ? $storage->url($record->avatar_uuid)
-                            : $storage->url('default');
-                    })
                     ->circular()
                     ->toggleable(),
                 Tables\Columns\TextColumn::make('telegram_id')
@@ -103,7 +95,7 @@ class UserResource extends Resource
                             ->maxDate(now())
                             ->live(),
                     ])
-                    ->query(function (Builder $query, array $data): Builder {
+                    ->modifyQueryUsing(function (Builder $query, array $data): Builder {
                         return $query
                             ->when(
                                 $data['created_from'] ?? null,
