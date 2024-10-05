@@ -122,7 +122,7 @@ class FriendsRelationManager extends RelationManager
                     ->getTitleFromRecordUsing(function (Friend $record): ?string {
                         return
                             $record->last_logged_at
-                            ? Carbon::createFromTimestamp($record->last_logged_at, config('app.timezone'))->format('M d, Y')
+                            ? Carbon::parse($record->last_logged_at)->format('M d, Y')
                             : null;
                     })
                     ->collapsible(),
