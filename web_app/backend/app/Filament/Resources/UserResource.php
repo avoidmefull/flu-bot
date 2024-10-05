@@ -64,6 +64,11 @@ class UserResource extends Resource
                     ->numeric()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\TextColumn::make('friends_count')
+                    ->label('Referrals')
+                    ->counts('friends')
+                    ->sortable()
+                    ->toggleable(),
                 Tables\Columns\TextColumn::make('login.last_logged_at')
                     ->label('Login Date')
                     ->dateTime()
@@ -75,7 +80,7 @@ class UserResource extends Resource
                     ->sortable()
                     ->toggleable(),
                 Tables\Columns\TextColumn::make('login.days_in_row')
-                    ->label('Days Streak')
+                    ->label('Days streak')
                     ->numeric()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),

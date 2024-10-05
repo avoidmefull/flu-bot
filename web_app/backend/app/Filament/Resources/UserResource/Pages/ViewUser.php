@@ -76,7 +76,7 @@ class ViewUser extends ViewRecord
                                 ->label('Username')
                                 ->url(fn(User $record) => "https://t.me/{$record->username}", true),
                             Infolists\Components\TextEntry::make('referral_token')
-                                ->label('Referral Token'),
+                                ->label('Referral token'),
                         ]),
                         Infolists\Components\Group::make([
                             Infolists\Components\TextEntry::make('created_at')
@@ -121,7 +121,7 @@ class ViewUser extends ViewRecord
                             ->label('Days')
                             ->numeric(),
                         Infolists\Components\TextEntry::make('login.days_in_row')
-                            ->label('Days Streak')
+                            ->label('Days streak')
                             ->numeric(),
                     ])
                 ]),
@@ -158,7 +158,7 @@ class ViewUser extends ViewRecord
                             ->label('Count')
                             ->numeric(),
                         Infolists\Components\TextEntry::make('farming.total_earnings')
-                            ->label('Total Points')
+                            ->label('Total points')
                             ->numeric(),
                     ]),
                     Infolists\Components\TextEntry::make('farming.status')

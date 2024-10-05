@@ -87,7 +87,7 @@ class EditUser extends EditRecord
                                                 },
                                             ]),
                                         Forms\Components\TextInput::make('referral_token')
-                                            ->label('Referral Token')
+                                            ->label('Referral token')
                                             ->disabled(),
                                     ]),
                                     Forms\Components\Group::make([
@@ -136,7 +136,7 @@ class EditUser extends EditRecord
                                     ->minValue(1)
                                     ->live(),
                                 Forms\Components\TextInput::make('days_in_row')
-                                    ->label('Days Streak')
+                                    ->label('Days streak')
                                     ->required()
                                     ->numeric()
                                     ->minValue(1)
@@ -216,7 +216,7 @@ class EditUser extends EditRecord
                                             return true;
                                         }),
                                     Forms\Components\TextInput::make('total_earnings')
-                                        ->label('Total Points')
+                                        ->label('Total points')
                                         ->numeric()
                                         ->disabled(),
                                 ]),

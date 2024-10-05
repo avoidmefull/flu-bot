@@ -17,37 +17,22 @@ class FriendsRelationManager extends RelationManager
 {
     protected static string $relationship = 'friends';
 
+    protected static ?string $title = 'Referrals';
+
     public function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(
-                fn(Builder $query) => $query
-                    ->leftJoin('users', function (JoinClause $join) {
-                        $join->on('users.id', '=', 'friends.user_id');
-                    })
-                    ->leftJoin('logins', function (JoinClause $join) {
-                        $join->on('logins.user_id', '=', 'friends.user_id');
-                    })
-                    ->select([
-                        'friends.user_id',
-                        'friends.total_earnings',
-                        'users.telegram_id',
-                        'users.username',
-                        'users.avatar_uuid as avatar',
-                        'users.created_at',
-                        'logins.last_logged_at',
-                    ])
-            )
+            ->modelLabel('referral')
             ->columns([
-                Tables\Columns\ImageColumn::make('avatar')
+                Tables\Columns\ImageColumn::make('user.avatar')
                     ->label('Avatar')
                     ->circular()
                     ->toggleable(),
-                Tables\Columns\TextColumn::make('telegram_id')
+                Tables\Columns\TextColumn::make('user.telegram_id')
                     ->label('Telegram ID')
                     ->searchable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('username')
+                Tables\Columns\TextColumn::make('user.username')
                     ->label('Username')
                     ->searchable()
                     ->url(fn(Friend $record) => "https://t.me/{$record->username}", true),
@@ -60,21 +45,31 @@ class FriendsRelationManager extends RelationManager
                             ->label('Total')
                             ->numeric(),
                     ]),
-                Tables\Columns\TextColumn::make('last_logged_at')
+                Tables\Columns\TextColumn::make('earnings')
+                    ->label('Earnings for claim')
+                    ->numeric()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true)
+                    ->summarize([
+                        Tables\Columns\Summarizers\Sum::make()
+                            ->label('Total')
+                            ->numeric(),
+                    ]),
+                Tables\Columns\TextColumn::make('user.login.last_logged_at')
                     ->label('Login Date')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(),
-                Tables\Columns\TextColumn::make('created_at')
+                Tables\Columns\TextColumn::make('user.created_at')
                     ->label('Creation Date')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(),
             ])
             ->paginated([10, 25, 50, 100])
-            ->defaultSort('created_at', 'desc')
+            ->defaultSort('user.created_at', 'desc')
             ->filters([
-                Tables\Filters\Filter::make('created_at')
+                Tables\Filters\Filter::make('user.created_at')
                     ->form([
                         Forms\Components\DatePicker::make('created_from')
                             ->maxDate(fn(Forms\Get $get) => $get('created_until') ?: now())
@@ -84,7 +79,17 @@ class FriendsRelationManager extends RelationManager
                             ->maxDate(now())
                             ->live(),
                     ])
-                    ->query(function (Builder $query, array $data): Builder {
+                    ->modifyBaseQueryUsing(function (Builder $query, Table $table) {
+                        return
+                            $table->isFiltered()
+                            ? $query
+                                ->leftJoin('users', function (JoinClause $join) {
+                                    $join->on('users.id', '=', 'friends.user_id');
+                                })
+                                ->select('friends.*')
+                            : $query;
+                    })
+                    ->modifyQueryUsing(function (Builder $query, array $data): Builder {
                         return $query
                             ->when(
                                 $data['created_from'] ?? null,
@@ -116,23 +121,23 @@ class FriendsRelationManager extends RelationManager
                     ->url(fn(Friend $record) => UserResource::getUrl('edit', ['record' => $record->user_id])),
             ])
             ->groups([
-                Tables\Grouping\Group::make('last_logged_at')
+                Tables\Grouping\Group::make('user.login.last_logged_at')
                     ->label('Login Date')
                     ->date()
                     ->getTitleFromRecordUsing(function (Friend $record): ?string {
                         return
-                            $record->last_logged_at
-                            ? Carbon::parse($record->last_logged_at)->format('M d, Y')
+                            $record->user?->login?->last_logged_at
+                            ? Carbon::createFromTimestamp($record->user->login->last_logged_at, config('app.timezone'))->format('M d, Y')
                             : null;
                     })
                     ->collapsible(),
-                Tables\Grouping\Group::make('created_at')
+                Tables\Grouping\Group::make('user.created_at')
                     ->label('Creation Date')
                     ->date()
                     ->getTitleFromRecordUsing(function (Friend $record): ?string {
                         return
-                            $record->created_at
-                            ? Carbon::createFromTimestamp($record->created_at, config('app.timezone'))->format('M d, Y')
+                            $record->user?->created_at
+                            ? Carbon::createFromTimestamp($record->user->created_at, config('app.timezone'))->format('M d, Y')
                             : null;
                     })
                     ->collapsible(),

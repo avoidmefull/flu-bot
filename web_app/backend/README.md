@@ -9,8 +9,10 @@ Install vendor via composer:
 composer install --optimize-autoloader --no-dev
 ```
 
-Edit the project `.env` file. 
-- If the `APP_KEY` variable is not specified, then generate it using the artisan command `php artisan key:generate`
+Configure the project `.env` (environment) file. If the `APP_KEY` variable is not specified, then generate it using the artisan command:
+```bash
+php artisan key:generate
+```
 
 Run the migrations:
 ```bash
