@@ -15,8 +15,15 @@ trait InteractsWithPageFilters
 
     protected function initializeFilters(): void
     {
-        $this->startDate = isset($this->filters['start_date']) ? $this->parseDate($this->filters['start_date'], 'Y-m-d') : null;
-        $this->endDate = isset($this->filters['end_date']) ? $this->parseDate($this->filters['end_date'], 'Y-m-d') : null;
+        $this->startDate =
+            isset($this->filters['start_date'])
+            ? $this->parseDate($this->filters['start_date'], 'Y-m-d')->startOfDay()
+            : null;
+
+        $this->endDate =
+            isset($this->filters['end_date'])
+            ? $this->parseDate($this->filters['end_date'], 'Y-m-d')->endOfDay()
+            : null;
     }
 
     protected function parseDate(string $date, string $dateFormat = 'Y-m-d'): ?Carbon

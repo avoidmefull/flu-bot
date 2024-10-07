@@ -3,16 +3,18 @@
 namespace App\Filament\Widgets;
 
 use App\Filament\Widgets\Concerns\InteractsWithPageFilters;
-use App\Filament\Widgets\StatsOverviewWidget\Concerns\HasTrends;
+use App\Filament\Widgets\StatsOverviewWidget\Concerns\HasTrendSummary;
 use App\Models\Friend;
 use App\Models\User;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
-use Illuminate\Database\Eloquent\Builder;
+use Flowframe\Trend\Trend;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 
 class TotalStatsOverview extends BaseWidget
 {
-    use InteractsWithPageFilters, HasTrends;
+    use InteractsWithPageFilters, HasTrendSummary;
 
     protected static ?int $sort = 1;
 
@@ -27,70 +29,44 @@ class TotalStatsOverview extends BaseWidget
     {
         $this->initializeFilters();
 
+        $this->startDate ??= Carbon::parse(User::min('created_at'))->startOfDay();
+        $this->endDate ??= today()->endOfDay();
+
         $usersTrend = $this->getUsersTrend();
         $referralsTrend = $this->getReferralsTrend();
 
-        $usersCount = array_sum($usersTrend);
-        $referralsCount = array_sum($referralsTrend);
-
-        $usersTrendInfo = $this->getTrendInfo($usersTrend);
-        $referralsTrendInfo = $this->getTrendInfo($referralsTrend);
+        $usersTrendSummary = $this->getTrendSummary($usersTrend);
+        $referralsTrendSummary = $this->getTrendSummary($referralsTrend);
 
         return [
-            Stat::make('Total Users', $usersCount)
-                ->description($usersTrendInfo['description'])
-                ->descriptionIcon($usersTrendInfo['icon'], $usersTrendInfo['icon_position'] ?? null)
-                ->chart($usersTrendInfo['chart'])
-                ->color($usersTrendInfo['color']),
-            Stat::make('Total Referrals', $referralsCount)
-                ->description($referralsTrendInfo['description'])
-                ->descriptionIcon($referralsTrendInfo['icon'], $referralsTrendInfo['icon_position'] ?? null)
-                ->chart($referralsTrendInfo['chart'])
-                ->color($referralsTrendInfo['color']),
+            Stat::make('Total Users', $usersTrend->sum())
+                ->description($usersTrendSummary->get('description'))
+                ->descriptionIcon($usersTrendSummary->get('icon'), $usersTrendSummary->get('iconPosition'))
+                ->chart($usersTrendSummary->get('chart'))
+                ->color($usersTrendSummary->get('color')),
+            Stat::make('Total Referrals', $referralsTrend->sum())
+                ->description($referralsTrendSummary->get('description'))
+                ->descriptionIcon($referralsTrendSummary->get('icon'), $referralsTrendSummary->get('iconPosition'))
+                ->chart($referralsTrendSummary->get('chart'))
+                ->color($referralsTrendSummary->get('color')),
         ];
     }
 
-    protected function getUsersTrend(): array
+    protected function getUsersTrend(): Collection
     {
-        $trend = User::selectRaw('COUNT(*) as count, DATE_FORMAT(created_at, \'%Y-%m\') as date')
-            ->when(
-                $this->startDate,
-                fn(Builder $query) => $query->whereDate('created_at', '>=', $this->startDate->toDateString())
-            )
-            ->when(
-                $this->endDate,
-                fn(Builder $query) => $query->whereDate('created_at', '<=', $this->endDate->toDateString())
-            )
-            ->groupByRaw('date')
-            ->orderByRaw('date')
-            ->pluck('count', 'date')
-            ->toArray();
-
-        return
-            $trend
-            ? $this->fillTrend($trend, 'Y-m', $this->startDate, $this->endDate)
-            : [now()->format('Y-m') => 0];
+        return Trend::query(User::query())
+            ->between($this->startDate, $this->endDate)
+            ->perMonth()
+            ->count()
+            ->pluck('aggregate', 'date');
     }
 
-    protected function getReferralsTrend(): array
+    protected function getReferralsTrend(): Collection
     {
-        $trend = Friend::selectRaw('COUNT(*) as count, DATE_FORMAT(created_at, \'%Y-%m\') as date')
-            ->when(
-                $this->startDate,
-                fn(Builder $query) => $query->whereDate('created_at', '>=', $this->startDate->toDateString())
-            )
-            ->when(
-                $this->endDate,
-                fn(Builder $query) => $query->whereDate('created_at', '<=', $this->endDate->toDateString())
-            )
-            ->groupByRaw('date')
-            ->orderByRaw('date')
-            ->pluck('count', 'date')
-            ->toArray();
-
-        return
-            $trend
-            ? $this->fillTrend($trend, 'Y-m', $this->startDate, $this->endDate)
-            : [now()->format('Y-m') => 0];
+        return Trend::query(Friend::query())
+            ->between($this->startDate, $this->endDate)
+            ->perMonth()
+            ->count()
+            ->pluck('aggregate', 'date');
     }
 }

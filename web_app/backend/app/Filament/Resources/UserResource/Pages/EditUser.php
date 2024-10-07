@@ -79,13 +79,9 @@ class EditUser extends EditRecord
                                         Forms\Components\TextInput::make('username')
                                             ->label('Username')
                                             ->required()
-                                            ->rules([
-                                                fn(): \Closure => function (string $attribute, $value, \Closure $fail) {
-                                                    if (!preg_match('/^\w{5,32}$/iu', $value)) {
-                                                        $fail('The :attribute format is invalid.');
-                                                    }
-                                                },
-                                            ]),
+                                            ->minLength(5)
+                                            ->maxLength(32)
+                                            ->regex('/^\w{5,32}$/iu'),
                                         Forms\Components\TextInput::make('referral_token')
                                             ->label('Referral token')
                                             ->disabled(),
@@ -140,7 +136,7 @@ class EditUser extends EditRecord
                                     ->required()
                                     ->numeric()
                                     ->minValue(1)
-                                    ->maxValue(fn (Forms\Get $get) => $get('days')),
+                                    ->maxValue(fn(Forms\Get $get) => $get('days')),
                             ]),
                     ])
                     ->footerActions([
@@ -223,8 +219,8 @@ class EditUser extends EditRecord
                                 Forms\Components\Group::make([
                                     Forms\Components\DateTimePicker::make('start_time')
                                         ->label('Start Date')
-                                        ->maxDate(now())
                                         ->nullable()
+                                        ->maxDate(now())
                                         ->live(),
                                     Forms\Components\DateTimePicker::make('end_time')
                                         ->label('End Date')
@@ -353,9 +349,10 @@ class EditUser extends EditRecord
         if ($changes || $avatarChanged) {
             $this->record->update($changes);
             $this->successNotification('User information saved successfully.')->send();
-        } else {
-            $this->failureNotification('Nothing changed in user information.')->send();
+            return;
         }
+
+        $this->failureNotification('Nothing changed in user information.')->send();
     }
 
     public function submitEditUserLoginForm(): void
@@ -376,9 +373,10 @@ class EditUser extends EditRecord
         if ($changes) {
             $this->record->login()->update($changes);
             $this->successNotification('Login information saved successfully.')->send();
-        } else {
-            $this->failureNotification('Nothing changed in login information.')->send();
+            return;
         }
+
+        $this->failureNotification('Nothing changed in login information.')->send();
     }
 
     public function submitEditUserBalanceForm(): void
@@ -398,9 +396,10 @@ class EditUser extends EditRecord
         if ($changes) {
             $this->record->balance()->update($changes);
             $this->successNotification('Balance information saved successfully.')->send();
-        } else {
-            $this->failureNotification('Nothing changed in balance information.')->send();
+            return;
         }
+
+        $this->failureNotification('Nothing changed in balance information.')->send();
     }
 
     public function submitEditUserFarmingForm(): void
@@ -423,9 +422,10 @@ class EditUser extends EditRecord
         if ($changes) {
             $this->record->farming()->update($changes);
             $this->successNotification('Farming information saved successfully.')->send();
-        } else {
-            $this->failureNotification('Nothing changed in farming information.')->send();
+            return;
         }
+
+        $this->failureNotification('Nothing changed in farming information.')->send();
     }
 
     protected function filterChanges(Model $model, array $data): array

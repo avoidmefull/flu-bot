@@ -3,17 +3,19 @@
 namespace App\Filament\Widgets;
 
 use App\Filament\Widgets\Concerns\InteractsWithPageFilters;
-use App\Filament\Widgets\StatsOverviewWidget\Concerns\HasTrends;
+use App\Filament\Widgets\StatsOverviewWidget\Concerns\HasTrendSummary;
 use App\Models\Friend;
 use App\Models\Login;
 use App\Models\User;
 use Filament\Support\Enums\IconPosition;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
+use Flowframe\Trend\Trend;
+use Illuminate\Support\Collection;
 
 class DailyStatsOverview extends BaseWidget
 {
-    use InteractsWithPageFilters, HasTrends;
+    use InteractsWithPageFilters, HasTrendSummary;
 
     protected static ?int $sort = 2;
 
@@ -34,40 +36,38 @@ class DailyStatsOverview extends BaseWidget
     {
         $this->initializeFilters();
 
-        $this->endDate ??= now();
-        $this->startDate =
+        $this->endDate ??= today()->endOfDay();
+        $this->startDate = (
             $this->startDate
             ? $this->endDate->copy()->subMonth()->max($this->startDate)
-            : $this->endDate->copy()->subMonth();
+            : $this->endDate->copy()->subMonth()
+        )
+            ->startOfDay();
 
         $lastDay = $this->endDate->format('M d, Y');
 
         $usersLast24Trend = $this->getUsersLast24Trend();
         $referralsLast24Trend = $this->getReferralsLast24Trend();
 
-        $usersLast24Count = end($usersLast24Trend);
-        $referralsLast24Count = end($referralsLast24Trend);
-        $loginsLast24Count = $this->getLoginsLast24Count();
-
-        $usersLast24TrendInfo = $this->getTrendInfo($usersLast24Trend);
-        $referralsLast24TrendInfo = $this->getTrendInfo($referralsLast24Trend);
+        $usersLast24TrendSummary = $this->getTrendSummary($usersLast24Trend);
+        $referralsLast24TrendSummary = $this->getTrendSummary($referralsLast24Trend);
 
         $stats = [
-            Stat::make('Users for ' . $lastDay, $usersLast24Count)
-                ->description($usersLast24TrendInfo['description'])
-                ->descriptionIcon($usersLast24TrendInfo['icon'], $usersLast24TrendInfo['icon_position'] ?? null)
-                ->chart($usersLast24TrendInfo['chart'])
-                ->color($usersLast24TrendInfo['color']),
+            Stat::make('Users for ' . $lastDay, $usersLast24Trend->last())
+                ->description($usersLast24TrendSummary->get('description'))
+                ->descriptionIcon($usersLast24TrendSummary->get('icon'), $usersLast24TrendSummary->get('iconPosition'))
+                ->chart($usersLast24TrendSummary->get('chart'))
+                ->color($usersLast24TrendSummary->get('color')),
 
-            Stat::make('Referrals for ' . $lastDay, $referralsLast24Count)
-                ->description($referralsLast24TrendInfo['description'])
-                ->descriptionIcon($referralsLast24TrendInfo['icon'], $referralsLast24TrendInfo['icon_position'] ?? null)
-                ->chart($referralsLast24TrendInfo['chart'])
-                ->color($referralsLast24TrendInfo['color']),
+            Stat::make('Referrals for ' . $lastDay, $referralsLast24Trend->last())
+                ->description($referralsLast24TrendSummary->get('description'))
+                ->descriptionIcon($referralsLast24TrendSummary->get('icon'), $referralsLast24TrendSummary->get('iconPosition'))
+                ->chart($referralsLast24TrendSummary->get('chart'))
+                ->color($referralsLast24TrendSummary->get('color')),
         ];
 
-        if ($this->endDate->diffInDays(today()) < 1) {
-            $stats[] = Stat::make('Logins for today', $loginsLast24Count)
+        if (today()->endOfDay()->diffInDays($this->endDate, true) < 1) {
+            $stats[] = Stat::make('Logins for today', $this->getLoginsLast24Count())
                 ->description('Only today\'s data is available')
                 ->descriptionIcon('heroicon-m-information-circle', IconPosition::Before)
                 ->color('gray');
@@ -76,36 +76,22 @@ class DailyStatsOverview extends BaseWidget
         return $stats;
     }
 
-    protected function getUsersLast24Trend(): array
+    protected function getUsersLast24Trend(): Collection
     {
-        $trend = User::selectRaw('COUNT(*) as count, DATE(created_at) as date')
-            ->whereDate('created_at', '>=', $this->startDate->toDateString())
-            ->whereDate('created_at', '<=', $this->endDate->toDateString())
-            ->groupBy('date')
-            ->orderBy('date')
-            ->pluck('count', 'date')
-            ->toArray();
-
-        return
-            $trend
-            ? $this->fillTrend($trend, 'Y-m-d', $this->startDate, $this->endDate)
-            : [$this->endDate->format('Y-m-d') => 0];
+        return Trend::query(User::query())
+            ->between($this->startDate, $this->endDate)
+            ->perDay()
+            ->count()
+            ->pluck('aggregate', 'date');
     }
 
-    protected function getReferralsLast24Trend(): array
+    protected function getReferralsLast24Trend(): Collection
     {
-        $trend = Friend::selectRaw('COUNT(*) as count, DATE(created_at) as date')
-            ->whereDate('created_at', '>=', $this->startDate->toDateString())
-            ->whereDate('created_at', '<=', $this->endDate->toDateString())
-            ->groupBy('date')
-            ->orderBy('date')
-            ->pluck('count', 'date')
-            ->toArray();
-
-        return
-            $trend
-            ? $this->fillTrend($trend, 'Y-m-d', $this->startDate, $this->endDate)
-            : [$this->endDate->format('Y-m-d') => 0];
+        return Trend::query(Friend::query())
+            ->between($this->startDate, $this->endDate)
+            ->perDay()
+            ->count()
+            ->pluck('aggregate', 'date');
     }
 
     protected function getLoginsLast24Count(): int

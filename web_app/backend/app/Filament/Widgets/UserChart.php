@@ -27,23 +27,27 @@ class UserChart extends ChartWidget
     {
         $this->initializeFilters();
 
-        $endDate = $this->endDate ? $this->endDate->copy()->endOfDay() : now()->endOfMonth();
-        $startDate =
+        $this->endDate ??= today()->endOfDay();
+        $this->startDate = (
             $this->startDate
-            ? $this->startDate->copy()->startOfDay()
-            : ($endDate->isEndOfMonth() ? now()->startOfMonth() : $endDate->copy()->subMonth()->startOfDay());
+            ? $this->endDate->copy()->subMonth()->max($this->startDate)
+            : $this->endDate->copy()->subMonth()
+        )
+            ->startOfDay();
 
-        $days = floor(abs($startDate->diffInDays($endDate)));
-
-        $per = $days > 31 ? 'perMonth' : 'perDay';
+        $months = $this->startDate->copy()->setTime(0, 0)->diffInMonths(
+            $this->endDate->copy()->setTime(0, 0),
+            true
+        );
 
         $data = Trend::query(User::query())
-                    ->between(
-                        start: $startDate,
-                        end: $endDate,
-                    )
-            ->{$per}()
-                ->count();
+            ->between($this->startDate, $this->endDate)
+            ->interval(
+                $months > 1
+                ? 'month'
+                : ($this->startDate->diffInDays($this->endDate, true) > 1 ? 'day' : 'hour')
+            )
+            ->count();
 
         return [
             'datasets' => [
@@ -53,7 +57,14 @@ class UserChart extends ChartWidget
                     'fill' => 'start'
                 ],
             ],
-            'labels' => $data->map(fn(TrendValue $value) => Carbon::parse($value->date)->format($days > 31 ? 'M, Y' : 'M d, Y')),
+            'labels' => $data->map(
+                fn(TrendValue $value) => Carbon::parse($value->date)
+                    ->format(
+                        $months > 1
+                        ? 'M, Y'
+                        : ($this->startDate->diffInDays($this->endDate, true) > 1 ? 'M d, Y' : 'M d, Y H:i')
+                    )
+            ),
         ];
     }
 

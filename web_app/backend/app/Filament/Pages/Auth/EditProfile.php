@@ -62,13 +62,17 @@ class EditProfile extends Page implements HasForms
                         ->required()
                         ->minLength(1)
                         ->maxLength(255)
+                        ->regex('/^[\w\-\s]{1,255}$/iu')
                         ->rules([
-                            fn(): \Closure => function (string $attribute, $value, \Closure $fail) {
+                            fn(): \Closure => function (string $attribute, ?string $value, \Closure $fail) {
                                 if ($value === $this->getAdmin()->name) {
                                     $fail('The :attribute must be different from the current one.');
                                 }
                             },
-                        ]),
+                        ])
+                        ->afterStateUpdated(function (?string $state, Forms\Set $set) {
+                            $set('name', trim($state ?? ''));
+                        }),
                     Forms\Components\TextInput::make('username')
                         ->disabled()
                 ])
@@ -97,8 +101,8 @@ class EditProfile extends Page implements HasForms
                         ->required()
                         ->password()
                         ->confirmed()
-                        ->dehydrateStateUsing(fn(string $state): string => Hash::make($state))
-                        ->rule(Password::default()),
+                        ->rule(Password::default())
+                        ->dehydrateStateUsing(fn(string $state): string => Hash::make($state)),
                     Forms\Components\TextInput::make('password_confirmation')
                         ->required()
                         ->password(),
