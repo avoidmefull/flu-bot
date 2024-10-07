@@ -28,12 +28,7 @@ class UserChart extends ChartWidget
         $this->initializeFilters();
 
         $this->endDate ??= today()->endOfDay();
-        $this->startDate = (
-            $this->startDate
-            ? $this->endDate->copy()->subMonth()->max($this->startDate)
-            : $this->endDate->copy()->subMonth()
-        )
-            ->startOfDay();
+        $this->startDate ??= $this->endDate->copy()->subMonth()->startOfDay();
 
         $months = $this->startDate->copy()->setTime(0, 0)->diffInMonths(
             $this->endDate->copy()->setTime(0, 0),
