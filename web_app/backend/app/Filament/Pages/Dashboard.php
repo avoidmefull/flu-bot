@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use Filament\Actions\Action;
 use Filament\Forms;
 use Filament\Pages\Actions\ButtonAction;
 use Filament\Pages\Dashboard as BaseDashboard;
@@ -27,11 +28,12 @@ class Dashboard extends BaseDashboard
                         ->live(),
                 ])
                 ->extraModalActions([
-                    ButtonAction::make('filters.reset')
+                    ButtonAction::make('reset')
                         ->label('Reset')
-                        ->action(function (Component $livewire) {
+                        ->action(function (Action $action, Component $livewire) {
                             session()->remove($this->getFiltersSessionKey());
                             $livewire->filters = [];
+                            $action->cancelParentActions();
                         })
                 ])
         ];

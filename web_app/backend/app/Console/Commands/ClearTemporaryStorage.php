@@ -10,15 +10,15 @@ class ClearTemporaryStorage extends Command
 {
     protected $signature = 'storage:tmp-clear';
 
-    protected $description = 'Delete files in the tmp disk that are older than 24 hours';
+    protected $description = 'Delete files on the tmp disk that are older than 24 hours';
 
-    public function handle()
+    public function handle(): int
     {
         $tmp = Storage::disk('tmp');
 
         $files = $tmp->allFiles();
 
-        $now = Carbon::now();
+        $now = now();
 
         $count = 0;
 
@@ -26,7 +26,7 @@ class ClearTemporaryStorage extends Command
 
             $lastModified = Carbon::createFromTimestamp($tmp->lastModified($file));
 
-            if ($lastModified->diffInHours($now) > 24) {
+            if ($lastModified->diffInHours($now, true) > 24) {
 
                 $count++;
 
@@ -39,5 +39,7 @@ class ClearTemporaryStorage extends Command
         } else {
             $this->components->info('Old temporary files not found.');
         }
+
+        return static::SUCCESS;
     }
 }
