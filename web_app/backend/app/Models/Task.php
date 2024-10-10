@@ -22,6 +22,17 @@ class Task extends Model
     public const STATUS_READY_FOR_CLAIM = 'READY_FOR_CLAIM';
     public const STATUS_FINISHED = 'FINISHED';
 
+    protected $fillable = [
+        'kind',
+        'type',
+        'icon',
+        'title',
+        'description',
+        'reward',
+        'specs',
+        'hidden'
+    ];
+
     protected $hidden = [
         'specs',
         'created_at',

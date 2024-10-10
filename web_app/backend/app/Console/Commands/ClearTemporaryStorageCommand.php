@@ -6,7 +6,7 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 
-class ClearTemporaryStorage extends Command
+class ClearTemporaryStorageCommand extends Command
 {
     protected $signature = 'storage:tmp-clear';
 
