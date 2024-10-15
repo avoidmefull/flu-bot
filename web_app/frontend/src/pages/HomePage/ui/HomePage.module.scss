@@ -1,260 +1,261 @@
 .HomePage {
-    display: flex;
-    flex-direction: column;
-    width: 100vw;
-    height: 100vh;
-    background-color: #000;
-    overflow: hidden;
-    position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000;
+  overflow: hidden;
+  position: relative;
 }
 
 .ContentWrapper {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    width: 100%;
-    height: calc(100vh - 18vh);
-    overflow-y: scroll;
-    box-sizing: border-box;
-    padding-top: 18vh;
-    -webkit-overflow-scrolling: touch;
-    z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  width: 100%;
+  height: calc(100vh - 18vh);
+  overflow-y: scroll;
+  box-sizing: border-box;
+  padding-top: 18vh;
+  -webkit-overflow-scrolling: touch;
+  z-index: 10;
 }
 
 .Content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 20px;
-    width: 100%;
-    max-width: 100vw;
-    flex-grow: 1;
-    overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 20px;
+  width: 100%;
+  max-width: 100vw;
+  flex-grow: 1;
+  overflow: visible;
 }
 
 .ProfileSection {
-    text-align: center;
-    margin-bottom: 20px;
-    z-index: 1;
+  text-align: center;
+  margin-bottom: 20px;
+  z-index: 1;
 }
 
 .ProfilePicture {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    margin-bottom: 10px;
-    z-index: 2;
-    opacity: 0;
-    transition: opacity 1s ease-in-out;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
 }
 
 .visible {
-    opacity: 1;
+  opacity: 1;
 }
 
 .Username {
-    font-size: 24px;
-    font-weight: 600;
-    margin-bottom: 20px;
-    font-family: var(--font-family-main);
-    color: #fff;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  font-family: var(--font-family-main);
+  color: #fff;
 }
 
 .Balance {
-    font-size: 32px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
+  font-size: 32px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
 }
 
 .BalanceIcon {
-    width: 32px;
-    height: 32px;
-    margin-right: 5px;
+  width: 32px;
+  height: 32px;
+  margin-right: 5px;
 }
 
 .GameSection {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    margin-top: 30px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
 }
 
 .GameCard {
-    position: relative;
-    z-index: 1;
-    background-color: #111;
-    padding: 15px;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    display: flex;
-    align-items: center;
-    width: 90%;
-    margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+  background-color: #111;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  width: 90%;
+  margin-bottom: 20px;
 }
 
 .GameBackground {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border-radius: 10px;
-    opacity: 0.2;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  opacity: 0.2;
 }
 
 .GameIcon {
-    width: 50px;
-    height: auto;
-    margin-right: 15px;
+  width: 50px;
+  height: auto;
+  margin-right: 15px;
 }
 
 .GameInfo {
-    flex-grow: 1;
-    text-align: left;
+  flex-grow: 1;
+  text-align: left;
 }
 
 .GameTitle {
-    font-size: 16px;
-    font-weight: 600;
-    margin: 0;
-    color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  color: #fff;
 }
 
 .GamePoints {
-    font-size: 14px;
-    color: #fff;
-    font-weight: 600;
-    margin: 0;
+  font-size: 14px;
+  color: #fff;
+  font-weight: 600;
+  margin: 0;
 }
 
 .PlayButton {
-    background-color: #fff;
-    color: #000;
-    border-radius: 50px;
-    padding: 10px 20px;
-    font-size: 14px;
-    z-index: 1;
+  background-color: #fff;
+  color: #000;
+  border-radius: 50px;
+  padding: 10px 20px;
+  font-size: 14px;
+  z-index: 1;
+  font-weight: bold;
 
-    &:disabled {
-        background-color: #333;
-        color: #666;
-        cursor: not-allowed;
-    }
+  &:disabled {
+    background-color: #333;
+    color: #666;
+    cursor: not-allowed;
+  }
 }
 
 .ButtonContainer {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    background-color: #000;
-    position: fixed;
-    bottom: 9vh;
-    z-index: 1000;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background-color: #000;
+  position: fixed;
+  bottom: 9vh;
+  z-index: 1000;
 }
 
 .StartFarming {
-    width: 90%;
-    height: 9vh;
-    background-color: #fff;
-    color: #000;
-    border: none;
-    border-radius: 8px;
-    font-size: 24px;
-    text-align: center;
+  width: 90%;
+  height: 9vh;
+  background-color: #fff;
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  font-size: 24px;
+  text-align: center;
 }
 
 .Farming {
-    width: 90%;
-    height: 9vh;
-    background-color: #333;
-    color: #ccc;
-    border: none;
-    border-radius: 8px;
-    font-size: 24px;
-    font-weight: bold;
+  width: 90%;
+  height: 9vh;
+  background-color: #333;
+  color: #ccc;
+  border: none;
+  border-radius: 8px;
+  font-size: 24px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  cursor: not-allowed;
+  padding: 0 20px;
+  position: relative;
+
+  .FarmingContent {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
-    cursor: not-allowed;
-    padding: 0 20px;
-    position: relative;
-
-    .FarmingContent {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        .FarmingContainer {
-            display: flex;
-            align-items: center;
-            margin-right: 20vw;
-        }
+    justify-content: center;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    .FarmingContainer {
+      display: flex;
+      align-items: center;
+      margin-right: 20vw;
     }
+  }
 
-    .BalanceIcon {
-        width: 28px;
-        height: 28px;
-        stroke: #ccc;
-        margin: 0 10px;
-    }
+  .BalanceIcon {
+    width: 28px;
+    height: 28px;
+    stroke: #ccc;
+    margin: 0 10px;
+  }
 
-    .Bird {
-        width: 40px;
-        height: auto;
-        filter: blur(0.3px);
-        margin-right: 20px;
-    }
+  .Bird {
+    width: 40px;
+    height: auto;
+    filter: blur(0.3px);
+    margin-right: 20px;
+  }
 
-    .TimeLeft {
-        font-size: 18px;
-        color: #bbb;
-        position: absolute;
-        right: 20px;
-    }
+  .TimeLeft {
+    font-size: 18px;
+    color: #bbb;
+    position: absolute;
+    right: 20px;
+  }
 }
 
 .Claim {
-    width: 90%;
-    height: 9vh;
-    background-color: #a1e65a;
-    color: #000;
-    border: none;
-    border-radius: 12px;
-    font-size: 24px;
-    font-weight: bold;
-    text-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
-    transition: background-color 0.3s ease;
-    .BalanceIcon {
-        width: 28px;
-        height: 28px;
-        margin-left: 15px;
-        stroke: #000;
-    }
+  width: 90%;
+  height: 9vh;
+  background-color: #a1e65a;
+  color: #000;
+  border: none;
+  border-radius: 12px;
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease;
+  .BalanceIcon {
+    width: 28px;
+    height: 28px;
+    margin-left: 15px;
+    stroke: #000;
+  }
 }
 
 .NavbarPlaceholder {
-    height: 9vh;
-    width: 100%;
+  height: 9vh;
+  width: 100%;
 }
 
 .PageLoader {
-    background-color: #000;
-    width: 100vw;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  background-color: #000;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

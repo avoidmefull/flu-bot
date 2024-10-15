@@ -1,3 +1,3 @@
-import { DownModalWindow } from './ui/DownModalWindow';
+import { DownModalWindow } from "./ui/DownModalWindow";
 
 export { DownModalWindow };

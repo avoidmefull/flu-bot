@@ -7,24 +7,24 @@ import DevServer from "webpack-dev-server";
 import { buildDevServer } from "./buildDevServer";
 
 export function buildWebpackConfig(
-    options: BuildOptions
+  options: BuildOptions
 ): webpack.Configuration & { devServer?: DevServer.Configuration } {
-    const { paths, mode } = options;
+  const { paths, mode } = options;
 
-    return {
-        mode: mode,
-        entry: paths.entry,
-        output: {
-            filename: "[name].[contenthash].js",
-            path: paths.build,
-            clean: true,
-        },
-        plugins: buildPlugins(options),
-        module: {
-            rules: buildLoaders(),
-        },
-        resolve: buildResolvers(options),
-        devtool: options.isDev ? "inline-source-map" : false,
-        devServer: buildDevServer(options),
-    };
+  return {
+    mode: mode,
+    entry: paths.entry,
+    output: {
+      filename: "[name].[contenthash].js",
+      path: paths.build,
+      clean: true,
+    },
+    plugins: buildPlugins(options),
+    module: {
+      rules: buildLoaders(),
+    },
+    resolve: buildResolvers(options),
+    devtool: options.isDev ? "inline-source-map" : false,
+    devServer: buildDevServer(options),
+  };
 }

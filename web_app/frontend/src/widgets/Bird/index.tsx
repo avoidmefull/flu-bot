@@ -1,3 +1,3 @@
 import { Bird } from "./ui/Bird";
 
-export { Bird }
+export { Bird };

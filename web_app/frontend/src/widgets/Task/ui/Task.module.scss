@@ -1,58 +1,58 @@
 .Task {
-    display: flex;
-    align-items: center;
-    background-color: #111;
-    padding: 15px;
-    border-radius: 10px;
-    margin-bottom: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    justify-content: space-between;
+  display: flex;
+  align-items: center;
+  background-color: #111;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  justify-content: space-between;
 }
 
 .Icon img {
-    width: 30px;
-    height: 30px;
+  width: 30px;
+  height: 30px;
 }
 
 .Content {
-    flex-grow: 1;
-    margin-left: 10px;
+  flex-grow: 1;
+  margin-left: 10px;
 }
 
 .Content h3 {
-    font-size: 14px;
-    color: #fff;
-    margin: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    width: 50vw;
+  font-size: 14px;
+  color: #fff;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 50vw;
 }
 
 .Content p {
-    font-size: 14px;
-    color: #999;
-    margin: 0;
-    font-weight: bold;
+  font-size: 14px;
+  color: #999;
+  margin: 0;
+  font-weight: bold;
 }
 
 .TaskButton {
-    margin-left: auto;
+  margin-left: auto;
 }
 
 .TaskButton.Disabled {
-    background-color: #333;
-    color: #666;
-    pointer-events: none;
-    opacity: 0.7;
+  background-color: #333;
+  color: #666;
+  pointer-events: none;
+  opacity: 0.7;
 }
 
 .TaskButton.ClaimButton {
-    background-color: #b3ff00;
-    color: #000;
+  background-color: #b3ff00;
+  color: #000;
 }
 
 .Loader {
-    height: 18px;
-    width: 18px;
+  height: 18px;
+  width: 18px;
 }

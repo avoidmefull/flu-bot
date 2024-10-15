@@ -4,12 +4,12 @@ import { userReducer } from "entities/User";
 import { StateSchema } from "./StateSchema";
 
 export function createReduxStore(initialState?: StateSchema) {
-    return configureStore<StateSchema>({
-        reducer: {
-            game: gameReducer,
-            user: userReducer,
-        },
-        devTools: __IS_DEV__,
-        preloadedState: initialState,
-    });
+  return configureStore<StateSchema>({
+    reducer: {
+      game: gameReducer,
+      user: userReducer,
+    },
+    devTools: __IS_DEV__,
+    preloadedState: initialState,
+  });
 }

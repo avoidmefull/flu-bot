@@ -1,115 +1,115 @@
 .DailyReward {
-    width: 100vw;
-    height: 100vh;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  background-color: #000;
+
+  .BackgroundAnimation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  .CenterContent {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     align-items: center;
-    position: relative;
-    background-color: #000;
+    justify-content: center;
+    flex: 1;
+    text-align: center;
+    z-index: 1;
 
-    .BackgroundAnimation {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        z-index: 0;
+    .SpinningStarAnimation {
+      width: 20vh;
+      height: auto;
+      margin-left: auto;
+      margin-right: auto;
     }
 
-    .CenterContent {
+    h2 {
+      font-size: 32px;
+      font-weight: bold;
+      padding: 16px;
+      color: #fff;
+    }
+
+    .RewardItems {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+
+      .RewardBox {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        flex: 1;
+        background-color: transparent;
+        padding: 20px;
+        border-radius: 10px;
+        border: 2px solid #333;
         text-align: center;
-        z-index: 1;
+        width: 40vw;
 
-        .SpinningStarAnimation {
-            width: 20vh;
-            height: auto;
-            margin-left: auto;
-            margin-right: auto;
+        .RewardCurrency {
+          height: 42px;
+          width: auto;
+          margin: 10px;
         }
 
-        h2 {
-            font-size: 32px;
-            font-weight: bold;
-            padding: 16px;
-            color: #fff;
+        .RewardEmoji {
+          font-size: 42px;
+          padding: 10px;
+          margin: 10px;
         }
 
-        .RewardItems {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 20px;
-
-            .RewardBox {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                background-color: transparent;
-                padding: 20px;
-                border-radius: 10px;
-                border: 2px solid #333;
-                text-align: center;
-                width: 40vw;
-
-                .RewardCurrency {
-                    height: 42px;
-                    width: auto;
-                    margin: 10px;
-                }
-
-                .RewardEmoji {
-                    font-size: 42px;
-                    padding: 10px;
-                    margin: 10px;
-                }
-
-                .RewardAmount {
-                    font-size: 24px;
-                    font-weight: bold;
-                    margin: 0;
-                    color: #fff;
-                    padding-bottom: 5px;
-                }
-
-                p {
-                    margin: 0;
-                    font-size: 16px;
-                    color: #666;
-                    font-weight: bold;
-                    padding-bottom: 5px;
-                }
-            }
+        .RewardAmount {
+          font-size: 24px;
+          font-weight: bold;
+          margin: 0;
+          color: #fff;
+          padding-bottom: 5px;
         }
-    }
 
-    .Subtext {
-        margin-bottom: 10px;
-        font-size: 14px;
-        color: #666;
-        font-weight: bold;
-        z-index: 1;
+        p {
+          margin: 0;
+          font-size: 16px;
+          color: #666;
+          font-weight: bold;
+          padding-bottom: 5px;
+        }
+      }
     }
+  }
 
-    .ContinueButton {
-        width: 90%;
-        height: 9vh;
-        background-color: #fff;
-        color: #000;
-        border: none;
-        border-radius: 8px;
-        font-size: 24px;
-        text-align: center;
-        z-index: 1;
-    }
+  .Subtext {
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #666;
+    font-weight: bold;
+    z-index: 1;
+  }
 
-    .Footer {
-        height: 5vh;
-    }
+  .ContinueButton {
+    width: 90%;
+    height: 9vh;
+    background-color: #fff;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-size: 24px;
+    text-align: center;
+    z-index: 1;
+  }
+
+  .Footer {
+    height: 5vh;
+  }
 }

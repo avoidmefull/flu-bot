@@ -4,22 +4,22 @@ import cls from "./GamePage.module.scss";
 import { Game } from "entities/Game";
 
 interface GamePageProps {
-    className?: string;
+  className?: string;
 }
 
 const GamePage: FC<GamePageProps> = ({ className }) => {
-    window.Telegram.WebApp.BackButton.show();
+  window.Telegram.WebApp.BackButton.show();
 
-    window.Telegram.WebApp.BackButton.onClick(() => {
-        window.Telegram.WebApp.BackButton.hide();
-        window.history.back();
-    });
+  window.Telegram.WebApp.BackButton.onClick(() => {
+    window.Telegram.WebApp.BackButton.hide();
+    window.history.back();
+  });
 
-    return (
-        <div className={classNames(cls.GamePage, {}, [className])}>
-            <Game />{" "}
-        </div>
-    );
+  return (
+    <div className={classNames(cls.GamePage, {}, [className])}>
+      <Game />{" "}
+    </div>
+  );
 };
 
 export default GamePage;

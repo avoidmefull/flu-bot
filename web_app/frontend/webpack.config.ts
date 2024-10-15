@@ -4,24 +4,24 @@ import { buildWebpackConfig } from "./config/build/buildWebpackConfig";
 import { BuildEnv, BuildPath } from "./config/types/config";
 
 export default (env: BuildEnv) => {
-    const paths: BuildPath = {
-        entry: path.resolve(__dirname, "src", "index.tsx"),
-        build: path.resolve(__dirname, "build"),
-        html: path.resolve(__dirname, "public", "index.html"),
-        src: path.resolve(__dirname, "src"),
-    };
+  const paths: BuildPath = {
+    entry: path.resolve(__dirname, "src", "index.tsx"),
+    build: path.resolve(__dirname, "build"),
+    html: path.resolve(__dirname, "public", "index.html"),
+    src: path.resolve(__dirname, "src"),
+  };
 
-    const mode = env.mode || "development";
-    const PORT = env.port || 3000;
+  const mode = env.mode || "development";
+  const PORT = env.port || 3000;
 
-    const config: webpack.Configuration = buildWebpackConfig({
-        mode: mode,
-        paths: paths,
-        port: PORT,
-        alias: {
-            "@settings": path.resolve(__dirname, "settings.json"),
-        },
-    });
+  const config: webpack.Configuration = buildWebpackConfig({
+    mode: mode,
+    paths: paths,
+    port: PORT,
+    alias: {
+      "@settings": path.resolve(__dirname, "settings.json"),
+    },
+  });
 
-    return config;
+  return config;
 };
