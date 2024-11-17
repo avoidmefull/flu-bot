@@ -73,7 +73,10 @@ class ViewUser extends ViewRecord
                                 ->label('Telegram ID'),
                             Infolists\Components\TextEntry::make('username')
                                 ->label('Username')
-                                ->url(fn(User $record) => "https://t.me/{$record->username}", true),
+                                ->url(
+                                    fn(User $record) => $record->username !== 'Unknown' ? "https://t.me/{$record->username}" : null,
+                                    true
+                                ),
                             Infolists\Components\TextEntry::make('referral_token')
                                 ->label('Referral token'),
                         ]),

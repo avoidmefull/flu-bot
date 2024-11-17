@@ -55,7 +55,7 @@ class TaskService
                         $this->updateUserTaskStatus(
                             $user,
                             $userTask,
-                            $userTask->type === Task::TYPE_SOCAIL_SUBSCRIPTION ? Task::STATUS_READY_FOR_CLAIM : $userTask->status
+                            $userTask->type === Task::TYPE_SOCIAL_SUBSCRIPTION ? Task::STATUS_READY_FOR_CLAIM : $userTask->status
                         );
 
                         return response()->json([
@@ -209,7 +209,7 @@ class TaskService
 
         switch ($userTask->type) {
 
-            case Task::TYPE_SOCAIL_SUBSCRIPTION:
+            case Task::TYPE_SOCIAL_SUBSCRIPTION:
 
                 if ($url = $specs->get('url')) {
 

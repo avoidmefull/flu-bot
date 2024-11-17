@@ -29,8 +29,8 @@ class TotalStatsOverview extends BaseWidget
     {
         $this->initializeFilters();
 
-        $this->startDate ??= Carbon::parse(User::min('created_at'))->startOfDay();
-        $this->endDate ??= today()->endOfDay();
+        $this->startDate ??= Carbon::parse(User::min('created_at'))->startOfMonth();
+        $this->endDate ??= today()->endOfMonth();
 
         $usersTrend = $this->getUsersTrend();
         $referralsTrend = $this->getReferralsTrend();

@@ -43,7 +43,7 @@ class CreateTaskCommand extends Command
             'type' => $type = select(
                 label: 'Type',
                 options: match (true) {
-                    $kind === Task::KIND_INITIAL => [Task::TYPE_SOCAIL_SUBSCRIPTION],
+                    $kind === Task::KIND_INITIAL => [Task::TYPE_SOCIAL_SUBSCRIPTION],
                     $kind === Task::KIND_ONGOING => [Task::TYPE_PROGRESS_TARGET]
                 }
             ),
@@ -66,7 +66,7 @@ class CreateTaskCommand extends Command
             ), 3),
 
             'specs' => match (true) {
-                $type === Task::TYPE_SOCAIL_SUBSCRIPTION => [
+                $type === Task::TYPE_SOCIAL_SUBSCRIPTION => [
                     'url' => text(
                         label: 'Social URL',
                         required: true

@@ -35,7 +35,10 @@ class FriendsRelationManager extends RelationManager
                 Tables\Columns\TextColumn::make('user.username')
                     ->label('Username')
                     ->searchable()
-                    ->url(fn(Friend $record) => "https://t.me/{$record->username}", true),
+                    ->url(
+                        fn(Friend $record) => $record->username !== 'Unknown' ? "https://t.me/{$record->username}" : null,
+                        true
+                    ),
                 Tables\Columns\TextColumn::make('total_earnings')
                     ->label('Earnings')
                     ->numeric()

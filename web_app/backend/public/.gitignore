@@ -1,4 +1,6 @@
 *
+!wallet/
+!wallet/**
 !.htaccess
 !index.php
 !robots.txt

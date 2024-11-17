@@ -22,6 +22,7 @@ class FriendService
         $bodyResponse = [
             'status' => true,
             'referral_token' => $user->referral_token,
+            'total_friends' => $user->friends()->count(),
             'friends' => $userFriendsPagination->items()
         ];
 

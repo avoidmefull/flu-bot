@@ -7,8 +7,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <title>Flu</title>
-    <script defer="defer" src="/main.0c6c22cd9ae883fc90b3.js"></script>
-    <link href="/css/main.d733ac065909c77a6a0a.css" rel="stylesheet">
+    <script defer="defer" src="/main.a0aa33b5ceebe63e4e27.js"></script>
+    <link href="/css/main.93440a2f671b76f659c4.css" rel="stylesheet">
 </head>
 
 <body>

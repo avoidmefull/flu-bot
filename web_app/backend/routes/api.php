@@ -1,9 +1,11 @@
 <?php
 
-use App\Http\Controllers\Api\v1\{AuthController, DailyRewardController, FarmingController, FriendController, GameController, TaskController, UserController};
+use App\Http\Controllers\Api\v1\{AuthController, DailyRewardController, FarmingController, FriendController, GameController, TaskController, UserController, WalletController};
 use Illuminate\Support\Facades\Route;
 
 Route::post('/auth', [AuthController::class, 'login'])->name('login');
+
+Route::get('/wallet/manifest', [WalletController::class, 'manifest'])->name('wallet.manifest');
 
 Route::group(['middleware' => 'auth:sanctum'], function () {
 

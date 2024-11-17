@@ -14,7 +14,7 @@ class Task extends Model
     public const KIND_INITIAL = 'INITIAL';
     public const KIND_ONGOING = 'ONGOING';
 
-    public const TYPE_SOCAIL_SUBSCRIPTION = 'SOCIAL_SUBSCRIPTION';
+    public const TYPE_SOCIAL_SUBSCRIPTION = 'SOCIAL_SUBSCRIPTION';
     public const TYPE_PROGRESS_TARGET = 'PROGRESS_TARGET';
 
     public const STATUS_NOT_STARTED = 'NOT_STARTED';

@@ -41,7 +41,10 @@ class UserResource extends Resource
                 Tables\Columns\TextColumn::make('username')
                     ->label('Username')
                     ->searchable()
-                    ->url(fn(User $record) => "https://t.me/{$record->username}", true),
+                    ->url(
+                        fn(User $record) => $record->username !== 'Unknown' ? "https://t.me/{$record->username}" : null,
+                        true
+                    ),
                 Tables\Columns\TextColumn::make('balance.amount')
                     ->label('Points')
                     ->numeric()
