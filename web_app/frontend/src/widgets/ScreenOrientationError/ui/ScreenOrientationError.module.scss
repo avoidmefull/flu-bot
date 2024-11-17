@@ -1,47 +1,47 @@
 .ScreenOrientationError {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000;
+  font-size: bold;
+
+  .TextWrapper {
+    width: 70vw;
     display: flex;
-    justify-content: center;
     align-items: center;
-    width: 100vw;
-    height: 100vh;
-    background-color: #000;
-    font-size: bold;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    font-family: var(--font-family-main);
+    font-size: 28px;
+    line-height: 1.5;
+  }
 
-    .TextWrapper {
-        width: 70vw;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        flex-direction: column;
-        font-family: var(--font-family-main);
-        font-size: 28px;
-        line-height: 1.5;
-    }
+  .rotateYourPhone {
+    margin: 10px;
+    height: 100px;
+    width: 50px;
+    border: 3px solid white;
+    border-radius: 10px;
+    animation: rotate 1.5s ease-in-out infinite alternate;
+  }
 
-    .rotateYourPhone {
-        margin: 10px;
-        height: 100px;
-        width: 50px;
-        border: 3px solid white;
-        border-radius: 10px;
-        animation: rotate 1.5s ease-in-out infinite alternate;
+  @keyframes rotate {
+    0% {
+      transform: rotate(0deg);
     }
+    50% {
+      transform: rotate(-90deg);
+    }
+    100% {
+      transform: rotate(-90deg);
+    }
+  }
 
-    @keyframes rotate {
-        0% {
-            transform: rotate(0deg);
-        }
-        50% {
-            transform: rotate(-90deg);
-        }
-        100% {
-            transform: rotate(-90deg);
-        }
-    }
-
-    .ErrorText {
-        color: #fff;
-        margin-right: 10px;
-    }
+  .ErrorText {
+    color: #fff;
+    margin-right: 10px;
+  }
 }

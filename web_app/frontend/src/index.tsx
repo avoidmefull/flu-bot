@@ -7,14 +7,14 @@ import { StoreProvider } from "app/providers/StoreProvider";
 import { NotificationProvider } from "./app/providers/NotificationProvider/index";
 
 render(
-    <StoreProvider>
-        <BrowserRouter>
-            <NotificationProvider>
-                <ThemeProvider>
-                    <App />
-                </ThemeProvider>
-            </NotificationProvider>
-        </BrowserRouter>
-    </StoreProvider>,
-    document.querySelector(".root")
+  <StoreProvider>
+    <BrowserRouter>
+      <NotificationProvider>
+        <ThemeProvider>
+          <App />
+        </ThemeProvider>
+      </NotificationProvider>
+    </BrowserRouter>
+  </StoreProvider>,
+  document.querySelector(".root")
 );

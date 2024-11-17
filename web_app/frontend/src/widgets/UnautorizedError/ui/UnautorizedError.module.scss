@@ -1,26 +1,26 @@
 .UnautorizedError {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000;
+
+  .TextWrapper {
+    width: 80vw;
     display: flex;
-    justify-content: center;
     align-items: center;
-    width: 100vw;
-    height: 100vh;
-    background-color: #000;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    font-family: var(--font-family-main);
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 1.5;
+  }
 
-    .TextWrapper {
-        width: 80vw;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        flex-direction: column;
-        font-family: var(--font-family-main);
-        font-size: 28px;
-        font-weight: bold;
-        line-height: 1.5;
-    }
-
-    .ErrorText {
-        color: #fff;
-        margin-right: 10px;
-    }
+  .ErrorText {
+    color: #fff;
+    margin-right: 10px;
+  }
 }

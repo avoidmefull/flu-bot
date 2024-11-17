@@ -1,3 +1,3 @@
 import { WalletPageAsync } from "./ui/WalletPage.async";
 
-export { WalletPageAsync as WalletPage }
+export { WalletPageAsync as WalletPage };

@@ -1,29 +1,29 @@
 import { useMemo, useState, FC, ReactNode } from "react";
 import {
-    LOCAL_STORAGE_THEME_KEY,
-    Theme,
-    ThemeContext,
+  LOCAL_STORAGE_THEME_KEY,
+  Theme,
+  ThemeContext,
 } from "../lib/ThemeContext";
 
 const defaultTheme =
-    (localStorage.getItem(LOCAL_STORAGE_THEME_KEY) as Theme) || Theme.NORMAL;
+  (localStorage.getItem(LOCAL_STORAGE_THEME_KEY) as Theme) || Theme.NORMAL;
 
 interface ThemeProviderProps {
-    children: ReactNode;
+  children: ReactNode;
 }
 
 export const ThemeProvider: FC<ThemeProviderProps> = ({ children }) => {
-    const [theme, setTheme] = useState<Theme>(defaultTheme);
-    const defaultProps = useMemo(
-        () => ({
-            theme: theme,
-            setTheme: setTheme,
-        }),
-        [theme]
-    );
-    return (
-        <ThemeContext.Provider value={defaultProps}>
-            <div>{children}</div>
-        </ThemeContext.Provider>
-    );
+  const [theme, setTheme] = useState<Theme>(defaultTheme);
+  const defaultProps = useMemo(
+    () => ({
+      theme: theme,
+      setTheme: setTheme,
+    }),
+    [theme]
+  );
+  return (
+    <ThemeContext.Provider value={defaultProps}>
+      <div>{children}</div>
+    </ThemeContext.Provider>
+  );
 };

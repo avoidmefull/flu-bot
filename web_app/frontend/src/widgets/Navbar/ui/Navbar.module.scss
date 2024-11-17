@@ -1,43 +1,45 @@
 .Navbar {
-    position: fixed;
-    bottom: 0;
-    width: 100%;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    background-color: #000;
-    height: 9vh;
-    z-index: 1;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: #000;
+  height: 9vh;
+  z-index: 1;
 }
 
 .nav-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    color: #888;
-    font-size: 12px;
-    font-weight: 600;
-    text-decoration: none;
-    padding: 5px; 
-    transition: color 0.3s, filter 0.3s, text-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #888;
+  font-size: 12px;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 5px;
+  transition: color 0.3s, filter 0.3s, text-shadow 0.3s;
 }
 
 .nav-item span {
-    margin-bottom: 0.5vh;
+  margin-bottom: 0.5vh;
 }
 
-.nav-item:hover, .nav-item.active {
-    color: #fff;
-    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+.nav-item:hover,
+.nav-item.active {
+  color: #fff;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
 }
 
 .icon {
-    width: 4vh; 
-    height: 4vh; 
-    filter: brightness(0.7);
-    transition: filter 0.3s;
+  width: 4vh;
+  height: 4vh;
+  filter: brightness(0.7);
+  transition: filter 0.3s;
 }
 
-.nav-item:hover .icon, .nav-item.active .icon {
-    filter: brightness(1);
+.nav-item:hover .icon,
+.nav-item.active .icon {
+  filter: brightness(1);
 }
