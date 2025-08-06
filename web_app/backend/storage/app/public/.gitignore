@@ -2,5 +2,5 @@
 !avatars/
 !avatars/default
 !task-icons/
-!task-icons/*
+!task-icons/**
 !.gitignore
